@@ -1,0 +1,10 @@
+{
+  "name": "Королівські шахи",
+  "short_name": "Шахи",
+  "lang": "uk",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10131a",
+  "theme_color": "#171b24",
+  "description": "Мобільні шахи українською мовою"
+}

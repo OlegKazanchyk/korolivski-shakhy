@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171b24">
+  <title>Королівські шахи</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="crown">♛</div>
+      <div><h1>Королівські шахи</h1><p>Грай. Думай. Перемагай.</p></div>
+    </header>
+    <section class="status-panel">
+      <span class="live-dot"></span><span id="status">Завантаження шахів…</span>
+    </section>
+    <section class="game-layout">
+      <div class="board-wrap">
+        <div class="player-label"><span>♚</span><strong>Чорні</strong><small id="black-captured"></small></div>
+        <div id="board" class="board" aria-label="Шахова дошка"></div>
+        <div class="player-label"><span>♔</span><strong>Білі</strong><small id="white-captured"></small></div>
+      </div>
+      <aside class="side">
+        <div class="turn-card"><small>ЗАРАЗ ХІД</small><strong id="turn">Білі</strong></div>
+        <div class="moves-head"><strong>Історія ходів</strong><button id="undo" class="small-btn">Скасувати</button></div>
+        <ol id="moves" class="moves"><li class="empty">Поки ходів немає</li></ol>
+        <button id="new-game" class="primary">Нова партія</button>
+        <p class="hint">Поки що це перша локальна версія для гри на одному телефоні. Онлайн, профілі та рейтинг додаватимемо наступними етапами.</p>
+      </aside>
+    </section>
+    <footer>КОРОЛІВСЬКІ ШАХИ · версія 0.1.0</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
