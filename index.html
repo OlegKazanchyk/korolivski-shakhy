@@ -14,9 +14,36 @@
       <div class="crown">♛</div>
       <div><h1>Королівські шахи</h1><p>Грай. Думай. Перемагай.</p></div>
     </header>
-    <section class="status-panel">
+    <section class="status-panel" aria-live="polite">
       <span class="live-dot"></span><span id="status">Завантаження шахів…</span>
     </section>
+
+    <section class="settings-panel">
+      <div class="settings-title">НАЛАШТУВАННЯ ПАРТІЇ</div>
+      <div class="settings-grid">
+        <label>Режим гри
+          <select id="mode">
+            <option value="computer" selected>Проти комп'ютера</option>
+            <option value="local">Двоє на одному телефоні</option>
+          </select>
+        </label>
+        <label>Складність
+          <select id="difficulty">
+            <option value="1">Легка</option>
+            <option value="2" selected>Середня</option>
+            <option value="3">Складна</option>
+          </select>
+        </label>
+        <label>Грати за
+          <select id="player-color">
+            <option value="w" selected>Білих</option>
+            <option value="b">Чорних</option>
+          </select>
+        </label>
+        <label class="sound-setting"><span>Звуки</span><span class="sound-control"><input id="sound-toggle" type="checkbox" checked> Увімкнено</span></label>
+      </div>
+    </section>
+
     <section class="game-layout">
       <div class="board-wrap">
         <div class="player-label"><span>♚</span><strong>Чорні</strong><small id="black-captured"></small></div>
@@ -24,14 +51,14 @@
         <div class="player-label"><span>♔</span><strong>Білі</strong><small id="white-captured"></small></div>
       </div>
       <aside class="side">
-        <div class="turn-card"><small>ЗАРАЗ ХІД</small><strong id="turn">Білі</strong></div>
+        <div class="turn-card"><small>ЗАРАЗ ХІД</small><strong id="turn">Білі</strong><p id="turn-note">Твоя черга</p></div>
         <div class="moves-head"><strong>Історія ходів</strong><button id="undo" class="small-btn">Скасувати</button></div>
         <ol id="moves" class="moves"><li class="empty">Поки ходів немає</li></ol>
         <button id="new-game" class="primary">Нова партія</button>
-        <p class="hint">Поки що це перша локальна версія для гри на одному телефоні. Онлайн, профілі та рейтинг додаватимемо наступними етапами.</p>
+        <p class="hint">Комп'ютер думає самостійно. На складному рівні він аналізує більше можливих продовжень. Для першого запуску звуку торкнися будь-якої кнопки.</p>
       </aside>
     </section>
-    <footer>КОРОЛІВСЬКІ ШАХИ · версія 0.1.0</footer>
+    <footer>КОРОЛІВСЬКІ ШАХИ · версія 0.2.0</footer>
   </main>
   <script type="module" src="app.js"></script>
 </body>
