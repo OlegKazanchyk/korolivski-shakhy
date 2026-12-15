@@ -1,54 +1,75 @@
-
 <!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10131a">
-<meta name="description" content="Королівські шахи — грай, думай, перемагай!">
+<meta name="theme-color" content="#1a070e">
+<meta name="description" content="Королівські шахи — стратегія, розум, перемога!">
 <title>Королівські шахи</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="app">
+<div class="app" id="app" data-page="home">
 
-<header>
-  <div class="crown">♛</div>
-  <div>
-    <h1>Королівські шахи</h1>
-    <p>Грай. Думай. Перемагай.</p>
-  </div>
+<header class="topbar">
+  <div class="brand"><span>♛</span> Королівські шахи</div>
+  <nav class="nav" aria-label="Головне меню">
+    <button class="nav-btn" data-page="home">Головна</button>
+    <button class="nav-btn" data-page="game">Гра</button>
+    <button class="nav-btn" data-page="setup">Нова гра</button>
+    <button class="nav-btn" data-page="hall">Рейтинг</button>
+    <button class="nav-btn" data-page="settings">Налаштування</button>
+  </nav>
 </header>
 
-<nav class="main-nav" aria-label="Головне меню">
-  <button class="nav-btn active" data-page="game">Головна</button>
-  <button class="nav-btn" data-page="hall">Королівський зал</button>
-  <button class="nav-btn" data-page="settings">Налаштування</button>
-</nav>
+<!-- ГОЛОВНА -->
+<section id="page-home" class="page home">
+  <div class="home-bar">
+    <div class="brand"><span>♛</span> Королівські шахи</div>
+    <button id="home-sound" class="sound-btn" type="button">🔊 Звук</button>
+  </div>
 
-<section id="page-game" class="page">
-  <section class="status-panel" aria-live="polite">
-    <span class="live-dot"></span>
-    <span id="status">Завантаження шахів…</span>
-  </section>
+  <div class="hero">
+    <div class="hero-crown">♛</div>
+    <h1>Королівські<br>шахи</h1>
+    <p class="tagline">Стратегія. Розум. Перемога.</p>
+    <button id="home-new" class="cta" type="button">▶&nbsp; Нова гра</button>
+    <button id="home-continue" class="ghost hidden" type="button">Продовжити партію</button>
+  </div>
 
-  <section class="stats-grid" aria-label="Статистика">
-    <div class="stat"><strong>—</strong><span>Онлайн</span></div>
-    <div class="stat"><strong>—</strong><span>Активні ігри</span></div>
-    <div class="stat"><strong>—</strong><span>Усього гравців</span></div>
-  </section>
+  <div class="tiles">
+    <button class="tile" type="button" data-start="computer"><span class="tile-ico">♞</span>Гравець<br>vs Комп'ютер</button>
+    <button class="tile" type="button" data-start="local"><span class="tile-ico">♞♘</span>Гравець<br>vs Гравець</button>
+    <button class="tile" type="button" data-page="hall"><span class="tile-ico">▂▄▆</span>Рейтинг<br>і статистика</button>
+    <button class="tile" type="button" data-page="settings"><span class="tile-ico">⚙</span>Налаштування</button>
+  </div>
 
-  <section class="settings-panel">
-    <div class="settings-title">НАЛАШТУВАННЯ ПАРТІЇ</div>
-    <div class="settings-grid">
+  <div class="banner">
+    <div class="banner-ico">🏆</div>
+    <div>
+      <strong>Покажи свій розум у грі!</strong>
+      <p>Королівські шахи — це не просто гра, а мистецтво стратегії та логіки.</p>
+    </div>
+    <ul>
+      <li>Грайте з комп'ютером</li>
+      <li>Змагайтеся з друзями</li>
+      <li>Вивчайте шахові стратегії</li>
+    </ul>
+  </div>
+</section>
+
+<!-- НОВА ПАРТІЯ -->
+<section id="page-setup" class="page pad hidden">
+  <div class="card">
+    <h2>Нова партія</h2>
+    <div class="form">
       <label>Режим гри
         <select id="mode">
           <option value="computer" selected>Проти комп'ютера</option>
           <option value="local">Двоє на одному телефоні</option>
         </select>
       </label>
-
       <label>Складність
         <select id="difficulty">
           <option value="1">Легка</option>
@@ -57,14 +78,12 @@
           <option value="4">Суперскладна</option>
         </select>
       </label>
-
       <label>Грати за
         <select id="player-color">
           <option value="w" selected>Білих</option>
           <option value="b">Чорних</option>
         </select>
       </label>
-
       <label>Час кожному
         <select id="time-control">
           <option value="0">Без годинника</option>
@@ -75,101 +94,110 @@
         </select>
       </label>
     </div>
-  </section>
+    <br>
+    <button id="start-game" class="primary" type="button">Почати гру</button>
+  </div>
+</section>
 
-  <section class="game-layout">
-    <div class="board-wrap">
-      <div class="player-label">
-        <span>♚</span>
-        <strong>Чорні</strong>
-        <time id="black-clock">10:00</time>
-        <small id="black-captured"></small>
-      </div>
+<!-- ГРА -->
+<section id="page-game" class="page pad hidden">
+  <div class="status-panel" aria-live="polite">
+    <span class="live-dot"></span><span id="status">Обери параметри й натисни «Почати гру».</span>
+  </div>
 
-      <div id="board" class="board" aria-label="Шахова дошка"></div>
-
-      <div class="player-label">
-        <span>♔</span>
-        <strong>Білі</strong>
-        <time id="white-clock">10:00</time>
-        <small id="white-captured"></small>
-      </div>
+  <div class="game-grid">
+    <div class="pcard area-top">
+      <div class="avatar b">&#9823;&#xFE0E;</div>
+      <div class="pinfo"><strong id="black-name">Комп'ютер</strong><small>Чорні</small></div>
+      <time id="black-clock">10:00</time>
+      <div class="captured" id="black-captured"></div>
     </div>
 
-    <aside class="side">
-      <div class="turn-card">
+    <div class="board-wrap area-board">
+      <div id="board" class="board" aria-label="Шахова дошка"></div>
+    </div>
+
+    <div class="pcard area-bottom">
+      <div class="avatar w">&#9823;&#xFE0E;</div>
+      <div class="pinfo"><strong id="white-name">Гравець</strong><small>Білі</small></div>
+      <time id="white-clock">10:00</time>
+      <div class="captured" id="white-captured"></div>
+    </div>
+
+    <div class="controls area-controls">
+      <button id="undo" class="small-btn" type="button">↶ Повернути хід</button>
+      <button id="restart" class="small-btn" type="button">⟳ Нова гра</button>
+      <button id="save-game" class="small-btn" type="button">💾 Зберегти гру</button>
+      <button id="load-game" class="small-btn" type="button">📂 Завантажити</button>
+    </div>
+
+    <aside class="info area-info">
+      <div class="panel turn-card">
         <small>ЗАРАЗ ХІД</small>
         <strong id="turn">Білі</strong>
         <p id="turn-note">Твоя черга</p>
       </div>
 
-      <div class="moves-head">
-        <strong>Історія ходів</strong>
-        <button id="undo" class="small-btn" title="Повернути хід">↶ Назад</button>
+      <div class="panel">
+        <div class="adv-title">♛ <span id="adv-label">Рівна гра</span></div>
+        <div class="bar"><i id="adv-fill" style="width:50%"></i></div>
+        <div class="adv-row"><span id="adv-w">Білі: 50%</span><span id="adv-b">Чорні: 50%</span></div>
       </div>
 
-      <ol id="moves" class="moves">
-        <li class="empty">Поки ходів немає</li>
-      </ol>
+      <div class="panel">
+        <h4>Історія ходів</h4>
+        <ol id="moves" class="moves"><li class="empty">Поки ходів немає</li></ol>
+      </div>
 
-      <button id="new-game" class="primary">Нова партія</button>
-
-      <p class="hint">
-        У грі проти комп'ютера кнопка «Назад» скасовує твій хід і відповідь комп'ютера.
-      </p>
+      <div class="panel">
+        <h4>💡 Порада</h4>
+        <p class="tip" id="tip">Контроль центру дає перевагу.</p>
+      </div>
     </aside>
-  </section>
-</section>
-
-<section id="page-hall" class="page hidden">
-  <section class="status-panel">
-    <span class="live-dot"></span>
-    <span>Відкритий для всіх Королівський зал</span>
-  </section>
-
-  <div class="royal-card">
-    <div class="royal-crown">♛</div>
-    <h2>Королівський зал</h2>
-    <p>
-      Тут зберігатимуться найкращі партії та перемоги.
-      Поки що показуємо записи, збережені на цьому пристрої.
-    </p>
-    <h3>Збережені партії</h3>
-    <ol id="saved-games" class="saved-games">
-      <li class="empty">Поки записів немає</li>
-    </ol>
   </div>
 </section>
 
-<section id="page-settings" class="page hidden">
-  <section class="settings-panel">
-    <div class="settings-title">НАЛАШТУВАННЯ</div>
+<!-- РЕЙТИНГ -->
+<section id="page-hall" class="page pad hidden">
+  <div class="profile-card">
+    <div class="pc-rating"><b id="pc-rating">1200</b><small>РЕЙТИНГ</small></div>
+    <div class="pc-avatar" id="pc-avatar">ГР</div>
+    <input id="player-name" type="text" maxlength="20" placeholder="Твоє ім'я" aria-label="Ім'я гравця">
+    <div id="pc-title" class="pc-title">Любитель</div>
+    <div class="medals">
+      <div><b id="pc-wins">0</b><span>ПЕРЕМОГИ</span></div>
+      <div><b id="pc-draws">0</b><span>НІЧИЇ</span></div>
+      <div><b id="pc-losses">0</b><span>ПОРАЗКИ</span></div>
+    </div>
+    <div class="pc-line"><span>Партій</span><b id="pc-games">0</b></div>
+    <div class="pc-line"><span>Відсоток перемог</span><b id="pc-winrate">—</b></div>
+    <p class="hint">Рейтинг і статистика рахуються в іграх проти комп'ютера й зберігаються на цьому пристрої.</p>
+  </div>
 
-    <label class="check-row">
-      <input id="sound-toggle" type="checkbox" checked>
-      Звуки ходів і сигнал мого ходу
-    </label>
-
-    <label class="check-row">
-      <input id="record-toggle" type="checkbox">
-      Зберігати записи моїх партій
-    </label>
-
-    <p class="hint">
-      Зберігається історія ходів (PGN) на цьому пристрої.
-      Це не відеозапис екрана. Для справжнього онлайну,
-      профілів, чатів і спільного залу потрібен сервер.
-    </p>
-
-    <button id="clear-records" class="small-btn">
-      Видалити всі мої записи
-    </button>
-  </section>
+  <div class="card">
+    <h3>Збережені партії</h3>
+    <ol id="saved-games" class="saved-games"><li class="empty">Поки записів немає</li></ol>
+  </div>
 </section>
 
-<footer>КОРОЛІВСЬКІ ШАХИ · версія 0.3.0</footer>
+<!-- НАЛАШТУВАННЯ -->
+<section id="page-settings" class="page pad hidden">
+  <div class="card">
+    <h2>Налаштування</h2>
+    <label class="check-row"><input id="sound-toggle" type="checkbox" checked> Звуки ходів і сигнал мого ходу</label>
+    <label class="check-row"><input id="record-toggle" type="checkbox"> Зберігати записи моїх партій</label>
+    <p class="hint">Зберігається історія ходів (PGN) на цьому пристрої. Це не відеозапис екрана. Для справжнього онлайну, профілів, чатів і спільного залу потрібен сервер.</p>
+    <div class="btn-row">
+      <button id="clear-records" class="small-btn" type="button">Видалити всі мої записи</button>
+      <button id="reset-stats" class="small-btn" type="button">Скинути рейтинг і статистику</button>
+    </div>
+  </div>
+</section>
 
-</main>
+<footer class="foot">КОРОЛІВСЬКІ ШАХИ · версія 0.4.0</footer>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
