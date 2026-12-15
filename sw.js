@@ -1,5 +1,6 @@
-const CACHE = "korolivski-shakhy-v0-4-0";/ міняй при кожному оновленні
+const CACHE = "korolivski-shakhy-v0-4-0"; // міняй при кожному оновленні
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest"];
+const CHESS_CDN = "https://cdn.jsdelivr.net/npm/chess.js@";
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
@@ -16,15 +17,22 @@ self.addEventListener("activate", event => {
 
 // Спочатку мережа, кеш лише коли немає інтернету
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const sameOrigin = new URL(req.url).origin === self.location.origin;
+  const isChessLib = req.url.startsWith(CHESS_CDN);
+  if (!sameOrigin && !isChessLib) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(req)
       .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(cache => cache.put(req, copy));
+        }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(req))
   );
 });
