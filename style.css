@@ -49,6 +49,17 @@ button{cursor:pointer}
 .banner ul{list-style:none;margin:0 0 0 auto;padding:0;display:grid;gap:4px}
 .banner li::before{content:"✔";color:var(--gold);margin-right:8px}
 
+/* Декоративні фігури на головній (без фото) */
+.home{position:relative;overflow:hidden}
+.home::before,.home::after{
+  position:absolute;bottom:24%;line-height:1;
+  font-size:min(48vw,380px);
+  color:rgba(216,181,109,.13);
+  pointer-events:none;z-index:0}
+.home::before{content:"\265A\FE0E";left:-7%}
+.home::after{content:"\265E\FE0E";right:-7%;transform:scaleX(-1)}
+.home > *{position:relative;z-index:1}
+
 /* Картки, форми */
 .card{background:linear-gradient(#2a1220,#1b0a13);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
 .card h2,.card h3{margin:0 0 12px;color:var(--gold2)}
@@ -137,4 +148,4 @@ select:disabled{opacity:.5}
 .saved-games li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#10131a;border:1px solid var(--gold);color:var(--gold2);padding:10px 16px;border-radius:12px;transition:.25s;z-index:100000;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
