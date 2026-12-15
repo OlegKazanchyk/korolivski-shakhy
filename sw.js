@@ -1,4 +1,4 @@
-const CACHE = "korolivski-shakhy-v0-3-1"; // міняй при кожному оновленні
+const CACHE = "korolivski-shakhy-v0-4-0";/ міняй при кожному оновленні
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
