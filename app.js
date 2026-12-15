@@ -1,4 +1,3 @@
-
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 
 const game = new Chess();
@@ -39,6 +38,7 @@ let lastTick = 0;
 let gameStarted = false;
 let pendingPromotion = null;
 let promotionDialog = null;
+let timeoutLoser = null;
 
 function createPromotionDialog() {
   promotionDialog = document.createElement("div");
@@ -253,8 +253,11 @@ function startClock(color) {
       stopClock();
       gameStarted = false;
 
-      statusEl.textContent =
-        `Час вийшов. Перемогли ${loser === "w" ? "чорні" : "білі"}.`;
+      // Зупиняємо пошук комп'ютера, якщо він ще думає
+      searchToken++;
+      aiThinking = false;
+
+      timeoutLoser = loser;
 
       render();
     }
@@ -264,6 +267,14 @@ function startClock(color) {
 }
 
 function updateStatus() {
+  if (timeoutLoser) {
+    statusEl.textContent =
+      `Час вийшов. Перемогли ${timeoutLoser === "w" ? "чорні" : "білі"}.`;
+
+    $("turn-note").textContent = "Партія завершена";
+    return;
+  }
+
   if (game.isCheckmate()) {
     statusEl.textContent =
       `Мат! Перемогли ${game.turn() === "w" ? "чорні" : "білі"}.`;
@@ -448,12 +459,17 @@ function renderSavedGames() {
 
     btn.addEventListener("click", () => {
       try {
+        searchToken++;
+        aiThinking = false;
+        timeoutLoser = null;
+
         game.loadPgn(item.pgn);
 
         gameStarted = false;
         stopClock();
 
         selected = null;
+        legalTargets = [];
         lastMove = null;
 
         render();
@@ -565,6 +581,9 @@ function evaluate(color) {
   let score = 0;
   const board = game.board();
 
+  // moveNumber() працює миттєво, на відміну від history()
+  const lateGame = game.moveNumber() > 10;
+
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) {
       const p = board[r][c];
@@ -587,7 +606,7 @@ function evaluate(color) {
           center * 2;
       }
 
-      if (p.type === "k" && game.history().length > 20) {
+      if (p.type === "k" && lateGame) {
         pos = center * 2;
       }
 
@@ -732,6 +751,7 @@ function startGame() {
 
   searchToken++;
   aiThinking = false;
+  timeoutLoser = null;
 
   pendingPromotion = null;
   promotionDialog.style.display = "none";
@@ -774,6 +794,7 @@ function startGame() {
 function undoMove() {
   audio();
 
+  if (timeoutLoser) return;
   if (!game.history().length) return;
 
   if (aiThinking) {
@@ -807,6 +828,13 @@ function undoMove() {
 
   startClock(game.turn());
   render();
+
+  // Якщо після «Назад» черга комп'ютера (граємо чорними) — він має піти
+  if (gameMode === "computer" &&
+      !game.isGameOver() &&
+      game.turn() === aiColor) {
+    scheduleAI();
+  }
 }
 
 function showPage(name) {
