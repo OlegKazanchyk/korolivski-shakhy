@@ -72,3 +72,5 @@ input,select{padding:10px;border-radius:8px;border:1px solid var(--gold);backgro
 .m em{display:block;color:var(--gold);margin-top:4px}
 button.ghost,.m button{background:transparent;border:1px solid #d8b45e88;border-radius:8px;color:var(--gold);padding:4px 10px;cursor:pointer;width:auto;display:inline-block;margin:4px 0 0}
 .row button{width:auto;margin:0}
+#game>*{min-width:0}
+html,body{overflow-x:hidden}
