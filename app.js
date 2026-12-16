@@ -4,7 +4,7 @@ const START='rnbqkbnrpppppppp'+' '.repeat(32)+'PPPPPPPPRNBQKBNR';
 const NM=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
 const DR=[[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
 const V={p:1,n:3,b:3,r:5,q:9,k:0};
-let S,sel=null,moves=[],hist=[],vsAI=true,last=null,over=false;
+let S,sel=null,moves=[],hist=[],vsAI=true,last=null,over=false,AIS='b',FLIP=false;
 const isW=p=>p!==' '&&p<'a';
 
 function att(b,sq,byW){const r=sq>>3,c=sq&7;
@@ -50,8 +50,8 @@ function legal(s,i){const w=s.turn==='w';
   return gen(s,i).filter(m=>{const n=apply(s,m);return!att(n.b,n.b.indexOf(w?'K':'k'),!w)})}
 function all(s){const r=[];s.b.forEach((p,i)=>{if(p!==' '&&isW(p)===(s.turn==='w'))r.push(...legal(s,i))});return r}
 
-function draw(){const bd=$('board');bd.innerHTML='';
-  for(let i=0;i<64;i++){const q=S.b[i],d=document.createElement('button');
+function draw(){FLIP=vsAI?AIS==='w':(CFG.rot&&S.turn==='b');const bd=$('board');bd.innerHTML='';
+  for(let k=0;k<64;k++){const i=FLIP?63-k:k,q=S.b[i],d=document.createElement('button');
     d.className='sq '+(((i>>3)+(i&7))%2?'dk':'lt');
     if(i===sel)d.classList.add('sel');
     if(last&&(i===last.f||i===last.t))d.classList.add('lm');
@@ -61,33 +61,31 @@ function draw(){const bd=$('board');bd.innerHTML='';
     d.onclick=()=>click(i);bd.append(d)}
   const w=S.turn==='w',ck=att(S.b,S.b.indexOf(w?'K':'k'),!w);
   over=!all(S).length;
-  $('status').textContent=over?(ck?'Мат! Перемогли '+(w?'чорні':'білі'):'Пат: нічия'):(w?'Хід білих':'Хід чорних')+(ck?', шах!':'')}
+  $('status').textContent=over?(ck?'Мат! Перемогли '+(w?'чорні':'білі'):'Пат: нічия'):(w?'Хід білих':'Хід чорних')+(ck?', шах!':'');if(window.onDraw)onDraw(ck)}
 
-function click(i){if(over||(vsAI&&S.turn==='b'))return;
+function click(i){if(over||(vsAI&&S.turn===AIS))return;
   const m=moves.find(x=>x.t===i);if(m){play(m);return}
   const q=S.b[i];
   if(q!==' '&&isW(q)===(S.turn==='w')){sel=i;moves=legal(S,i)}else{sel=null;moves=[]}
   draw()}
 
-function play(m){hist.push(S);last=m;S=apply(S,m);sel=null;moves=[];draw();
-  if(vsAI&&!over&&S.turn==='b')setTimeout(ai,350)}
+function play(m){hist.push(S);mlog.push(m);last=m;S=apply(S,m);sel=null;moves=[];draw();
+  if(vsAI&&!over&&S.turn===AIS)setTimeout(ai,350)}
 
 const mat=b=>{let s=0;for(const q of b)if(q!==' ')s+=(isW(q)?-1:1)*V[q.toLowerCase()];return s};
-function ai(){if(S.turn!=='b')return;const ms=all(S);if(!ms.length)return;
-  let best=-1e9,pick=ms[0];
-  for(const m of ms){const n=apply(S,m),rep=all(n);let v=mat(n.b);
-    for(const r of rep){const x=mat(apply(n,r).b);if(x<v)v=x}
-    if(!rep.length&&att(n.b,n.b.indexOf('K'),false))v=1000;
+const M=b=>AIS==='b'?mat(b):-mat(b);
+function ai(){if(S.turn!==AIS||tmo)return;const ms=all(S);if(!ms.length)return;
+  let best=-1e9,pick=ms[0];if(CFG.lv==='easy'){play(ms[Math.random()*ms.length|0]);return}
+  for(const m of ms){const n=apply(S,m),rep=all(n);let v=M(n.b);
+    for(const r of rep){const x=M(apply(n,r).b);if(x<v)v=x}
+    if(!rep.length&&att(n.b,n.b.indexOf(AIS==='b'?'K':'k'),AIS==='w'))v=1000;
     v+=Math.random()*.3;if(v>best){best=v;pick=m}}
   play(pick)}
 
 function start(a){vsAI=a;S={b:[...START],c:'KQkq',ep:-1,turn:'w'};hist=[];last=null;sel=null;moves=[];
-  $('home').hidden=true;$('game').hidden=false;draw()}
+  go('game');onStart();draw();if(vsAI&&AIS==='w')setTimeout(ai,400)}
 
-$('btn-ai').onclick=()=>start(true);
-$('btn-2p').onclick=()=>start(false);
 $('again').onclick=()=>start(vsAI);
-$('menu').onclick=()=>{$('game').hidden=true;$('home').hidden=false};
-$('undo').onclick=()=>{let n=vsAI?2:1;while(n--&&hist.length)S=hist.pop();last=null;sel=null;moves=[];draw()};
+$('undo').onclick=()=>{let n=vsAI?2:1;while(n--&&hist.length)S=hist.pop();last=null;sel=null;moves=[];draw();if(vsAI&&S.turn===AIS&&!over)setTimeout(ai,350)};
 
-if('serviceWorker'in navigator)addEventL
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
