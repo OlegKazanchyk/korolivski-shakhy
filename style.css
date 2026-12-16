@@ -1,4 +1,4 @@
-:root{--gold:#d8b45e;--iv:#f3e6c8;--bg:#1a0610;--sz:min(94vw,640px)}
+:root{--gold:#d8b45e;--iv:#f3e6c8;--bg:#1a0610;--sz:min(calc(100vw - 80px),640px)}
 @media(min-width:901px){:root{--sz:min(52vw,calc(100vh - 170px),640px)}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
