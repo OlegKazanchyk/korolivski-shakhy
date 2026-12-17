@@ -7,7 +7,8 @@ button,input,select{font:inherit;color:inherit}
 header{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:8px 14px;border-bottom:1px solid var(--gold);background:#12040acc}
 .brand{font-size:clamp(20px,5.5vw,26px);color:var(--gold);font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
 .sw{display:flex;gap:6px;align-items:center}
-.gear{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:24px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e66;border-radius:50%;cursor:pointer;flex:none}
+.gear{position:relative;width:19px;height:19px;padding:0;display:grid;place-items:center;font-size:13px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e66;border-radius:50%;cursor:pointer;flex:none;margin-right:6px}
+.gear::after,.tools .ib::after{content:"";position:absolute;inset:-9px}
 .gear:active{background:var(--gold);color:#2b0912}
 .screen{padding:20px 14px 40px;max-width:1200px;margin:auto}
 .hero{text-align:center;padding:10px 0}
@@ -15,11 +16,12 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:8px 14p
 h1{font-size:clamp(40px,8vw,76px);margin:0;color:var(--gold);line-height:1.05}
 h2,h3,h4{color:var(--gold);margin:.4em 0}
 .hero p{font-size:22px;margin:8px 0 20px}
-.big{font-size:26px;padding:14px 48px;border-radius:40px;border:2px solid var(--gold);background:linear-gradient(#7a1832,#46091a);cursor:pointer;font-weight:700}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
-.tiles button,.soon{background:linear-gradient(#5a1228,#3a0a18);border:1px solid var(--gold);border-radius:14px;padding:18px 10px;cursor:pointer;text-align:center;font-size:20px}
-.tiles i{display:block;font-style:normal;font-size:34px;color:var(--gold)}
+.big{font-size:16px;padding:7px 24px;border-radius:24px;border:1.5px solid var(--gold);background:linear-gradient(#7a1832,#46091a);cursor:pointer;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,100px));justify-content:center;gap:8px;margin:20px 0}
+.tiles button,.soon{background:linear-gradient(#5a1228,#3a0a18);border:1px solid var(--gold);border-radius:10px;padding:8px 4px;cursor:pointer;text-align:center;font-size:14px;line-height:1.2;color:var(--iv)}
+.tiles i{display:block;font-style:normal;font-size:20px;color:var(--gold)}
 .soon{opacity:.75;cursor:default}
+.soon small{font-size:11px;opacity:.8}
 .ban{border:1px solid var(--gold);border-radius:18px;padding:16px 22px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;background:#2b091299}
 .ban p{margin:0}.ban ul{margin:0;padding:0;list-style:none}.ban li::before{content:"\2713  ";color:var(--gold)}
 #game{display:grid;gap:16px;justify-content:center;align-items:start;grid-template-columns:minmax(0,1fr)}
@@ -46,8 +48,8 @@ h2,h3,h4{color:var(--gold);margin:.4em 0}
 .pl.act{box-shadow:0 0 0 2px var(--gold)}
 .side button{display:block;width:100%;margin-bottom:8px;padding:10px;border-radius:8px;border:1px solid #d8b45e66;background:#2b0912;cursor:pointer}
 /* кнопки-іконки: назад, зберегти, завантажити */
-.tools{display:flex;gap:8px;margin-bottom:10px}
-.tools .ib{width:46px;height:46px;margin:0;padding:0;display:grid;place-items:center;font-size:24px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e88;border-radius:10px;cursor:pointer;flex:none}
+.tools{display:flex;gap:16px;margin:4px 0 14px 6px}
+.tools .ib{position:relative;width:23px;height:23px;margin:0;padding:0;display:grid;place-items:center;font-size:13px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e88;border-radius:6px;cursor:pointer;flex:none}
 .tools .ib:active{background:var(--gold);color:#2b0912}
 /* смужка гравця зліва + його ходи, фігури, тактика справа */
 .pr{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
@@ -71,7 +73,7 @@ h2,h3,h4{color:var(--gold);margin:.4em 0}
 .form{display:grid;gap:14px;max-width:420px;margin:auto}.form label{display:grid;gap:4px}
 input,select{padding:10px;border-radius:8px;border:1px solid var(--gold);background:#2b0912}
 .row{display:flex;gap:8px}.row input{flex:1}
-.row button,#share{padding:10px 16px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#2b0912;font-weight:700;cursor:pointer}
+.row button,#share{padding:5px 12px;font-size:14px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#2b0912;font-weight:700;cursor:pointer}
 #fl{list-style:none;padding:0}#fl li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #d8b45e33}
 #lang{position:fixed;inset:0;z-index:9;background:#12040af2;display:grid;place-items:center;overflow:auto;padding:16px}
 .lw{max-width:660px;text-align:center}
@@ -80,7 +82,7 @@ input,select{padding:10px;border-radius:8px;border:1px solid var(--gold);backgro
 #msgs{max-height:200px;overflow:auto;display:grid;gap:8px;margin-bottom:8px}
 .m{background:#3a0a18;border-radius:10px;padding:8px 10px}.m.me{background:#5a1228;justify-self:end}
 .m em{display:block;color:var(--gold);margin-top:4px}
-button.ghost,.m button{background:transparent;border:1px solid #d8b45e88;border-radius:8px;color:var(--gold);padding:4px 10px;cursor:pointer;width:auto;display:inline-block;margin:4px 0 0}
+button.ghost,.m button{background:transparent;border:1px solid #d8b45e88;border-radius:8px;color:var(--gold);padding:3px 8px;font-size:14px;cursor:pointer;width:auto;display:inline-block;margin:4px 0 0}
 .row button{width:auto;margin:0}
 #game>*{min-width:0}
 html,body{overflow-x:hidden}
