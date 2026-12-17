@@ -8,8 +8,12 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:8px 14p
 .brand{font-size:clamp(20px,5.5vw,26px);color:var(--gold);font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
 .sw{display:flex;gap:6px;align-items:center}
 .gear{position:relative;width:19px;height:19px;padding:0;display:grid;place-items:center;font-size:13px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e66;border-radius:50%;cursor:pointer;flex:none;margin-right:6px}
-.gear::after,.tools .ib::after{content:"";position:absolute;inset:-9px}
+.gear::after,.tools .ib::after,.back::after{content:"";position:absolute;inset:-9px}
 .gear:active{background:var(--gold);color:#2b0912}
+/* кнопка «назад на головну» зверху зліва */
+.back{position:relative;width:23px;height:23px;margin:0 0 10px;padding:0;display:grid;place-items:center;color:var(--gold);background:#2b0912;border:1px solid #d8b45e88;border-radius:6px;cursor:pointer}
+.back:active{background:var(--gold);color:#2b0912}
+.back svg,.tools .ib svg{width:13px;height:13px;display:block}
 .screen{padding:20px 14px 40px;max-width:1200px;margin:auto}
 .hero{text-align:center;padding:10px 0}
 .crown{font-size:96px;color:var(--gold);line-height:1}
