@@ -70,6 +70,8 @@ function click(i){if(over||(vsAI&&S.turn===AIS))return;
   draw()}
 
 function play(m){hist.push(S);mlog.push(m);last=m;S=apply(S,m);sel=null;moves=[];draw();
+  const w=S.turn==='w',ck=att(S.b,S.b.indexOf(w?'K':'k'),!w);
+  if(window.sfx)sfx.move({check:ck,mate:over&&ck,stale:over&&!ck,winner:w?'b':'w',vsAI:vsAI,ai:AIS});
   if(vsAI&&!over&&S.turn===AIS)setTimeout(ai,350)}
 
 const mat=b=>{let s=0;for(const q of b)if(q!==' ')s+=(isW(q)?-1:1)*V[q.toLowerCase()];return s};
