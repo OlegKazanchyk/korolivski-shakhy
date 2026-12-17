@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1a0610">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=5">
+<link rel="stylesheet" href="./style.css?v=6">
 </head>
 <body>
 <header>
@@ -38,22 +38,34 @@
 
 <section id="game" class="screen" hidden>
   <aside class="side">
-    <div class="pl" id="p1"><b id="n1">Гравець</b><small id="s1">Білі</small><time id="t1">10:00</time></div>
-    <button id="undo">Повернути хід</button>
-    <button id="again">Нова гра</button>
-    <button id="sv">Зберегти гру</button>
-    <button id="ld">Завантажити</button>
-    <div class="pl" id="p2"><b id="n2">Комп’ютер</b><small id="s2">Чорні</small><time id="t2">10:00</time></div>
+    <div class="tools">
+      <button id="undo" class="ib" aria-label="Повернути хід" title="Повернути хід">&#8592;&#xFE0E;</button>
+      <button id="sv" class="ib" aria-label="Зберегти гру" title="Зберегти гру">&#128190;&#xFE0E;</button>
+      <button id="ld" class="ib" aria-label="Завантажити гру" title="Завантажити гру">&#8595;&#xFE0E;</button>
+      <button id="again" hidden aria-hidden="true" tabindex="-1"></button>
+    </div>
+    <div class="pr">
+      <div class="pl" id="p1"><b id="n1">Гравець</b><small id="s1">Білі</small><time id="t1">10:00</time></div>
+      <div class="pi">
+        <p class="mvs" id="m1">—</p>
+        <p class="adv" id="a1"></p>
+        <p class="tac" id="k1"></p>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pl" id="p2"><b id="n2">Комп’ютер</b><small id="s2">Чорні</small><time id="t2">10:00</time></div>
+      <div class="pi">
+        <p class="mvs" id="m2">—</p>
+        <p class="adv" id="a2"></p>
+        <p class="tac" id="k2"></p>
+      </div>
+    </div>
   </aside>
   <div class="mid">
     <p id="status" role="status">Хід білих</p>
     <div class="bw"><div class="rk" id="rk"></div><div id="board" aria-label="Шахова дошка"></div><div class="fl" id="fk"></div></div>
   </div>
   <aside class="side">
-    <div class="box"><h3>Ігрова інформація</h3><p id="mv">—</p>
-      <h4>Захоплені фігури</h4><p class="cp" id="c1"></p><p class="cp" id="c2"></p>
-      <h4 id="advt">Рівна гра</h4><div class="bar0"><i id="adv" style="width:50%"></i></div><p id="pct">Білі: 50%, чорні: 50%</p>
-    </div>
     <div class="box"><b>Порада:</b> контроль центру дає перевагу.</div>
     <div class="box" id="chat"><h3>Чат</h3><div id="msgs"></div><p class="note">Чат працює в онлайн-партії.</p><div class="row"><input id="cin" maxlength="200" placeholder="Написати повідомлення" disabled><button id="csend" disabled>Надіслати</button></div><p><button id="cdemo" class="ghost">Приклад чужою мовою</button></p></div>
   </aside>
