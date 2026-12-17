@@ -4,12 +4,11 @@
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%;color:var(--iv);font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;background:radial-gradient(ellipse at 50% 0,#5c1527,var(--bg) 70%) fixed}
 button,input,select{font:inherit;color:inherit}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--gold);background:#12040acc}
-.brand{font-size:26px;color:var(--gold);font-weight:700;display:flex;gap:8px;align-items:center}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{background:#2b0912;border:1px solid #d8b45e66;border-radius:8px;padding:8px 14px;cursor:pointer}
-nav button.on,nav .gold{background:var(--gold);color:#2b0912;font-weight:700}
+header{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:8px 14px;border-bottom:1px solid var(--gold);background:#12040acc}
+.brand{font-size:clamp(20px,5.5vw,26px);color:var(--gold);font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
 .sw{display:flex;gap:6px;align-items:center}
+.gear{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:24px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e66;border-radius:50%;cursor:pointer;flex:none}
+.gear:active{background:var(--gold);color:#2b0912}
 .screen{padding:20px 14px 40px;max-width:1200px;margin:auto}
 .hero{text-align:center;padding:10px 0}
 .crown{font-size:96px;color:var(--gold);line-height:1}
@@ -74,3 +73,4 @@ button.ghost,.m button{background:transparent;border:1px solid #d8b45e88;border-
 .row button{width:auto;margin:0}
 #game>*{min-width:0}
 html,body{overflow-x:hidden}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
