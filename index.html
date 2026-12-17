@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1a0610">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=8">
+<link rel="stylesheet" href="./style.css?v=9">
 </head>
 <body>
 <header>
@@ -40,9 +40,9 @@
 <section id="game" class="screen" hidden>
   <aside class="side">
     <div class="tools">
-      <button id="undo" class="ib" aria-label="Повернути хід" title="Повернути хід">&#8592;&#xFE0E;</button>
+      <button id="undo" class="ib" aria-label="Повернути хід" title="Повернути хід"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 9l5 5"/><path d="M3 9h11a6 6 0 0 1 0 12h-3"/></svg></button>
       <button id="sv" class="ib" aria-label="Зберегти гру" title="Зберегти гру">&#128190;&#xFE0E;</button>
-      <button id="ld" class="ib" aria-label="Завантажити гру" title="Завантажити гру">&#8595;&#xFE0E;</button>
+      <button id="ld" class="ib" aria-label="Завантажити гру" title="Завантажити гру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16M5 12l7 8 7-8"/></svg></button>
       <button id="again" hidden aria-hidden="true" tabindex="-1"></button>
     </div>
     <div class="pr">
@@ -63,6 +63,7 @@
     </div>
   </aside>
   <div class="mid">
+    <button class="back" id="gback" style="justify-self:start" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
     <p id="status" role="status">Хід білих</p>
     <div class="bw"><div class="rk" id="rk"></div><div id="board" aria-label="Шахова дошка"></div><div class="fl" id="fk"></div></div>
   </div>
@@ -73,6 +74,7 @@
 </section>
 
 <section id="music" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <h2>Музика</h2>
   <div class="box">
     <p id="rnow" class="rnow">Радіо вимкнено</p>
@@ -87,17 +89,20 @@
 </section>
 
 <section id="tournament" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <h2>Турнір</h2>
   <div class="tiles"><div class="soon"><i>&#127942;&#xFE0E;</i>Турніри<br><small>Потрібен сервер. Незабаром</small></div></div>
 </section>
 
 <section id="rating" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <h2>Рейтинг і статистика</h2>
   <div id="card" class="pcard"></div>
   <p class="note">Загальна таблиця гравців з’явиться, коли підключимо сервер. Зараз тут ваші результати в партіях з комп’ютером.</p>
 </section>
 
 <section id="friends" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <h2>Друзі</h2>
   <div class="box center"><p>Ваш номер гравця</p><h1 id="myid"></h1><div class="qr" id="qr2"></div><p><button id="share">Поділитися посиланням</button></p></div>
   <div class="box"><h3>Додати друга за номером</h3><div class="row"><input id="fid" inputmode="numeric" maxlength="8" placeholder="8 цифр"><button id="addf">Додати</button></div><ul id="fl"></ul></div>
@@ -105,6 +110,7 @@
 </section>
 
 <section id="settings" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <h2>Налаштування</h2>
   <div class="form">
     <label>Ім’я гравця<input id="nm" maxlength="24"></label>
@@ -152,6 +158,10 @@
   addEventListener('orientationchange',size);
   size();
 })();
+// вихід з гри на головну: якщо партія йде, питаємо підтвердження
+document.getElementById('gback').onclick=function(){
+  var busy=false;try{busy=mlog.length>0&&!over}catch(e){}
+  if(!busy||confirm(tr('Вийти в головне меню? Поточна партія не збережеться.')))go('home')};
 </script>
 </body>
 </html>
