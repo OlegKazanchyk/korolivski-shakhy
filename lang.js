@@ -27,8 +27,7 @@ function addMsg(t,mine,src){const d=document.createElement('div');d.className='m
 window.receiveMsg=addMsg;
 $('cdemo').onclick=()=>addMsg(CFG.lang==='pl'?'Gute Partie! Viel Glück!':'Dobra gra! Powodzenia!',false,CFG.lang==='pl'?'de':'pl');
 $('csend').onclick=()=>{const v=$('cin').value.trim();if(!v||!window.sendOut)return;addMsg(v,true);window.sendOut(v,CFG.lang);$('cin').value=''};
-function showChat(){$('chat').hidden=!CFG.chat;const off=!window.sendOut;$('cin').disabled=off;$('csend').disabled=off}
-$('cht').checked=CFG.chat;$('cht').onchange=()=>{CFG.chat=$('cht').checked;save();showChat()};
+function showChat(){$('chat').hidden=false;const off=!window.sendOut;$('cin').disabled=off;$('csend').disabled=off}
 const _os=onStart;onStart=function(){_os();$('msgs').innerHTML='';showChat()};
 showChat();
 if(!CFG.lang)pick();else trDom();
