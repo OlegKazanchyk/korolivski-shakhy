@@ -9,6 +9,7 @@ const save=()=>{try{localStorage.cfg=JSON.stringify(CFG);localStorage.st=JSON.st
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fmt=s=>String(Math.max(0,s)/60|0).padStart(2,'0')+':'+String(Math.max(0,s)%60).padStart(2,'0');
 const link=()=>location.origin+location.pathname+'?friend='+ID;
+const T=(id,v)=>{const e=$(id);if(e)e.textContent=v};
 
 function go(n){document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==n);
   if(n==='rating')card();if(n==='friends')fr();if(n==='settings')setf();window.trDom&&trDom($(n));try{scrollTo(0,0)}catch(e){}}
@@ -26,13 +27,32 @@ const I={q:1,r:2,b:2,n:2,p:8};
 const cap=up=>Object.keys(I).map(t=>GL[t].repeat(Math.max(0,I[t]-S.b.filter(q=>q===(up?t.toUpperCase():t)).length))).join('');
 const sqn=i=>'abcdefgh'[i&7]+(8-(i>>3));
 
+// фігури без захисту під ударом: own = своїх, tgt = чужих
+function tac(b,w){const own=[],tgt=[];
+  b.forEach((q,i)=>{
+    if(q===' '||q.toLowerCase()==='k')return;
+    const pw=isW(q);
+    if(att(b,i,!pw)&&!att(b,i,pw))(pw===w?own:tgt).push(GL[q.toLowerCase()]+sqn(i))});
+  return{own,tgt}}
+
+// смужка гравця: n = 1 або 2, col = 'w' або 'b', d = перевага білих у фігурах
+function strip(n,col,d,ck){
+  const w=col==='w',mine=w?d:-d;
+  const list=[];
+  for(let i=w?0:1;i<mlog.length;i+=2)list.push(((i/2|0)+1)+'. '+sqn(mlog[i].f)+sqn(mlog[i].t));
+  const mv=$('m'+n);
+  if(mv){mv.textContent=list.join('  ')||'Ходів ще немає';mv.scrollTop=mv.scrollHeight}
+  T('a'+n,(w?cap(false):cap(true))+' '+(mine>0?'Виграє у фігурах: +'+mine:mine<0?'Програє у фігурах: '+mine:'У фігурах рівно'));
+  const t=tac(S.b,w),parts=[];
+  if(ck&&S.turn===col)parts.push('король під шахом');
+  if(t.own.length)parts.push('під ударом: '+t.own.slice(0,3).join(' '));
+  if(t.tgt.length)parts.push('може взяти: '+t.tgt.slice(0,3).join(' '));
+  T('k'+n,'Тактика: '+(parts.join('; ')||'спокійно'))}
+
 function onDraw(ck){mlog.length=hist.length;const n=mlog.length;pc=n;
-  $('n1').textContent=CFG.name;$('n2').textContent=vsAI?'Комп’ютер':'Гравець 2';const m=ME();$('s1').textContent=m==='w'?'Білі':'Чорні';$('s2').textContent=m==='w'?'Чорні':'Білі';labels();timers();
-  $('mv').textContent=mlog.map((m,i)=>(i%2?'':((i/2|0)+1)+'. ')+sqn(m.f)+sqn(m.t)).join(' ')||'Ходів ще немає';
-  $('c1').textContent=cap(false);$('c2').textContent=cap(true);
-  const d=-mat(S.b),p=Math.max(5,Math.min(95,50+d*5));$('adv').style.width=p+'%';
-  $('advt').textContent=d>0?'Білі мають перевагу':d<0?'Чорні мають перевагу':'Рівна гра';
-  $('pct').textContent='Білі: '+p+'%, чорні: '+(100-p)+'%';
+  T('n1',CFG.name);T('n2',vsAI?'Комп’ютер':'Гравець 2');const m=ME();T('s1',m==='w'?'Білі':'Чорні');T('s2',m==='w'?'Чорні':'Білі');labels();timers();
+  const d=-mat(S.b);
+  strip(1,m,d,ck);strip(2,m==='w'?'b':'w',d,ck);
   if(over&&!counted&&n&&vsAI){counted=true;const win=ck?(S.turn===AIS?1:0):.5;
     ST.r+=Math.round(20*(win-1/(1+Math.pow(10,(1200-ST.r)/400))));win===1?ST.w++:win===0?ST.l++:ST.d++;save()}window.trDom&&trDom($('game'))}
 
