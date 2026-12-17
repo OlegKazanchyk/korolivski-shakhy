@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1a0610">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=7">
+<link rel="stylesheet" href="./style.css?v=8">
 </head>
 <body>
 <header>
@@ -26,6 +26,7 @@
   <div class="tiles">
     <button data-new="ai"><i>&#9823;&#xFE0E;</i>Гравець<br>vs Комп’ютер</button>
     <button data-go="tournament"><i>&#127942;&#xFE0E;</i>Турнір</button>
+    <button data-go="music"><i>&#9835;&#xFE0E;</i>Музика</button>
     <button data-go="friends"><i>&#9786;&#xFE0E;</i>Друзі</button>
     <button data-go="rating"><i>&#9776;&#xFE0E;</i>Рейтинг<br>і статистика</button>
     <button data-go="settings"><i>&#9881;&#xFE0E;</i>Налаштування</button>
@@ -71,6 +72,20 @@
   </aside>
 </section>
 
+<section id="music" class="screen" hidden>
+  <h2>Музика</h2>
+  <div class="box">
+    <p id="rnow" class="rnow">Радіо вимкнено</p>
+    <div class="row"><button id="rstop" aria-label="Стоп">&#9632;&#xFE0E;</button><input id="rvol" type="range" min="0" max="100" value="70" aria-label="Гучність"></div>
+  </div>
+  <div class="box">
+    <label class="rlab">Країна<select id="rc"></select></label>
+    <div class="row"><input id="rq" maxlength="60" placeholder="Назва станції"><button id="rs">Знайти</button></div>
+    <p id="rmsg" class="note"></p>
+    <ul id="rl"></ul>
+  </div>
+</section>
+
 <section id="tournament" class="screen" hidden>
   <h2>Турнір</h2>
   <div class="tiles"><div class="soon"><i>&#127942;&#xFE0E;</i>Турніри<br><small>Потрібен сервер. Незабаром</small></div></div>
@@ -109,6 +124,7 @@
 <script src="./app.js"></script>
 <script src="./ui.js"></script>
 <script src="./lang.js"></script>
+<script src="./radio.js"></script>
 <script>
 (function(){
   const R=document.documentElement,B=document.getElementById('board'),
