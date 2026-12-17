@@ -11,16 +11,10 @@
 </head>
 <body>
 <header>
-  <div class="brand"><span>&#9818;&#xFE0E;</span>Королівські шахи</div>
-  <nav>
-    <button data-go="home">Головна</button>
-    <button data-new="ai" class="gold">Нова гра</button>
-    <button data-go="rating">Рейтинг</button>
-    <button data-go="friends">Друзі</button>
-    <button data-go="settings">Налаштування</button>
-  </nav>
-  <label class="sw">Чат <input type="checkbox" id="cht"></label>
+  <div class="brand" data-go="home"><span>&#9818;&#xFE0E;</span>Королівські шахи</div>
   <label class="sw">Звук <input type="checkbox" id="snd"></label>
+  <button class="gear" data-go="settings" aria-label="Налаштування" title="Налаштування">&#9881;&#xFE0E;</button>
+  <input type="checkbox" id="cht" checked hidden>
 </header>
 
 <main id="home" class="screen">
@@ -62,7 +56,7 @@
       <h4 id="advt">Рівна гра</h4><div class="bar0"><i id="adv" style="width:50%"></i></div><p id="pct">Білі: 50%, чорні: 50%</p>
     </div>
     <div class="box"><b>Порада:</b> контроль центру дає перевагу.</div>
-    <div class="box" id="chat" hidden><h3>Чат</h3><div id="msgs"></div><p class="note">Чат працює в онлайн-партії.</p><div class="row"><input id="cin" maxlength="200" placeholder="Написати повідомлення" disabled><button id="csend" disabled>Надіслати</button></div><p><button id="cdemo" class="ghost">Приклад чужою мовою</button></p></div>
+    <div class="box" id="chat"><h3>Чат</h3><div id="msgs"></div><p class="note">Чат працює в онлайн-партії.</p><div class="row"><input id="cin" maxlength="200" placeholder="Написати повідомлення" disabled><button id="csend" disabled>Надіслати</button></div><p><button id="cdemo" class="ghost">Приклад чужою мовою</button></p></div>
   </aside>
 </section>
 
@@ -91,6 +85,8 @@
     <button id="chl" class="ghost">Змінити країну і мову</button>
   </div>
 </section>
+
+<canvas id="fw" aria-hidden="true"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="./app.js"></script>
