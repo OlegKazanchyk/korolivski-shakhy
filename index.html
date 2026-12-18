@@ -7,13 +7,14 @@
 <meta name="theme-color" content="#1a0610">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=9">
+<link rel="stylesheet" href="./style.css?v=10">
 </head>
 <body>
 <header>
   <div class="brand" data-go="home"><span>&#9818;&#xFE0E;</span>Королівські шахи</div>
   <label class="sw">Звук <input type="checkbox" id="snd"></label>
   <button class="gear" data-go="settings" aria-label="Налаштування" title="Налаштування">&#9881;&#xFE0E;</button>
+  <button class="gear" id="qbtn" aria-label="Правила гри" title="Правила гри">?</button>
 </header>
 
 <main id="home" class="screen">
@@ -35,6 +36,7 @@
     <div><h3>Покажи свій розум у грі!</h3><p>Королівські шахи — це не просто гра, а мистецтво стратегії та логіки.</p></div>
     <ul><li>Грайте з комп’ютером</li><li>Змагайтеся з друзями</li><li>Вивчайте шахові стратегії</li></ul>
   </div>
+  <p class="note"><button class="ghost" data-go="privacy">Конфіденційність</button></p>
 </main>
 
 <section id="game" class="screen" hidden>
@@ -115,13 +117,97 @@
   <div class="form">
     <label>Ім’я гравця<input id="nm" maxlength="24"></label>
     <label>Місто або село<input id="ct" maxlength="40"></label>
-    <label>Складність комп’ютера<select id="lv"><option value="easy">Легко</option><option value="hard">Складніше</option></select></label>
+    <label>Складність комп’ютера<select id="lv"><option value="easy">Легкий</option><option value="mid">Середній</option><option value="hard">Складний</option><option value="max">Надскладний (ШІ)</option></select></label>
     <label>Час на партію<select id="mn"><option value="5">5 хвилин</option><option value="10">10 хвилин</option><option value="15">15 хвилин</option><option value="30">30 хвилин</option></select></label>
     <label>Мої фігури проти комп’ютера<select id="col"><option value="w">Білими</option><option value="b">Чорними</option><option value="r">Випадково</option></select></label>
     <label class="sw"><input type="checkbox" id="rot"> Обертати дошку в грі вдвох</label>
     <button id="chl" class="ghost">Змінити країну і мову</button>
+    <button class="ghost" data-go="privacy">Конфіденційність</button>
   </div>
 </section>
+
+<section id="privacy" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+  <h2>Політика конфіденційності</h2>
+  <div class="doc">
+    <p class="note">Оновлено: 18 грудня 2026</p>
+
+    <h3>1. Про додаток</h3>
+    <p>«Королівські шахи» — безкоштовний веб-додаток для гри в шахи. Ми цінуємо вашу приватність і збираємо мінімум даних. Ми не продаємо ваші дані. Питання щодо конфіденційності: <b>[ВКАЖІТЬ ВАШУ ЕЛЕКТРОННУ ПОШТУ]</b>.</p>
+
+    <h3>2. Що зберігається на вашому пристрої</h3>
+    <p>У пам’яті вашого браузера зберігаються: ім’я гравця, місто або село, країна й мова, налаштування (складність, час, колір фігур), результати партій, список друзів, ваш 8-значний номер гравця та збережена партія. Ці дані лишаються на вашому пристрої й нікуди не передаються: власного сервера в додатка поки немає.</p>
+
+    <h3>3. Геолокація (GPS)</h3>
+    <p>Зараз додаток не використовує ваше місцезнаходження. Коли з’явиться пошук гравців поруч, додаток попросить доступ до GPS окремо. Без вашого дозволу місцезнаходження не визначатиметься. Дозвіл можна будь-коли вимкнути в налаштуваннях браузера або телефону. Ми не передаватимемо ваше місцезнаходження третім особам, а іншим гравцям показуватимемо лише приблизну відстань, а не точні координати.</p>
+
+    <h3>4. Чат і онлайн-партії</h3>
+    <p>Зараз чат працює лише як демонстрація. Коли з’являться онлайн-партії, ваші повідомлення передаватимуться вибраному співрозмовнику. Щоб захищати гравців від образ і шахрайства, адміністрація зможе переглядати чат під час розгляду скарг. Ви зможете поскаржитися на гравця й додати його до чорного списку.</p>
+
+    <h3>5. Сторонні сервіси</h3>
+    <p>Під час роботи додаток звертається до сторонніх сервісів, яким при цьому стає видно вашу IP-адресу та тип браузера: Google Fonts (шрифти), cdnjs (бібліотека для QR-коду), каталог радіостанцій і самі радіостанції (розділ «Музика»), а також хостинг GitHub Pages, який може вести технічні журнали відвідувань. На цих сервісах діють їхні власні політики конфіденційності.</p>
+
+    <h3>6. Діти</h3>
+    <p>Ми свідомо не збираємо особисті дані дітей. Для онлайн-функцій діти повинні користуватися додатком за згодою батьків чи опікунів.</p>
+
+    <h3>7. Ваші права</h3>
+    <p>Ви можете в будь-який момент видалити всі дані, збережені на вашому пристрої, кнопкою нижче. Також ви можете звернутися за вказаною електронною поштою із запитом про доступ до даних, їх виправлення чи видалення.</p>
+    <p class="center"><button id="wipe" class="ghost">Видалити мої дані на цьому пристрої</button></p>
+
+    <h3>8. Зміни</h3>
+    <p>Коли в додатку з’являться нові функції (реєстрація, онлайн-партії, GPS), ця політика буде оновлена, а дата зверху зміниться.</p>
+  </div>
+</section>
+
+<div id="rules" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Правила гри">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Правила гри</h2>
+    <h4>Мета</h4>
+    <p>Поставити мат королю суперника: напасти на нього так, щоб він не міг уникнути удару. Білі ходять першими, далі ходи чергуються.</p>
+    <h4>Як ходять фігури</h4>
+    <ul>
+      <li><b>Пішак</b>: вперед на 1 клітинку, з початкової позиції можна на 2. Б’є по діагоналі вперед.</li>
+      <li><b>Тура</b>: по прямих, на будь-яку кількість клітинок.</li>
+      <li><b>Слон</b>: по діагоналях.</li>
+      <li><b>Ферзь</b>: як тура і слон разом.</li>
+      <li><b>Кінь</b>: літерою «Г» (дві клітинки в один бік і одна вбік), єдина фігура, що перестрибує інші.</li>
+      <li><b>Король</b>: на 1 клітинку в будь-який бік. Не можна ставити його під удар.</li>
+    </ul>
+    <h4>Особливі ходи</h4>
+    <ul>
+      <li><b>Рокіровка</b>: король на 2 клітинки до тури, а тура стає поруч із ним. Можлива, якщо король і ця тура ще не ходили, між ними порожньо, король не під шахом і не проходить через клітинку під ударом.</li>
+      <li><b>Взяття на проході</b>: якщо пішак суперника пройшов 2 клітинки й став поруч із вашим пішаком, ви можете взяти його одразу наступним ходом, ніби він пройшов 1 клітинку.</li>
+      <li><b>Перетворення пішака</b>: дійшовши до останньої горизонталі, пішак стає ферзем (у цьому додатку автоматично).</li>
+    </ul>
+    <h4>Шах, мат і пат</h4>
+    <ul>
+      <li><b>Шах</b>: королю загрожує удар. Його треба відвести, закрити або побити атакуючу фігуру.</li>
+      <li><b>Мат</b>: шах, від якого не вберегтися. Партія закінчується перемогою.</li>
+      <li><b>Пат</b>: ходити нічим, а шаху немає. Це нічия.</li>
+      <li>Нічия за повторенням ходів і правило 50 ходів у додатку поки не застосовуються.</li>
+    </ul>
+    <h4>Як грати в додатку</h4>
+    <ul>
+      <li>Торкніться своєї фігури: точки покажуть, куди можна піти, а червона рамка — які фігури можна побити. Потім торкніться клітинки для ходу.</li>
+      <li>Кнопки зліва: повернути хід, зберегти й завантажити гру. Стрілка вгорі повертає на головну.</li>
+      <li>Складність комп’ютера обирається перед початком партії: від легкого до надскладного (ШІ). Час на партію змінюється в Налаштуваннях.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="lvpick" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Складність">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Оберіть складність</h2>
+    <div class="lvs">
+      <button data-lv="easy"><b>Легкий</b><small>Для початківців</small></button>
+      <button data-lv="mid"><b>Середній</b><small>Помічає найближчі загрози</small></button>
+      <button data-lv="hard"><b>Складний</b><small>Думає на кілька ходів уперед</small></button>
+      <button data-lv="max"><b>Надскладний (ШІ)</b><small>Найсильніший. Хід може тривати кілька секунд</small></button>
+    </div>
+  </div>
+</div>
 
 <canvas id="fw" aria-hidden="true"></canvas>
 
@@ -162,6 +248,39 @@
 document.getElementById('gback').onclick=function(){
   var busy=false;try{busy=mlog.length>0&&!over}catch(e){}
   if(!busy||confirm(tr('Вийти в головне меню? Поточна партія не збережеться.')))go('home')};
+
+// правила гри: кнопка «?» справа вгорі
+document.getElementById('qbtn').onclick=function(){document.getElementById('rules').hidden=false};
+
+// закриття вікон: хрестик, дотик повз вікно, Esc
+document.querySelectorAll('.ovl').forEach(function(o){
+  o.addEventListener('click',function(e){
+    if(e.target===o||e.target.closest('[data-close]'))o.hidden=true})});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')document.querySelectorAll('.ovl').forEach(function(o){o.hidden=true})});
+
+// «Нова гра» і «Гравець vs Комп'ютер»: спершу вибір складності, потім партія починається одразу
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-new]');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  document.getElementById('lvpick').hidden=false},true);
+document.getElementById('lvpick').addEventListener('click',function(e){
+  var b=e.target.closest('[data-lv]');
+  if(!b)return;
+  var v=b.getAttribute('data-lv');
+  try{CFG.lv=v}catch(x){}
+  var s=document.getElementById('lv');
+  if(s){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}
+  this.hidden=true;
+  start(true)});
+
+// політика конфіденційності: видалення даних на цьому пристрої
+document.getElementById('wipe').onclick=function(){
+  var q='Видалити всі ваші дані на цьому пристрої (ім’я, налаштування, статистику, друзів, збережену гру)?';
+  if(!confirm(typeof tr==='function'?tr(q):q))return;
+  try{localStorage.clear();sessionStorage.clear()}catch(e){}
+  location.reload()};
 </script>
 </body>
 </html>
