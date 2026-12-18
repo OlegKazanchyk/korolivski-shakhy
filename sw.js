@@ -1,4 +1,4 @@
-const C='royal-chess-v5';
+const C='royal-chess-v6';
 const F=['./','./index.html','./style.css','./app.js','./ui.js','./lang.js','./sfx.js','./radio.js','./manifest.webmanifest'];
 
 self.addEventListener('install',e=>{
