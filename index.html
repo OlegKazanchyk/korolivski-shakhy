@@ -22,7 +22,7 @@
     <div class="crown">&#9819;&#xFE0E;</div>
     <h1>Королівські шахи</h1>
     <p>Стратегія. Розум. Перемога.</p>
-    <button class="big" data-new="ai">&#9654; Нова гра</button>
+    <button class="big" data-go="online">&#9654; Нова гра<small style="display:block;font-size:12px;font-weight:500;opacity:.85;line-height:1.2">Гра онлайн</small></button>
   </div>
   <div class="tiles">
     <button data-new="ai"><i>&#9823;&#xFE0E;</i>Гравець<br>vs Комп’ютер</button>
@@ -73,6 +73,13 @@
     <div class="box"><b>Порада:</b> контроль центру дає перевагу.</div>
     <div class="box" id="chat"><h3>Чат</h3><div id="msgs"></div><p class="note">Чат працює в онлайн-партії.</p><div class="row"><input id="cin" maxlength="200" placeholder="Написати повідомлення" disabled><button id="csend" disabled>Надіслати</button></div><p><button id="cdemo" class="ghost">Приклад чужою мовою</button></p></div>
   </aside>
+</section>
+
+<section id="online" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+  <h2>Гра онлайн</h2>
+  <div class="tiles"><div class="soon"><i>&#9823;&#xFE0E;</i>Онлайн-партії<br><small>Потрібен сервер. Незабаром</small></div></div>
+  <p class="note">Тут можна буде знайти суперника й грати з ним у реальному часі. А поки що грайте з комп’ютером: плитка «Гравець vs Комп’ютер» на головній.</p>
 </section>
 
 <section id="music" class="screen" hidden>
@@ -259,7 +266,7 @@ document.querySelectorAll('.ovl').forEach(function(o){
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape')document.querySelectorAll('.ovl').forEach(function(o){o.hidden=true})});
 
-// «Нова гра» і «Гравець vs Комп'ютер»: спершу вибір складності, потім партія починається одразу
+// «Гравець vs Комп'ютер»: спершу вибір складності, потім партія починається одразу
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-new]');
   if(!b)return;
