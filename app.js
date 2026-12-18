@@ -74,10 +74,54 @@ function play(m){hist.push(S);mlog.push(m);last=m;S=apply(S,m);sel=null;moves=[]
   if(window.sfx)sfx.move({check:ck,mate:over&&ck,stale:over&&!ck,winner:w?'b':'w',vsAI:vsAI,ai:AIS});
   if(vsAI&&!over&&S.turn===AIS)setTimeout(ai,350)}
 
+/* ---------- комп'ютер ---------- */
 const mat=b=>{let s=0;for(const q of b)if(q!==' ')s+=(isW(q)?-1:1)*V[q.toLowerCase()];return s};
 const M=b=>AIS==='b'?mat(b):-mat(b);
+
+/* оцінка позиції для рівнів «складний» і «надскладний»: матеріал + зручні поля фігур */
+const PV={p:100,n:320,b:330,r:500,q:900,k:0};
+const PST={
+p:[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+n:[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+b:[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+r:[0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+q:[-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+k:[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]};
+const ev=b=>{let s=0;for(let i=0;i<64;i++){const q=b[i];if(q===' ')continue;const t=q.toLowerCase();
+  if(isW(q))s+=PV[t]+PST[t][i];else s-=PV[t]+PST[t][i^56]}return s};
+
+let dl=0,halt=false;
+/* спершу взяття (так пошук швидший) */
+function ord(s,ms){return ms.map(m=>{const x=s.b[m.t];
+  return[x!==' '?10000+10*PV[x.toLowerCase()]-PV[s.b[m.f].toLowerCase()]:(m.e?10000:0),m]})
+  .sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+/* пошук з відсіканням; оцінка з боку того, хто ходить */
+function neg(s,d,a,b,pl){
+  if(Date.now()>dl){halt=true;return 0}
+  if(d===0)return(s.turn==='w'?1:-1)*ev(s.b);
+  const ms=all(s);
+  if(!ms.length){const w=s.turn==='w';return att(s.b,s.b.indexOf(w?'K':'k'),!w)?-30000+pl:0}
+  let best=-1e9;
+  for(const m of ord(s,ms)){const v=-neg(apply(s,m),d-1,-b,-a,pl+1);
+    if(halt)return 0;if(v>best)best=v;if(v>a)a=v;if(a>=b)break}
+  return best}
+/* поступове заглиблення: якщо час вийшов, беремо найкращий хід попередньої глибини */
+function srch(ms,maxD,ms_){dl=Date.now()+ms_;let best=ms[0];
+  for(let d=1;d<=maxD;d++){halt=false;let cb=null,cs=-1e9,al=-1e9;
+    const o=ord(S,ms),k=o.indexOf(best);if(k>0){o.splice(k,1);o.unshift(best)}
+    for(const m of o){const v=-neg(apply(S,m),d-1,-1e9,-al,1);
+      if(halt)break;if(v>cs||!cb){cs=v;cb=m}if(v>al)al=v}
+    if(halt)break;best=cb;if(cs>29000)break}
+  return best}
+
 function ai(){if(S.turn!==AIS||tmo)return;const ms=all(S);if(!ms.length)return;
-  let best=-1e9,pick=ms[0];if(CFG.lv==='easy'){play(ms[Math.random()*ms.length|0]);return}
+  const lv=CFG.lv;
+  if(lv==='easy'){play(ms[Math.random()*ms.length|0]);return}
+  if(lv==='hard'||lv==='max'){const s0=S,mx=lv==='max';
+    $('status').textContent=typeof tr==='function'?tr('Комп’ютер думає…'):'Комп’ютер думає…';
+    setTimeout(()=>{if(S!==s0||over)return;play(srch(ms,mx?6:3,mx?3500:1200))},40);return}
+  /* середній */
+  let best=-1e9,pick=ms[0];
   for(const m of ms){const n=apply(S,m),rep=all(n);let v=M(n.b);
     for(const r of rep){const x=M(apply(n,r).b);if(x<v)v=x}
     if(!rep.length&&att(n.b,n.b.indexOf(AIS==='b'?'K':'k'),AIS==='w'))v=1000;
