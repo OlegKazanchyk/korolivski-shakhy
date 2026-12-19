@@ -15,19 +15,36 @@ header{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:8px 14p
 .back:active{background:var(--gold);color:#2b0912}
 .back svg,.tools .ib svg{width:13px;height:13px;display:block}
 .screen{padding:20px 14px 40px;max-width:1200px;margin:auto}
-.hero{text-align:center;padding:10px 0}
-.crown{font-size:96px;color:var(--gold);line-height:1}
 h1{font-size:clamp(40px,8vw,76px);margin:0;color:var(--gold);line-height:1.05}
 h2,h3,h4{color:var(--gold);margin:.4em 0}
-.hero p{font-size:22px;margin:8px 0 20px}
-.big{font-size:16px;padding:7px 24px;border-radius:24px;border:1.5px solid var(--gold);background:linear-gradient(#7a1832,#46091a);cursor:pointer;font-weight:700}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,100px));justify-content:center;gap:8px;margin:20px 0}
-.tiles button,.soon{background:linear-gradient(#5a1228,#3a0a18);border:1px solid var(--gold);border-radius:10px;padding:8px 4px;cursor:pointer;text-align:center;font-size:14px;line-height:1.2;color:var(--iv)}
-.tiles i{display:block;font-style:normal;font-size:20px;color:var(--gold)}
+
+/* головна: компактна, щоб уся влазила в екран телефона */
+#home.screen{padding-top:8px;padding-bottom:12px}
+.hero{text-align:center;padding:0}
+.crownsvg{display:block;margin:0 auto 2px;width:min(54vw,200px);height:auto;filter:drop-shadow(0 4px 10px #0009)}
+.hero h1{font-size:clamp(32px,9.5vw,64px)}
+.hero p{font-size:19px;margin:2px 0 10px}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:min(88%,360px);margin:0 auto;padding:9px 20px;border-radius:26px;border:1.5px solid var(--gold);background:linear-gradient(#7a1832,#46091a);cursor:pointer;text-align:center;line-height:1.15;box-shadow:0 4px 14px #0007,inset 0 1px 0 #ffffff22}
+.big .bt{font-size:21px;font-weight:700;color:var(--iv)}
+.big .bs{font-size:13px;font-weight:500;color:var(--gold);letter-spacing:.05em}
+.big:active{filter:brightness(1.18)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,100px));justify-content:center;gap:8px;margin:12px 0}
+.tiles button,.soon{background:linear-gradient(#5a1228,#3a0a18);border:1px solid var(--gold);border-radius:10px;padding:6px 4px;cursor:pointer;text-align:center;font-size:13px;line-height:1.2;color:var(--iv)}
+.tiles i{display:block;font-style:normal;font-size:18px;color:var(--gold)}
 .soon{opacity:.75;cursor:default}
 .soon small{font-size:11px;opacity:.8}
-.ban{border:1px solid var(--gold);border-radius:18px;padding:16px 22px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;background:#2b091299}
-.ban p{margin:0}.ban ul{margin:0;padding:0;list-style:none}.ban li::before{content:"\2713  ";color:var(--gold)}
+.ban{border:1px solid var(--gold);border-radius:14px;padding:8px 14px;display:block;background:#2b091299}
+.ban h3{font-size:18px;margin:0 0 2px}
+.ban p{margin:0;font-size:14px;line-height:1.25}
+.ban ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 12px;font-size:13px;line-height:1.35}
+.ban li::before{content:"\2713  ";color:var(--gold)}
+#home .note{margin:6px 0 0}
+@media(max-height:700px){
+  .crownsvg{width:min(44vw,150px)}
+  .hero p{margin:0 0 8px}
+  .tiles{margin:8px 0}
+}
+
 #game{display:grid;gap:16px;justify-content:center;align-items:start;grid-template-columns:minmax(0,1fr)}
 @media(min-width:901px){#game{grid-template-columns:300px auto 260px}}
 .mid{display:grid;justify-items:center;width:100%}
@@ -106,7 +123,7 @@ button.ghost,.m button{background:transparent;border:1px solid #d8b45e88;border-
 html,body{overflow-x:hidden}
 #fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
-/* ---- нове: кнопка «?», вікна правил і складності, політика конфіденційності ---- */
+/* кнопка «?», вікна правил і складності, політика конфіденційності */
 #qbtn{font-weight:700;font-size:14px;font-family:Georgia,serif}
 .ovl{position:fixed;inset:0;z-index:20;background:#12040af2;display:grid;place-items:center;overflow:auto;padding:16px}
 .ovb{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--gold);border-radius:18px;padding:18px 20px;background:linear-gradient(160deg,#4a0f20,#22060f);font-size:17px;line-height:1.35}
@@ -125,3 +142,41 @@ html,body{overflow-x:hidden}
 .doc{max-width:720px;margin:0 auto;line-height:1.4}
 .doc h3{margin:18px 0 4px}
 .doc p{margin:0 0 8px}
+
+/* чат: пошук суперників і знайомства */
+#lobby{max-width:640px}
+.lbnote{font-size:14px;margin:0 0 8px;line-height:1.3}
+.lblist{display:grid;gap:8px;max-height:52vh;min-height:140px;overflow:auto;padding:2px}
+.lbm{background:#3a0a18;border:1px solid #d8b45e33;border-radius:12px;padding:8px 10px}
+.lbm.me{background:#5a1228;justify-self:end;max-width:92%}
+.lbh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px}
+.lbh img{width:20px;height:14px;border-radius:2px;flex:none}
+.lbh small{opacity:.7;font-size:13px}
+.lbh .tag{margin-left:auto;font-size:11px;opacity:.65;border:1px solid #d8b45e55;border-radius:6px;padding:0 5px}
+.lbq{border-left:3px solid var(--gold);padding:2px 8px;margin:4px 0;font-size:13px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbt{margin:4px 0;word-break:break-word;line-height:1.3}
+.lbt.stkm{display:inline-block;padding:8px 14px;border-radius:14px;border:1px solid #f7e6a8;background:linear-gradient(135deg,#7a1832,#2b0912);color:#f7e6a8;font-size:20px;font-weight:700;box-shadow:0 0 12px #d8b45e55}
+.lba{display:flex;gap:6px;flex-wrap:wrap}
+.lba button{font-size:13px;padding:2px 9px;border-radius:8px;border:1px solid #d8b45e88;background:transparent;color:var(--gold);cursor:pointer;margin:0}
+.lba button:active{background:var(--gold);color:#2b0912}
+.lbreply{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 10px;border-left:3px solid var(--gold);background:#2b091299;border-radius:8px;font-size:14px}
+.lbreply span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbreply button{width:26px;height:26px;padding:0;border-radius:50%;border:1px solid #d8b45e88;background:#2b0912;color:var(--gold);cursor:pointer;line-height:1}
+.lbbar{display:flex;gap:6px;align-items:center;margin-top:8px}
+.lbbar input{flex:1;min-width:0}
+.lbbar #lbSend{padding:9px 12px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#2b0912;font-weight:700;font-size:14px;cursor:pointer}
+.lbemo{width:40px;height:40px;padding:0;font-size:20px;border-radius:10px;border:1px solid #d8b45e88;background:#2b0912;color:var(--gold);cursor:pointer;flex:none}
+.lbpanel{margin-top:8px;border:1px solid var(--gold);border-radius:12px;background:#2b0912f2;padding:8px}
+.lbptabs{display:flex;gap:6px;margin-bottom:6px}
+.lbptabs button{flex:1;padding:5px;border-radius:8px;border:1px solid #d8b45e66;background:transparent;color:var(--iv);cursor:pointer;font-size:15px}
+.lbptabs .on{background:var(--gold);color:#2b0912;font-weight:700}
+.lbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;max-height:160px;overflow:auto}
+.lbgrid button{font-size:24px;padding:4px;border:0;background:transparent;cursor:pointer;border-radius:8px;line-height:1.1}
+.lbgrid button:active{background:#5a1228}
+.lbgrid.prem{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}
+.lbgrid .stk{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px;border-radius:12px;border:1px solid #f7e6a8;background:linear-gradient(135deg,#7a1832,#2b0912);color:#f7e6a8;font-weight:700;font-size:15px;line-height:1.15;overflow:hidden;cursor:pointer;box-shadow:0 0 10px #d8b45e55}
+.lbgrid .stk::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.lbgrid .stk .lk{font-size:12px;opacity:.9}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.lbgrid .stk::after{animation:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b0912;border:1px solid var(--gold);color:var(--iv);padding:8px 14px;border-radius:12px;z-index:40;font-size:15px;max-width:90vw;text-align:center}
