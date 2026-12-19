@@ -1,5 +1,5 @@
-const C='royal-chess-v7';
-const F=['./','./index.html','./style.css','./app.js','./ui.js','./lang.js','./sfx.js','./radio.js','./chat.js','./manifest.webmanifest'];
+const C='royal-chess-v8';
+const F=['./','./index.html','./style.css','./app.js','./ui.js','./lang.js','./sfx.js','./radio.js','./social.js','./chat.js','./manifest.webmanifest'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(u).catch(()=>{})))));
