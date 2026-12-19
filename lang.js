@@ -1,4 +1,4 @@
-/* Переклади: [код, українською, англійською]. Інші мови лежать у файлах lang-xx.js */
+/* Переклади: [код, українською, англійською]. Інші мови лежать у файлах lang-xx.js і lang-xx-2.js */
 const T=[
 ['lbnote','Тут шукають суперників для партії та нові шахові знайомства. Поки що це демо на вашому пристрої: живі повідомлення з’являться після підключення сервера.','Here people look for opponents and new chess friends. For now this is a demo on your device: live messages will appear once the server is connected.'],
 ['lbcancel','Скасувати відповідь','Cancel reply'],
@@ -239,10 +239,14 @@ const T=[
 const UKS=T.map(r=>[r[1],r[0]]).sort((a,b)=>b[0].length-a[0].length);
 const EN={};T.forEach(r=>{EN[r[0]]=r[2]});
 const LANGS={en:EN};
-/* файли lang-xx.js викликають regLang; чого в мові бракує, показується англійською */
-function regLang(l,d){LANGS[l]=Object.assign({},EN,d)}
+/* файли lang-xx.js і lang-xx-2.js викликають regLang; їхні рядки зливаються, чого бракує, показується англійською */
+function regLang(l,d){LANGS[l]=Object.assign({},EN,LANGS[l]||{},d)}
 function tr(s){if(!CFG.lang||CFG.lang==='uk')return s;const D=LANGS[CFG.lang]||EN;for(const[k,id]of UKS)s=s.split(k).join(D[id]);return s}
-function loadLang(l,cb){if(!l||l==='uk'||LANGS[l])return cb();const s=document.createElement('script');s.src='./lang-'+l+'.js?v=1';s.onload=cb;s.onerror=cb;document.head.append(s)}
+const LOADED={};
+function loadLang(l,cb){
+  if(!l||l==='uk'||l==='en'||LOADED[l])return cb();
+  LOADED[l]=1;let n=2;const done=()=>{if(--n===0)cb()};
+  ['','-2'].forEach(x=>{const s=document.createElement('script');s.src='./lang-'+l+x+'.js?v=1';s.onload=done;s.onerror=done;document.head.append(s)})}
 
 /* мови, що пишуться справа наліво (перська, іврит): дошка лишається звичайною, a-h зліва направо */
 const RTL=['fa','he'];
