@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1a0610">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=11">
+<link rel="stylesheet" href="./style.css?v=12">
 </head>
 <body>
 <header>
@@ -19,7 +19,7 @@
 
 <main id="home" class="screen">
   <div class="hero">
-    <svg class="crownsvg" viewBox="0 0 220 120" aria-hidden="true">
+    <svg class="crownsvg" viewBox="0 0 160 150" aria-hidden="true">
       <defs>
         <linearGradient id="crg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#f7e6a8"/>
@@ -27,27 +27,27 @@
           <stop offset="1" stop-color="#a9822f"/>
         </linearGradient>
       </defs>
-      <path d="M20 100 L10 38 L35 70 L60 26 L85 66 L110 16 L135 66 L160 26 L185 70 L210 38 L200 100 Z" fill="url(#crg)" stroke="#8a6a24" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="18" y="100" width="184" height="14" rx="5" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
-      <circle cx="10" cy="32" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
-      <circle cx="60" cy="20" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
-      <circle cx="110" cy="10" r="8" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
-      <circle cx="160" cy="20" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
-      <circle cx="210" cy="32" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
-      <circle cx="60" cy="107" r="3.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
-      <circle cx="110" cy="107" r="4.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
-      <circle cx="160" cy="107" r="3.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
-      <path d="M40 90 L33 56 M110 88 L110 40 M180 90 L187 56" stroke="#fff3c4" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M28 124 L14 44 L32 90 L48 32 L64 86 L80 18 L96 86 L112 32 L128 90 L146 44 L132 124 Z" fill="url(#crg)" stroke="#8a6a24" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="26" y="124" width="108" height="18" rx="6" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="14" cy="38" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="48" cy="26" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="80" cy="12" r="8" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="112" cy="26" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="146" cy="38" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="54" cy="133" r="3.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
+      <circle cx="80" cy="133" r="4.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
+      <circle cx="106" cy="133" r="3.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
+      <path d="M34 112 L26 66 M80 108 L80 44 M126 112 L134 66" stroke="#fff3c4" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" fill="none"/>
     </svg>
     <h1>Королівські шахи</h1>
     <p>Стратегія. Розум. Перемога.</p>
-    <button class="big" data-go="online"><span class="bt">&#9654;&#xFE0E; Нова гра</span><small class="bs">Гра онлайн</small></button>
+    <button class="big" data-go="online"><span class="ar">&#9654;&#xFE0E;</span><span class="tx"><span class="bt">Нова гра</span><small class="bs">Гра онлайн</small></span></button>
   </div>
   <div class="tiles">
     <button data-new="ai"><i>&#9823;&#xFE0E;</i>Гравець<br>vs Комп’ютер</button>
     <button data-go="tournament"><i>&#127942;&#xFE0E;</i>Турнір</button>
     <button data-go="music"><i>&#9835;&#xFE0E;</i>Музика</button>
-    <button data-go="friends"><i>&#9786;&#xFE0E;</i>Друзі</button>
+    <button data-go="friends" class="wb"><i>&#9786;&#xFE0E;</i>Друзі<b class="bdg" id="friendsBadge" hidden>0</b></button>
     <button data-go="rating"><i>&#9776;&#xFE0E;</i>Рейтинг<br>і статистика</button>
     <button data-go="lobby"><i>&#128172;&#xFE0E;</i>Чат</button>
   </div>
@@ -137,7 +137,17 @@
 <section id="tournament" class="screen" hidden>
   <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <h2>Турнір</h2>
-  <div class="tiles"><div class="soon"><i>&#127942;&#xFE0E;</i>Турніри<br><small>Потрібен сервер. Незабаром</small></div></div>
+  <p class="note lbnote">Створіть турнір або долучіться до майбутнього. Поки що це демо на вашому пристрої: справжні турніри з’являться після підключення сервера.</p>
+  <p class="center"><button id="trNew" class="gbtn">&#43; Створити турнір</button></p>
+  <div id="trForm" class="box form" hidden>
+    <label>Назва турніру<input id="trName" maxlength="30" placeholder="Blitz Cup"></label>
+    <label>Час на партію<select id="trMin"><option value="5">5 хвилин</option><option value="10">10 хвилин</option><option value="15">15 хвилин</option><option value="30">30 хвилин</option></select></label>
+    <label>Кількість гравців<select id="trMax"><option value="8">8</option><option value="16">16</option><option value="32">32</option></select></label>
+    <label>Початок<input id="trWhen" type="datetime-local"></label>
+    <div class="row"><button id="trOk">Створити</button><button id="trCancel" class="ghost">Скасувати</button></div>
+  </div>
+  <h3>Майбутні турніри</h3>
+  <div id="trList" class="trlist"></div>
 </section>
 
 <section id="rating" class="screen" hidden>
@@ -149,7 +159,8 @@
 
 <section id="friends" class="screen" hidden>
   <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
-  <h2>Друзі</h2>
+  <div class="rowh"><h2>Друзі</h2><button id="blBtn" class="blbtn" title="Чорний список" aria-label="Чорний список">ЧС</button></div>
+  <div class="box"><h3>Запити в друзі</h3><ul id="reqList" class="reqs"></ul></div>
   <div class="box center"><p>Ваш номер гравця</p><h1 id="myid"></h1><div class="qr" id="qr2"></div><p><button id="share">Поділитися посиланням</button></p></div>
   <div class="box"><h3>Додати друга за номером</h3><div class="row"><input id="fid" inputmode="numeric" maxlength="8" placeholder="8 цифр"><button id="addf">Додати</button></div><ul id="fl"></ul></div>
   <div class="tiles"><div class="soon"><i>&#9679;</i>Гравці поруч за GPS<br><small>Потрібен сервер. Незабаром</small></div><div class="soon"><i>&#9742;&#xFE0E;</i>Голосовий чат<br><small>Потрібен сервер. Незабаром</small></div></div>
@@ -253,6 +264,24 @@
   </div>
 </div>
 
+<div id="trPl" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Учасники">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="trPlT"></h2>
+    <p id="trPlS" class="note"></p>
+    <ul id="trPlL" class="reqs"></ul>
+  </div>
+</div>
+
+<div id="blPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Чорний список">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Чорний список</h2>
+    <ul id="blList" class="reqs"></ul>
+    <p id="blEmpty" class="note">Список порожній</p>
+  </div>
+</div>
+
 <canvas id="fw" aria-hidden="true"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -261,6 +290,7 @@
 <script src="./ui.js"></script>
 <script src="./lang.js"></script>
 <script src="./radio.js"></script>
+<script src="./social.js"></script>
 <script src="./chat.js"></script>
 <script>
 (function(){
