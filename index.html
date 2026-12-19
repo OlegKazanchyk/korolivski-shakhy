@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1a0610">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=10">
+<link rel="stylesheet" href="./style.css?v=11">
 </head>
 <body>
 <header>
@@ -19,10 +19,29 @@
 
 <main id="home" class="screen">
   <div class="hero">
-    <div class="crown">&#9819;&#xFE0E;</div>
+    <svg class="crownsvg" viewBox="0 0 220 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="crg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f7e6a8"/>
+          <stop offset=".5" stop-color="#d8b45e"/>
+          <stop offset="1" stop-color="#a9822f"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 100 L10 38 L35 70 L60 26 L85 66 L110 16 L135 66 L160 26 L185 70 L210 38 L200 100 Z" fill="url(#crg)" stroke="#8a6a24" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="18" y="100" width="184" height="14" rx="5" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="10" cy="32" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="60" cy="20" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="110" cy="10" r="8" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="160" cy="20" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="210" cy="32" r="7" fill="url(#crg)" stroke="#8a6a24" stroke-width="2"/>
+      <circle cx="60" cy="107" r="3.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
+      <circle cx="110" cy="107" r="4.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
+      <circle cx="160" cy="107" r="3.5" fill="#7a1832" stroke="#f7e6a8" stroke-width="1.2"/>
+      <path d="M40 90 L33 56 M110 88 L110 40 M180 90 L187 56" stroke="#fff3c4" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
     <h1>Королівські шахи</h1>
     <p>Стратегія. Розум. Перемога.</p>
-    <button class="big" data-go="online">&#9654; Нова гра<small style="display:block;font-size:12px;font-weight:500;opacity:.85;line-height:1.2">Гра онлайн</small></button>
+    <button class="big" data-go="online"><span class="bt">&#9654;&#xFE0E; Нова гра</span><small class="bs">Гра онлайн</small></button>
   </div>
   <div class="tiles">
     <button data-new="ai"><i>&#9823;&#xFE0E;</i>Гравець<br>vs Комп’ютер</button>
@@ -30,7 +49,7 @@
     <button data-go="music"><i>&#9835;&#xFE0E;</i>Музика</button>
     <button data-go="friends"><i>&#9786;&#xFE0E;</i>Друзі</button>
     <button data-go="rating"><i>&#9776;&#xFE0E;</i>Рейтинг<br>і статистика</button>
-    <button data-go="settings"><i>&#9881;&#xFE0E;</i>Налаштування</button>
+    <button data-go="lobby"><i>&#128172;&#xFE0E;</i>Чат</button>
   </div>
   <div class="ban">
     <div><h3>Покажи свій розум у грі!</h3><p>Королівські шахи — це не просто гра, а мистецтво стратегії та логіки.</p></div>
@@ -80,6 +99,24 @@
   <h2>Гра онлайн</h2>
   <div class="tiles"><div class="soon"><i>&#9823;&#xFE0E;</i>Онлайн-партії<br><small>Потрібен сервер. Незабаром</small></div></div>
   <p class="note">Тут можна буде знайти суперника й грати з ним у реальному часі. А поки що грайте з комп’ютером: плитка «Гравець vs Комп’ютер» на головній.</p>
+</section>
+
+<section id="lobby" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+  <h2>Чат</h2>
+  <p class="note lbnote">Тут шукають суперників для партії та нові шахові знайомства. Поки що це демо на вашому пристрої: живі повідомлення з’являться після підключення сервера.</p>
+  <div id="lbList" class="lblist"></div>
+  <div id="lbReply" class="lbreply" hidden><span id="lbReplyTxt"></span><button id="lbReplyX" aria-label="Скасувати відповідь">&times;</button></div>
+  <div id="lbPanel" class="lbpanel" hidden>
+    <div class="lbptabs"><button class="on" data-pt="free">Смайли</button><button data-pt="prem">Преміум &#9819;&#xFE0E;</button></div>
+    <div id="lbEmoji" class="lbgrid"></div>
+  </div>
+  <div class="lbbar">
+    <button id="lbEmo" class="lbemo" aria-label="Смайли" title="Смайли">&#9786;&#xFE0E;</button>
+    <input id="lbIn" maxlength="200" placeholder="Написати повідомлення">
+    <button id="lbSend">Надіслати</button>
+  </div>
+  <p class="note"><button class="ghost" id="lbSeek">Шукаю партію</button></p>
 </section>
 
 <section id="music" class="screen" hidden>
@@ -224,6 +261,7 @@
 <script src="./ui.js"></script>
 <script src="./lang.js"></script>
 <script src="./radio.js"></script>
+<script src="./chat.js"></script>
 <script>
 (function(){
   const R=document.documentElement,B=document.getElementById('board'),
