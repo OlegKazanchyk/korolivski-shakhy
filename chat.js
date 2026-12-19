@@ -34,12 +34,18 @@ function myName(){var n=$('nm')&&$('nm').value.trim();return n||L('Гравец�
 function myCity(){return ($('ct')&&$('ct').value.trim())||''}
 function myId(){var e=$('myid');return e?(e.textContent||'').trim():''}
 function myCc(){return typeof CFG!=='undefined'&&CFG.cc?CFG.cc:''}
+function blocked(pid){return !!(pid&&window.Social&&window.Social.isBlocked(pid))}
 
+/* запит у друзі: через модуль запитів; без нього додаємо напряму */
 function addFriend(m){
+  if(window.Social){window.Social.request({pid:m.pid,n:m.n,cc:m.cc,city:m.city,sample:m.sample});return}
   var f=$('fid'),b=$('addf');
   if(!m.pid||!f||!b){toast(L('Друзів поки не можна додати'));return}
   f.value=m.pid;b.click();
   toast(m.n+': '+L('додано до друзів'))}
+function blockPlayer(m){
+  if(!window.Social||!m.pid)return;
+  window.Social.block({pid:m.pid,n:m.n,cc:m.cc,city:m.city})}
 
 function setReply(q){reply=q;showReply();if(q&&$('lbIn'))$('lbIn').focus()}
 function showReply(){
@@ -65,6 +71,11 @@ function bubble(m){
     var f=el('button',null,L('Додати в друзі'));
     f.onclick=function(){addFriend(m)};
     a.append(f);
+    if(m.pid&&window.Social){
+      var bl=el('button',null,L('ЧС'));
+      bl.title=L('Додати в чорний список');
+      bl.onclick=function(){blockPlayer(m)};
+      a.append(bl)}
     if(m.seek){
       var g=el('button',null,L('Запропонувати партію'));
       g.onclick=function(){toast(L('Онлайн-партії з’являться незабаром'))};
@@ -74,8 +85,12 @@ function bubble(m){
 
 function render(){
   var box=$('lbList');box.innerHTML='';
-  SAMPLES.map(function(s){return Object.assign({sample:true},s)}).concat(own).forEach(function(m){box.append(bubble(m))});
+  SAMPLES.map(function(s){return Object.assign({sample:true},s)}).concat(own)
+    .filter(function(m){return m.me||!blocked(m.pid)})
+    .forEach(function(m){box.append(bubble(m))});
   box.scrollTop=box.scrollHeight}
+/* модуль друзів і ЧС викликає це, коли щось змінилося */
+window.lobbyRefresh=render;
 
 function send(text,stk,seek){
   text=(text||'').trim();if(!text)return;
@@ -85,7 +100,9 @@ function send(text,stk,seek){
   if(typeof window.lobbyOut==='function'){try{window.lobbyOut(m)}catch(e){}}}
 
 /* вхідні повідомлення з майбутнього сервера */
-window.lobbyReceive=function(m){if(!m)return;m.me=false;$('lbList').append(bubble(m));$('lbList').scrollTop=$('lbList').scrollHeight};
+window.lobbyReceive=function(m){
+  if(!m||blocked(m.pid))return;
+  m.me=false;$('lbList').append(bubble(m));$('lbList').scrollTop=$('lbList').scrollHeight};
 
 function insertAtCaret(s){
   var i=$('lbIn'),a=i.selectionStart==null?i.value.length:i.selectionStart,b=i.selectionEnd==null?a:i.selectionEnd;
