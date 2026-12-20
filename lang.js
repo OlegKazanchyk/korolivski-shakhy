@@ -263,10 +263,10 @@ function setDir(){const l=CFG.lang||'uk',r=RTL.includes(l);
   let st=document.getElementById('rtlfix');
   if(!st){st=document.createElement('style');st.id='rtlfix';document.head.append(st)}
   st.textContent=r?'.bw,#board,#fk,.rk{direction:ltr}':''}
-/* тексти повідомлень чату (#msgs, .lbt, .lbq) словником не перекладаються */
+/* словник не чіпає тексти повідомлень, назви радіостанцій, імена гравців і назви турнірів */
 function trDom(r){setDir();r=r||document.body;if(!CFG.lang||CFG.lang==='uk')return;
   const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode()){const p=n.parentNode;if(/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#msgs,.lbt,.lbq'))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+  while(n=w.nextNode()){const p=n.parentNode;if(/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#msgs,.lbt,.lbq,#rl,#rnow,.rn b,.trh b,.lbh b'))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
   r.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=tr(e.placeholder));
   r.querySelectorAll('[title],[aria-label]').forEach(e=>{if(e.title)e.title=tr(e.title);const a=e.getAttribute('aria-label');if(a)e.setAttribute('aria-label',tr(a))})}
 
