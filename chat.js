@@ -30,19 +30,20 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(own.slice(-50)))}cat
 
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function toast(s){var t=el('div','toast',s);document.body.append(t);setTimeout(function(){t.remove()},2400)}
-function myName(){var n=$('nm')&&$('nm').value.trim();return n||L('Гравець')}
-function myCity(){return ($('ct')&&$('ct').value.trim())||''}
-function myId(){var e=$('myid');return e?(e.textContent||'').trim():''}
-function myCc(){return typeof CFG!=='undefined'&&CFG.cc?CFG.cc:''}
+/* дані гравця беруться з ui.js: CFG (ім'я, місто, країна) і ID (номер) */
+function myName(){return (typeof CFG!=='undefined'&&CFG.name)||L('Гравець')}
+function myCity(){return (typeof CFG!=='undefined'&&CFG.city)||''}
+function myId(){return (typeof ID!=='undefined'&&ID)||''}
+function myCc(){return (typeof CFG!=='undefined'&&CFG.cc)||''}
 function blocked(pid){return !!(pid&&window.Social&&window.Social.isBlocked(pid))}
 
 /* запит у друзі: через модуль запитів; без нього додаємо напряму */
 function addFriend(m){
   if(window.Social){window.Social.request({pid:m.pid,n:m.n,cc:m.cc,city:m.city,sample:m.sample});return}
-  var f=$('fid'),b=$('addf');
-  if(!m.pid||!f||!b){toast(L('Друзів поки не можна додати'));return}
-  f.value=m.pid;b.click();
+  if(!m.pid||typeof FR==='undefined'){toast(L('Друзів поки не можна додати'));return}
+  if(FR.indexOf(m.pid)<0){FR.push(m.pid);try{save_fr()}catch(e){}}
   toast(m.n+': '+L('додано до друзів'))}
+function save_fr(){try{localStorage.fr=JSON.stringify(FR)}catch(e){}}
 function blockPlayer(m){
   if(!window.Social||!m.pid)return;
   window.Social.block({pid:m.pid,n:m.n,cc:m.cc,city:m.city})}
