@@ -24,8 +24,9 @@ var POOL=[
 function byId(id){for(var i=0;i<POOL.length;i++)if(POOL[i].pid===id)return POOL[i];return null}
 
 /* ---------- збереження ---------- */
-var st={inc:[],out:[],bl:[],seeded:0};
+var st={inc:[],out:[],bl:[],names:{},seeded:0};
 try{var s0=JSON.parse(localStorage.getItem(SKEY)||'null');if(s0&&typeof s0==='object')st=Object.assign(st,s0)}catch(e){}
+if(!st.names)st.names={};
 function saveS(){try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}}
 /* при першому запуску показуємо два приклади вхідних запитів, щоб було видно лічильник */
 if(!st.seeded){
@@ -45,19 +46,30 @@ function nameBox(p,extra){
   var sub=[];if(p.city)sub.push(p.city);if(extra)sub.push(extra);
   if(sub.length)d.append(el('small',null,sub.join(' · ')));
   return d}
-function addFriendNow(p){var f=$('fid'),b=$('addf');if(!f||!b)return false;f.value=p.pid;b.click();return true}
-function fmt(ts){
+function fmtDate(ts){
   var lang=(typeof CFG!=='undefined'&&CFG.lang)?CFG.lang:'uk';
   try{return new Date(ts).toLocaleString(lang,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
   catch(e){return new Date(ts).toLocaleString()}}
 function localISO(d){var p=function(x){return String(x).padStart(2,'0')};
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
-function myRating(){var e=document.querySelector('#card .rt'),m=e?(e.textContent.match(/\d+/)||[])[0]:null,v=m?parseInt(m,10):NaN;return isFinite(v)&&v>0?v:1200}
+/* дані гравця беруться з ui.js: CFG (ім'я, місто, країна), ID (номер), ST (рейтинг) */
 function me(){
-  var id=($('myid')&&$('myid').textContent||'').trim(),nm=$('nm')&&$('nm').value.trim();
-  return{pid:id||'00000000',n:nm||L('Гравець'),cc:(typeof CFG!=='undefined'&&CFG.cc)||'',city:($('ct')&&$('ct').value.trim())||'',r:myRating(),me:true}}
+  var c=(typeof CFG!=='undefined')?CFG:{};
+  return{pid:(typeof ID!=='undefined'&&ID)||'00000000',n:c.name||L('Гравець'),cc:c.cc||'',city:c.city||'',
+    r:(typeof ST!=='undefined'&&ST.r>0)?ST.r:1200,me:true}}
 
 /* ---------- друзі, запити, ЧС ---------- */
+/* додаємо друга прямо в список друзів із ui.js (FR) і запам'ятовуємо його ім'я */
+function addFriendNow(p){
+  if(typeof FR==='undefined')return false;
+  if(FR.indexOf(p.pid)<0){FR.push(p.pid);try{save()}catch(e){}}
+  st.names[p.pid]=p.n;
+  var f=$('friends');if(f&&!f.hidden&&typeof fr==='function')fr();
+  return true}
+function removeFriendNow(pid){
+  if(typeof FR==='undefined')return;
+  var i=FR.indexOf(pid);if(i>-1){FR.splice(i,1);try{save()}catch(e){}}}
+
 function isBlocked(id){return st.bl.some(function(x){return x.pid===id})}
 function badge(){var n=st.inc.length,b=$('friendsBadge');if(!b)return;b.textContent=n>9?'9+':String(n);b.hidden=!n}
 
@@ -79,6 +91,7 @@ function block(p){
   st.bl.push({pid:p.pid,n:p.n,cc:p.cc,city:p.city});
   st.inc=st.inc.filter(function(x){return x.pid!==p.pid});
   st.out=st.out.filter(function(x){return x.pid!==p.pid});
+  removeFriendNow(p.pid);
   saveS();refresh();toast(p.n+': '+L('додано до ЧС'))}
 function unblock(id){st.bl=st.bl.filter(function(x){return x.pid!==id});saveS();refresh()}
 
@@ -107,6 +120,15 @@ function renderBl(){
     u.onclick=function(){unblock(p.pid)};a.append(u);li.append(a);ul.append(li)});
   $('blEmpty').hidden=st.bl.length>0}
 
+/* у списку друзів біля номера показуємо ім'я, якщо воно відоме */
+function decorateFriends(){
+  document.querySelectorAll('#fl li b').forEach(function(b){
+    var id=b.textContent.trim(),n=st.names[id];
+    if(n)b.textContent=n+' · '+id})}
+if(typeof window.fr==='function'){
+  var _fr=window.fr;
+  window.fr=function(){var r=_fr.apply(this,arguments);decorateFriends();return r}}
+
 /* ---------- турніри ---------- */
 /* приклади турнірів; час рахується від поточного моменту */
 function samples(){
@@ -125,7 +147,7 @@ function renderTournaments(){
     h.append(el('b',null,t.n));
     h.append(el('span','tag',t.sample?L('приклад'):L('Мій турнір')));
     c.append(h);
-    c.append(el('div','trm',t.min+' '+L('хвилин')+' · '+n+'/'+t.max+' · '+fmt(t.at)));
+    c.append(el('div','trm',t.min+' '+L('хвилин')+' · '+n+'/'+t.max+' · '+fmtDate(t.at)));
     var a=el('div','tra');
     var j=el('button','sbtn'+(joined?'':' go')+(full?' off':''),joined?L('Вийти з турніру'):(full?L('Місць немає'):L('Долучитись')));
     j.onclick=function(){toggleJoin(t)};a.append(j);
@@ -147,7 +169,7 @@ function delTour(id){
   saveT();renderTournaments()}
 
 var curT=null;
-function showPlayers(t){curT=t;renderPlayers();$('trPl').hidden=false}
+function showPlayers(t){curT=t;$('trPl').hidden=false;renderPlayers()}
 function renderPlayers(){
   if(!curT||$('trPl').hidden)return;
   var t=curT,list=t.pl.map(byId).filter(Boolean);
@@ -195,7 +217,7 @@ $('trOk').onclick=function(){
 $('blBtn').onclick=function(){renderBl();$('blPanel').hidden=false};
 
 function refresh(){
-  badge();renderReq();renderBl();renderTournaments();renderPlayers();
+  badge();renderReq();renderBl();renderTournaments();renderPlayers();decorateFriends();
   if(typeof window.lobbyRefresh==='function')window.lobbyRefresh()}
 
 /* при переході на екрани оновлюємо їх, щоб мова вже була готова */
