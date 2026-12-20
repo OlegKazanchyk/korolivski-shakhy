@@ -1,5 +1,13 @@
 /* Переклади: [код, українською, англійською]. Інші мови лежать у файлах lang-xx.js і lang-xx-2.js */
-const T=[
+const ROWS=[
+['ahead','Виграє у фігурах: +','Ahead in pieces: +'],
+['behind','Програє у фігурах: ','Behind in pieces: '],
+['eqpieces','У фігурах рівно','Pieces are equal'],
+['kingcheck','король під шахом','king in check'],
+['underatk','під ударом: ','under attack: '],
+['cancap','може взяти: ','can capture: '],
+['tactics','Тактика: ','Tactics: '],
+['calm','спокійно','calm'],
 ['lbnote','Тут шукають суперників для партії та нові шахові знайомства. Поки що це демо на вашому пристрої: живі повідомлення з’являться після підключення сервера.','Here people look for opponents and new chess friends. For now this is a demo on your device: live messages will appear once the server is connected.'],
 ['lbcancel','Скасувати відповідь','Cancel reply'],
 ['smileys','Смайли','Emoji'],
@@ -236,8 +244,8 @@ const T=[
 ['p8a','Коли в додатку з’являться нові функції (реєстрація, онлайн-партії, GPS), ця політика буде оновлена, а дата зверху зміниться.','When new features appear in the app (registration, online games, GPS), this policy will be updated and the date at the top will change.']
 ];
 /* довші тексти замінюються першими, щоб короткі слова не ламали речення */
-const UKS=T.map(r=>[r[1],r[0]]).sort((a,b)=>b[0].length-a[0].length);
-const EN={};T.forEach(r=>{EN[r[0]]=r[2]});
+const UKS=ROWS.map(r=>[r[1],r[0]]).sort((a,b)=>b[0].length-a[0].length);
+const EN={};ROWS.forEach(r=>{EN[r[0]]=r[2]});
 const LANGS={en:EN};
 /* файли lang-xx.js і lang-xx-2.js викликають regLang; їхні рядки зливаються, чого бракує, показується англійською */
 function regLang(l,d){LANGS[l]=Object.assign({},EN,LANGS[l]||{},d)}
@@ -255,9 +263,10 @@ function setDir(){const l=CFG.lang||'uk',r=RTL.includes(l);
   let st=document.getElementById('rtlfix');
   if(!st){st=document.createElement('style');st.id='rtlfix';document.head.append(st)}
   st.textContent=r?'.bw,#board,#fk,.rk{direction:ltr}':''}
+/* тексти повідомлень чату (#msgs, .lbt, .lbq) словником не перекладаються */
 function trDom(r){setDir();r=r||document.body;if(!CFG.lang||CFG.lang==='uk')return;
   const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode()){const p=n.parentNode;if(/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#msgs'))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+  while(n=w.nextNode()){const p=n.parentNode;if(/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#msgs,.lbt,.lbq'))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
   r.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=tr(e.placeholder));
   r.querySelectorAll('[title],[aria-label]').forEach(e=>{if(e.title)e.title=tr(e.title);const a=e.getAttribute('aria-label');if(a)e.setAttribute('aria-label',tr(a))})}
 
