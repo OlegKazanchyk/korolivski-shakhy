@@ -8,6 +8,19 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
 <link rel="stylesheet" href="./style.css?v=12">
+<style>
+/* картка «Час на партію»: така сама за виглядом, як кнопки складності */
+.tq{border:1px solid var(--gold);border-radius:12px;padding:12px 14px;background:linear-gradient(#5a1228,#3a0a18);margin-top:12px}
+.tq+.lvs{margin-top:10px}
+.tq>b{display:block;font-size:20px;color:var(--gold)}
+.tq .tqt{display:block;font-size:14px;opacity:.85;line-height:1.3;margin-bottom:10px}
+.tqb{display:flex;justify-content:space-between;gap:8px}
+.tqb button{flex:1;min-width:0;max-width:56px;aspect-ratio:1/1;padding:0;border-radius:50%;border:1.5px solid #d8b45eaa;background:#2b0912;color:var(--iv);font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.tqb button[data-tq="0"]{font-size:27px}
+.tqb button.on{background:var(--gold);color:#2b0912;border-color:var(--gold);box-shadow:0 0 0 3px #d8b45e44}
+.tqb button:active{filter:brightness(1.2)}
+#online .tq{max-width:420px;margin:14px auto}
+</style>
 </head>
 <body>
 <header>
@@ -78,6 +91,12 @@
 <section id="online" class="screen" hidden>
   <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <h2>Гра онлайн</h2>
+  <div class="tq">
+    <b>Час на партію</b><small class="tqt">10 хвилин</small>
+    <div class="tqb" role="group" aria-label="Час на партію">
+      <button type="button" data-tq="5">5</button><button type="button" data-tq="10">10</button><button type="button" data-tq="15">15</button><button type="button" data-tq="20">20</button><button type="button" data-tq="0" title="Без часу">&infin;</button>
+    </div>
+  </div>
   <div class="tiles"><div class="soon"><i>&#9823;&#xFE0E;</i>Онлайн-партії<br><small>Потрібен сервер. Незабаром</small></div></div>
   <p class="note">Тут можна буде знайти суперника й грати з ним у реальному часі. А поки що грайте з комп’ютером: плитка «Гравець vs Комп’ютер» на головній.</p>
 </section>
@@ -154,7 +173,7 @@
     <label>Ім’я гравця<input id="nm" maxlength="24"></label>
     <label>Місто або село<input id="ct" maxlength="40"></label>
     <label>Складність комп’ютера<select id="lv"><option value="easy">Легкий</option><option value="mid">Середній</option><option value="hard">Складний</option><option value="max">Надскладний (ШІ)</option></select></label>
-    <label>Час на партію<select id="mn"><option value="5">5 хвилин</option><option value="10">10 хвилин</option><option value="15">15 хвилин</option><option value="30">30 хвилин</option></select></label>
+    <label>Час на партію<select id="mn"><option value="5">5 хвилин</option><option value="10">10 хвилин</option><option value="15">15 хвилин</option><option value="20">20 хвилин</option><option value="30">30 хвилин</option><option value="0">Без часу</option></select></label>
     <label>Мої фігури проти комп’ютера<select id="col"><option value="w">Білими</option><option value="b">Чорними</option><option value="r">Випадково</option></select></label>
     <label class="sw"><input type="checkbox" id="rot"> Обертати дошку в грі вдвох</label>
     <button id="chl" class="ghost">Змінити країну і мову</button>
@@ -236,6 +255,12 @@
   <div class="ovb">
     <button class="x" data-close aria-label="Закрити">&times;</button>
     <h2>Оберіть складність</h2>
+    <div class="tq">
+      <b>Час на партію</b><small class="tqt">10 хвилин</small>
+      <div class="tqb" role="group" aria-label="Час на партію">
+        <button type="button" data-tq="5">5</button><button type="button" data-tq="10">10</button><button type="button" data-tq="15">15</button><button type="button" data-tq="20">20</button><button type="button" data-tq="0" title="Без часу">&infin;</button>
+      </div>
+    </div>
     <div class="lvs">
       <button data-lv="easy"><b>Легкий</b><small>Для початківців</small></button>
       <button data-lv="mid"><b>Середній</b><small>Помічає найближчі загрози</small></button>
@@ -315,7 +340,7 @@ document.querySelectorAll('.ovl').forEach(function(o){
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape')document.querySelectorAll('.ovl').forEach(function(o){o.hidden=true})});
 
-// «Гравець vs Комп'ютер»: спершу вибір складності, потім партія починається одразу
+// «Гравець vs Комп'ютер»: спершу вибір часу й складності, потім партія починається одразу
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-new]');
   if(!b)return;
@@ -330,6 +355,29 @@ document.getElementById('lvpick').addEventListener('click',function(e){
   if(s){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}
   this.hidden=true;
   start(true)});
+
+// швидкий вибір часу на партію: картки «Час на партію» у вікні складності та на екрані «Гра онлайн»
+(function(){
+  var NT={uk:'Без часу',en:'No time limit',pl:'Bez limitu czasu',de:'Ohne Zeitlimit',fr:'Sans limite de temps',es:'Sin límite de tiempo',it:'Senza limite di tempo',pt:'Sem limite de tempo',tr:'Süre sınırı yok',cs:'Bez časového limitu',sk:'Bez časového limitu',ro:'Fără limită de timp',nl:'Geen tijdslimiet',hu:'Időkorlát nélkül',sv:'Ingen tidsgräns',da:'Ingen tidsgrænse',hi:'बिना समय सीमा',zh:'不限时',ja:'時間無制限',fa:'بدون محدودیت زمان',he:'ללא הגבלת זמן'};
+  function nt(){var l=(typeof CFG!=='undefined'&&CFG.lang)||'uk';return NT[l]||NT.en}
+  function L(s){return typeof tr==='function'?tr(s):s}
+  function paint(){
+    var m=CFG.min;
+    document.querySelectorAll('.tqb button').forEach(function(b){
+      var on=(+b.getAttribute('data-tq'))===m;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+    document.querySelectorAll('.tqt').forEach(function(e){e.textContent=m?m+' '+L('хвилин'):nt()});
+    document.querySelectorAll('.tqb [data-tq="0"]').forEach(function(b){b.title=nt();b.setAttribute('aria-label',nt())});
+    var s=document.getElementById('mn');
+    if(s){var o=s.querySelector('option[value="0"]');if(o)o.textContent=nt();s.value=String(m)}}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-tq]');
+    if(b){CFG.min=+b.getAttribute('data-tq');try{save()}catch(x){}}
+    setTimeout(paint,0)});
+  document.addEventListener('change',function(e){if(e.target.id==='mn')setTimeout(paint,0)});
+  addEventListener('load',paint);
+  paint();
+})();
 
 // політика конфіденційності: видалення даних на цьому пристрої
 document.getElementById('wipe').onclick=function(){
