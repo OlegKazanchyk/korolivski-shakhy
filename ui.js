@@ -19,7 +19,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-
 $('rk').innerHTML=[8,7,6,5,4,3,2,1].map(n=>'<i>'+n+'</i>').join('');
 $('fk').innerHTML='abcdefgh'.split('').map(n=>'<i>'+n+'</i>').join('');
 
-function timers(){const m=ME();$('t1').textContent=fmt(m==='w'?tw:tb);$('t2').textContent=fmt(m==='w'?tb:tw);$('p1').classList.toggle('act',S&&S.turn===m);$('p2').classList.toggle('act',S&&S.turn!==m)}
+/* час: якщо CFG.min дорівнює 0, партія без часу і годинник показує ∞ */
+function timers(){const m=ME(),u=!CFG.min;$('t1').textContent=u?'∞':fmt(m==='w'?tw:tb);$('t2').textContent=u?'∞':fmt(m==='w'?tb:tw);$('p1').classList.toggle('act',S&&S.turn===m);$('p2').classList.toggle('act',S&&S.turn!==m)}
 function labels(){const a=[8,7,6,5,4,3,2,1],f='abcdefgh'.split('');if(FLIP){a.reverse();f.reverse()}$('rk').innerHTML=a.map(n=>'<i>'+n+'</i>').join('');$('fk').innerHTML=f.map(n=>'<i>'+n+'</i>').join('')}
 const ME=()=>vsAI?(AIS==='b'?'w':'b'):'w';
 function onStart(){if(vsAI)AIS=CFG.col==='b'?'w':CFG.col==='r'?(Math.random()<.5?'w':'b'):'b';mlog.length=0;tw=tb=CFG.min*60;counted=false;tmo=false;pc=0}
@@ -56,7 +57,7 @@ function onDraw(ck){mlog.length=hist.length;const n=mlog.length;pc=n;
   if(over&&!counted&&n&&vsAI){counted=true;const win=ck?(S.turn===AIS?1:0):.5;
     ST.r+=Math.round(20*(win-1/(1+Math.pow(10,(1200-ST.r)/400))));win===1?ST.w++:win===0?ST.l++:ST.d++;save()}window.trDom&&trDom($('game'))}
 
-setInterval(()=>{if($('game').hidden||over||!mlog.length||tmo)return;
+setInterval(()=>{if($('game').hidden||over||!mlog.length||tmo||!CFG.min)return;
   S.turn==='w'?tw--:tb--;
   if(tw<=0||tb<=0){tmo=true;over=true;$('status').textContent='Час вийшов! Перемогли '+(tw<=0?'чорні':'білі');
     if(vsAI&&!counted){counted=true;if((tw<=0?'w':'b')===ME()){ST.l++;ST.r-=10}else{ST.w++;ST.r+=10}save()}window.trDom&&trDom($('game'))}
