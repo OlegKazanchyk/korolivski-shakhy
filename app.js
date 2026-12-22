@@ -69,9 +69,17 @@ function click(i){if(over||(vsAI&&S.turn===AIS))return;
   if(q!==' '&&isW(q)===(S.turn==='w')){sel=i;moves=legal(S,i)}else{sel=null;moves=[]}
   draw()}
 
+/* звук ходу: справжня шахова фігура (файл chess-move.mp3) */
+const MVS=new Audio('./chess-move.mp3');MVS.preload='auto';
+function moveSound(){
+  try{if(typeof CFG!=='undefined'&&CFG.snd===false)return;
+    MVS.currentTime=0;const p=MVS.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+
 function play(m){hist.push(S);mlog.push(m);last=m;S=apply(S,m);sel=null;moves=[];draw();
   const w=S.turn==='w',ck=att(S.b,S.b.indexOf(w?'K':'k'),!w);
-  if(window.sfx)sfx.move({check:ck,mate:over&&ck,stale:over&&!ck,winner:w?'b':'w',vsAI:vsAI,ai:AIS});
+  moveSound();
+  /* спеціальні звуки (шах, мат, пат, перемога) лишаються зі старого sfx.js */
+  if(window.sfx&&(ck||over))sfx.move({check:ck,mate:over&&ck,stale:over&&!ck,winner:w?'b':'w',vsAI:vsAI,ai:AIS});
   if(vsAI&&!over&&S.turn===AIS)setTimeout(ai,350)}
 
 /* ---------- комп'ютер ---------- */
