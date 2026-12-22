@@ -20,6 +20,26 @@
 .tqb button.on{background:var(--gold);color:#2b0912;border-color:var(--gold);box-shadow:0 0 0 3px #d8b45e44}
 .tqb button:active{filter:brightness(1.2)}
 #online .tq{max-width:420px;margin:14px auto}
+
+/* друзі: верхній ряд кнопок, список друзів, меню друга, сканер */
+.fbar{display:flex;gap:8px;align-items:stretch;margin:2px 0 12px}
+.fb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 12px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(#5a1228,#3a0a18);color:var(--iv);font-size:15px;line-height:1.1;cursor:pointer;white-space:nowrap}
+.fb.ic{width:46px;padding:0;flex:none}
+.fb svg{width:22px;height:22px;color:var(--gold);flex:none}
+.fb:active{filter:brightness(1.25)}
+.fbar .fb:first-child{flex:1 1 auto;min-width:0;overflow:hidden}
+.fb .bdg{position:static;margin:0;box-shadow:none}
+#friends #fl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+#friends #fl li{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #d8b45e55;border-radius:12px;background:#2b0912cc;justify-content:flex-start}
+#friends #fl li b{flex:1;min-width:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#friends #fl li span{display:none}
+#friends #fl li.fr1{cursor:pointer}
+#friends #fl li.fr1::after{content:"\22EE";color:var(--gold);font-size:24px;line-height:1}
+#friends #fl li.fr1:active{background:#4a0f20}
+#qr2{margin:10px auto 0}
+.qrnum{font-size:36px;color:var(--gold);text-align:center;margin:4px 0 0;line-height:1.1}
+#scanVid{display:block;width:100%;max-height:58vh;border-radius:12px;background:#000;object-fit:cover}
+.fm button.dg b{color:#ff9a8a}
 </style>
 </head>
 <body>
@@ -160,9 +180,13 @@
 <section id="friends" class="screen" hidden>
   <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
   <div class="rowh"><h2>Друзі</h2><button id="blBtn" class="blbtn" title="Чорний список" aria-label="Чорний список">ЧС</button></div>
-  <div class="box"><h3>Запити в друзі</h3><ul id="reqList" class="reqs"></ul></div>
-  <div class="box center"><p>Ваш номер гравця</p><h1 id="myid"></h1><div class="qr" id="qr2"></div><p><button id="share">Поділитися посиланням</button></p></div>
-  <div class="box"><h3>Додати друга за номером</h3><div class="row"><input id="fid" inputmode="numeric" maxlength="8" placeholder="8 цифр"><button id="addf">Додати</button></div><ul id="fl"></ul></div>
+  <div class="fbar">
+    <button id="reqBtn" class="fb" type="button"><span>Запити в друзі</span><b class="bdg" id="reqBadge" hidden>0</b></button>
+    <button id="addBtn" class="fb ic" type="button" title="Додати друга за номером" aria-label="Додати друга за номером"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M19 8v6M16 11h6"/></svg></button>
+    <button id="qrBtn" class="fb ic" type="button" title="Мій QR-код" aria-label="Мій QR-код"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2M19 19h2v2M14 19h2"/></svg></button>
+    <button id="scanBtn" class="fb ic" type="button" title="Сканувати QR-код" aria-label="Сканувати QR-код"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/></svg></button>
+  </div>
+  <ul id="fl"></ul>
   <div class="tiles"><div class="soon"><i>&#9679;</i>Гравці поруч за GPS<br><small>Потрібен сервер. Незабаром</small></div><div class="soon"><i>&#9742;&#xFE0E;</i>Голосовий чат<br><small>Потрібен сервер. Незабаром</small></div></div>
 </section>
 
@@ -288,9 +312,58 @@
   </div>
 </div>
 
+<div id="reqPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Запити в друзі">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Запити в друзі</h2>
+    <ul id="reqList" class="reqs"></ul>
+  </div>
+</div>
+
+<div id="addPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Додати друга за номером">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Додати друга за номером</h2>
+    <div class="row"><input id="fid" inputmode="numeric" maxlength="8" placeholder="8 цифр"><button id="addf">Додати</button></div>
+  </div>
+</div>
+
+<div id="qrPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Мій QR-код">
+  <div class="ovb center">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="qrTitle">Мій QR-код</h2>
+    <p>Ваш номер гравця</p>
+    <h1 id="myid" class="qrnum"></h1>
+    <div class="qr" id="qr2"></div>
+    <p><button id="share">Поділитися посиланням</button></p>
+  </div>
+</div>
+
+<div id="scanPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Сканувати QR-код">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="scanTitle">Сканувати QR-код</h2>
+    <video id="scanVid" playsinline muted></video>
+    <p id="scanHint" class="note"></p>
+  </div>
+</div>
+
+<div id="fmenu" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Друг">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="fmName"></h2>
+    <div class="lvs fm">
+      <button type="button" id="fmMsg"><b id="fmMsgT">Написати повідомлення</b></button>
+      <button type="button" id="fmDel"><b id="fmDelT">Видалити з друзів</b></button>
+      <button type="button" id="fmBl" class="dg"><b id="fmBlT">Додати в чорний список</b></button>
+    </div>
+  </div>
+</div>
+
 <canvas id="fw" aria-hidden="true"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script src="./sfx.js"></script>
 <script src="./app.js"></script>
 <script src="./ui.js"></script>
@@ -314,77 +387,4 @@
     W.style.cssText='display:grid;grid-template-columns:22px '+S+'px 22px;width:'+(S+44)+'px;margin:0 auto';
     B.style.cssText='display:grid;box-sizing:border-box;overflow:hidden;width:'+S+'px;height:'+S+'px;grid-template-columns:repeat(8,'+C+'px);grid-template-rows:repeat(8,'+C+'px)';
     K.style.cssText='display:grid;height:'+S+'px;padding:5px 0;grid-template-rows:repeat(8,'+C+'px)';
-    F.style.cssText='grid-column:2;display:grid;padding:0 5px;grid-template-columns:repeat(8,'+C+'px)';
-    cells()}
-  function cells(){
-    B.querySelectorAll('.sq').forEach(q=>{
-      q.style.width=C+'px';q.style.height=C+'px';q.style.minHeight='0';
-      q.style.overflow='hidden';q.style.fontSize=(C*.74)+'px'})}
-  new MutationObserver(cells).observe(B,{childList:true});
-  addEventListener('resize',size);
-  addEventListener('orientationchange',size);
-  size();
-})();
-// вихід з гри на головну: якщо партія йде, питаємо підтвердження
-document.getElementById('gback').onclick=function(){
-  var busy=false;try{busy=mlog.length>0&&!over}catch(e){}
-  if(!busy||confirm(tr('Вийти в головне меню? Поточна партія не збережеться.')))go('home')};
-
-// правила гри: кнопка «?» справа вгорі
-document.getElementById('qbtn').onclick=function(){document.getElementById('rules').hidden=false};
-
-// закриття вікон: хрестик, дотик повз вікно, Esc
-document.querySelectorAll('.ovl').forEach(function(o){
-  o.addEventListener('click',function(e){
-    if(e.target===o||e.target.closest('[data-close]'))o.hidden=true})});
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape')document.querySelectorAll('.ovl').forEach(function(o){o.hidden=true})});
-
-// «Гравець vs Комп'ютер»: спершу вибір часу й складності, потім партія починається одразу
-document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-new]');
-  if(!b)return;
-  e.preventDefault();e.stopPropagation();
-  document.getElementById('lvpick').hidden=false},true);
-document.getElementById('lvpick').addEventListener('click',function(e){
-  var b=e.target.closest('[data-lv]');
-  if(!b)return;
-  var v=b.getAttribute('data-lv');
-  try{CFG.lv=v}catch(x){}
-  var s=document.getElementById('lv');
-  if(s){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}
-  this.hidden=true;
-  start(true)});
-
-// швидкий вибір часу на партію: картки «Час на партію» у вікні складності та на екрані «Гра онлайн»
-(function(){
-  var NT={uk:'Без часу',en:'No time limit',pl:'Bez limitu czasu',de:'Ohne Zeitlimit',fr:'Sans limite de temps',es:'Sin límite de tiempo',it:'Senza limite di tempo',pt:'Sem limite de tempo',tr:'Süre sınırı yok',cs:'Bez časového limitu',sk:'Bez časového limitu',ro:'Fără limită de timp',nl:'Geen tijdslimiet',hu:'Időkorlát nélkül',sv:'Ingen tidsgräns',da:'Ingen tidsgrænse',hi:'बिना समय सीमा',zh:'不限时',ja:'時間無制限',fa:'بدون محدودیت زمان',he:'ללא הגבלת זמן'};
-  function nt(){var l=(typeof CFG!=='undefined'&&CFG.lang)||'uk';return NT[l]||NT.en}
-  function L(s){return typeof tr==='function'?tr(s):s}
-  function paint(){
-    var m=CFG.min;
-    document.querySelectorAll('.tqb button').forEach(function(b){
-      var on=(+b.getAttribute('data-tq'))===m;
-      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
-    document.querySelectorAll('.tqt').forEach(function(e){e.textContent=m?m+' '+L('хвилин'):nt()});
-    document.querySelectorAll('.tqb [data-tq="0"]').forEach(function(b){b.title=nt();b.setAttribute('aria-label',nt())});
-    var s=document.getElementById('mn');
-    if(s){var o=s.querySelector('option[value="0"]');if(o)o.textContent=nt();s.value=String(m)}}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-tq]');
-    if(b){CFG.min=+b.getAttribute('data-tq');try{save()}catch(x){}}
-    setTimeout(paint,0)});
-  document.addEventListener('change',function(e){if(e.target.id==='mn')setTimeout(paint,0)});
-  addEventListener('load',paint);
-  paint();
-})();
-
-// політика конфіденційності: видалення даних на цьому пристрої
-document.getElementById('wipe').onclick=function(){
-  var q='Видалити всі ваші дані на цьому пристрої (ім’я, налаштування, статистику, друзів, збережену гру)?';
-  if(!confirm(typeof tr==='function'?tr(q):q))return;
-  try{localStorage.clear();sessionStorage.clear()}catch(e){}
-  location.reload()};
-</script>
-</body>
-</html>
+    F.style.cssText='grid-column:2;display:grid;padding:0 5px;grid-template-columns:repeat(8,'+
