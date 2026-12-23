@@ -138,3 +138,73 @@ $('lbSeek').onclick=function(){send(L('Шукаю партію')+' ♟',false,tr
 document.addEventListener('click',function(e){if(e.target.closest('[data-go="lobby"]'))setTimeout(render,0)});
 render();
 })();
+/* ===== Клан, платні оголошення, великі турніри (демо на пристрої) ===== */
+;(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+if($('clan')||!$('home'))return;
+var D={clan:null,msgs:[],ads:[]};
+try{Object.assign(D,JSON.parse(localStorage.club||'{}'))}catch(e){}
+function keep(){try{localStorage.club=JSON.stringify(D)}catch(e){}}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+
+document.head.insertAdjacentHTML('beforeend','<style>.duo{display:flex;justify-content:center;gap:8px;margin:-4px auto 12px;max-width:316px}.duo button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(#5a1228,#3a0a18);color:var(--iv);font-size:15px;cursor:pointer}.duo b{color:var(--gold);margin-right:6px}.cw{max-width:640px}.cw .lblist{margin:10px 0}.cw textarea,.cw input,.cw select{width:100%;font:inherit;color:inherit;padding:10px;border-radius:8px;border:1px solid var(--gold);background:#2b0912}.cw textarea{min-height:80px}.cw .stack{display:grid;gap:8px}</style>');
+
+var duo=el('div','duo');
+duo.innerHTML='<button data-go="clan"><b>&#9876;&#xFE0E;</b>Клан</button><button data-go="ads"><b>&#9733;&#xFE0E;</b>Оголошення</button>';
+var tiles=document.querySelector('#home .tiles');tiles.after(duo);
+
+var back=document.querySelector('#music .back').outerHTML;
+function screen(id,title){var s=el('section','screen cw');s.id=id;s.hidden=true;
+  s.innerHTML=back+'<h2>'+title+'</h2><div></div>';$('fw').before(s);return s.lastChild}
+var clanBox=screen('clan','Клан'),adsBox=screen('ads','Оголошення');
+
+function myName(){return (typeof CFG!=='undefined'&&CFG.name)||'Гравець'}
+function message(head,text){var m=el('div','lbm');m.append(el('div','lbh',head),el('p','lbt',text));return m}
+
+function drawClan(){
+  clanBox.innerHTML='';
+  if(!D.clan){
+    clanBox.append(el('p','note','Створіть свій клан і спілкуйтеся окремо від усіх.'));
+    var f=el('div','stack'),inp=el('input'),btn=el('button','gbtn','Створити клан');
+    inp.maxLength=30;inp.placeholder='Назва клану';
+    btn.onclick=function(){var n=inp.value.trim();if(!n){inp.focus();return}D.clan=n;D.msgs=[];keep();drawClan()};
+    f.append(inp,btn);clanBox.append(f);return}
+  clanBox.append(el('h3','',D.clan));
+  clanBox.append(el('p','note','Чат лише для членів клану. Поки це демо: інші гравці побачать його після підключення сервера.'));
+  var list=el('div','lblist');
+  D.msgs.forEach(function(m){list.append(message(m.who,m.text))});
+  var bar=el('div','lbbar'),inp2=el('input'),send=el('button','gbtn','Надіслати');
+  inp2.maxLength=200;inp2.placeholder='Повідомлення клану';
+  send.onclick=function(){var v=inp2.value.trim();if(!v)return;D.msgs.push({who:myName(),text:v});D.msgs=D.msgs.slice(-100);keep();drawClan()};
+  inp2.onkeydown=function(e){if(e.key==='Enter')send.onclick()};
+  bar.append(inp2,send);
+  var leave=el('button','ghost','Вийти з клану');
+  leave.onclick=function(){if(confirm('Вийти з клану? Чат буде видалено.')){D.clan=null;D.msgs=[];keep();drawClan()}};
+  var p=el('p','center');p.append(leave);
+  clanBox.append(list,bar,p);list.scrollTop=list.scrollHeight}
+
+function drawAds(){
+  adsBox.innerHTML='';
+  adsBox.append(el('p','note','Платна дошка для всіх: привітання, запрошення на турнір, оголошення. Зараз демо, гроші не списуються.'));
+  var f=el('div','stack'),kind=el('select'),text=el('textarea'),btn=el('button','gbtn','Опублікувати (платно, демо)');
+  ['🎂 Привітання з днем народження','🏆 Запрошення на турнір','📢 Оголошення'].forEach(function(k){kind.append(el('option','',k))});
+  text.maxLength=300;text.placeholder='Ваш текст';
+  btn.onclick=function(){var v=text.value.trim();if(!v){text.focus();return}
+    D.ads.unshift({kind:kind.value,who:myName(),text:v});D.ads=D.ads.slice(0,50);keep();drawAds()};
+  f.append(kind,text,btn);
+  var list=el('div','lblist');
+  D.ads.forEach(function(a){list.append(message(a.kind+' · '+a.who,a.text))});
+  if(!D.ads.length)list.append(el('p','note','Оголошень ще немає'));
+  adsBox.append(f,list)}
+
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-go="clan"]'))drawClan();
+  if(e.target.closest('[data-go="ads"]'))drawAds()});
+
+/* турніри: творець сам задає кількість учасників */
+var old=$('trMax');
+if(old){var n=el('input');n.id='trMax';n.type='number';n.min=2;n.max=10000;n.value=64;n.inputMode='numeric';old.replaceWith(n);
+  document.addEventListener('click',function(e){
+    if(e.target.id==='trOk')n.value=Math.min(10000,Math.max(2,Math.floor(+n.value)||64))},true)}
+})();
