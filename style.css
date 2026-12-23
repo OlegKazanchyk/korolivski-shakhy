@@ -1,107 +1,217 @@
 :root{--gold:#d8b45e;--iv:#f3e6c8;--bg:#1a0610;--sz:min(calc(100vw - 84px),640px);--cell:calc((var(--sz) - 10px)/8)}
-@media(min-width:901px){:root{--sz:min(52vw,calc(100vh - 170px),640px)}}
+@media(мін-ширина:901px){:root{--sz:мін(52vw,обчислення(100vh - 170px),640px)}}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{margin:0;min-height:100%;color:var(--iv);font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;background:radial-gradient(ellipse at 50% 0,#5c1527,var(--bg) 70%) fixed}
-button,input,select{font:inherit;color:inherit}
-header{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:8px 14px;border-bottom:1px solid var(--gold);background:#12040acc}
-.brand{font-size:clamp(20px,5.5vw,26px);color:var(--gold);font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
+[приховано]{display:none!important}
+html,body{margin:0;min-height:100%;color:var(--iv);font-family:"Бакалан Гарамонд",Georgia,serif;font-size:18px;background:radial-gradient(ellipse at 50% 0,#5c1527,var(--bg) 70%) fixed}
+кнопка,введення,вибір{шрифт:успадкувати;колір:успадкувати}
+заголовок{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:8px 12px;border-bottom:1px solid var(--gold);background:#12040acc}
+.brand{розмір-фонту:затискач(17px,5vw,26px);колір:var(--золотий);вага-фонту:700;дисплей:flex;проміжок:8px;вирівнювання-інструментів:по центру;курсор:вказівник;мін.ширина:0;пробіл:nowrap;переповнення:приховано;переповнення-тексту:три крапки;правий-марж:авто}
 .sw{display:flex;gap:6px;align-items:center}
-.gear{position:relative;width:19px;height:19px;padding:0;display:grid;place-items:center;font-size:13px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e66;border-radius:50%;cursor:pointer;flex:none;margin-right:6px}
-.gear::after,.tools .ib::after,.back::after{content:"";position:absolute;inset:-9px}
-.gear:active{background:var(--gold);color:#2b0912}
-/* кнопка «назад на головну» зверху зліва */
-.back{position:relative;width:23px;height:23px;margin:0 0 10px;padding:0;display:grid;place-items:center;color:var(--gold);background:#2b0912;border:1px solid #d8b45e88;border-radius:6px;cursor:pointer}
-.back:active{background:var(--gold);color:#2b0912}
-.back svg,.tools .ib svg{width:13px;height:13px;display:block}
+заголовок .sw{розмір-фонту:19px}
+заголовок .sw input{ширина:26px;висота:26px;поле:0;заповнення:0;акцентний колір:var(--золото);курсор:вказівник}
+.gear{позиція:відносна;ширина:34px;висота:34px;заповнення:0;дисплеї:сітка;розміщення елементів:центр;розмір шрифту:19px;висота лінії:1;колір:вар(--золотий);фон:#2b0912;бордер:1px суцільний #d8b45e88;радіус бордера:50%;курсор:вказівник;flex:ні;правий відступ:2px}
+.gear::after,.tools .ib::after,.back::after{content:"";position:absolute;inset:-6px}
+.gear:active{фон:var(--золотий);колір:#2b0912}
+/* кнопка «назад на головну» цвіт злива */
+.back{позиція:відносна;ширина:23px;висота:23px;поле:0 0 10px;заповнення:0;дисплеї:сітка;елементи-розміщення:центр;колір:вар(--золотий);фон:#2b0912;бордер:1px суцільний #d8b45e88;радіус-бордера:6px;курсор:вказівник}
+.back:active{фон:var(--золотий);колір:#2b0912}
+.back svg, .ib svg{ширина: 13px; висота: 13px; дисплей: блок}
 .screen{padding:20px 14px 40px;max-width:1200px;margin:auto}
-.hero{text-align:center;padding:10px 0}
-.crown{font-size:96px;color:var(--gold);line-height:1}
-h1{font-size:clamp(40px,8vw,76px);margin:0;color:var(--gold);line-height:1.05}
-h2,h3,h4{color:var(--gold);margin:.4em 0}
-.hero p{font-size:22px;margin:8px 0 20px}
-.big{font-size:16px;padding:7px 24px;border-radius:24px;border:1.5px solid var(--gold);background:linear-gradient(#7a1832,#46091a);cursor:pointer;font-weight:700}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,100px));justify-content:center;gap:8px;margin:20px 0}
-.tiles button,.soon{background:linear-gradient(#5a1228,#3a0a18);border:1px solid var(--gold);border-radius:10px;padding:8px 4px;cursor:pointer;text-align:center;font-size:14px;line-height:1.2;color:var(--iv)}
-.tiles i{display:block;font-style:normal;font-size:20px;color:var(--gold)}
-.soon{opacity:.75;cursor:default}
-.soon small{font-size:11px;opacity:.8}
-.ban{border:1px solid var(--gold);border-radius:18px;padding:16px 22px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;background:#2b091299}
-.ban p{margin:0}.ban ul{margin:0;padding:0;list-style:none}.ban li::before{content:"\2713  ";color:var(--gold)}
-#game{display:grid;gap:16px;justify-content:center;align-items:start;grid-template-columns:minmax(0,1fr)}
-@media(min-width:901px){#game{grid-template-columns:300px auto 260px}}
+h1{розмір-фонту:затискач(40px,8vw,76px);поле:0;колір:var(--золотий);висота-лінії:1.05}
+h2,h3,h4{колір:var(--золотий);поле:.4em 0}
+
+/* головна: компактна, щоб уся влізла в екран телефону */
+#home.screen{padding-top:8px;padding-bottom:12px}
+.hero{вирівнювання тексту:по центру;заповнювання:0}
+.crownsvg{display:block;margin:0 auto 2px;width:min(36vw,150px);height:auto;filter:drop-shadow(0 4px 10px #0009)}
+.hero h1{розмір-шрифту:затискач(32px,9.5vw,64px)}
+.hero p{розмір-фонту:19px;поле:2px 0 10px}
+.big{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;width:min(88%,360px);margin:0 auto;padding:10px 20px;border-radius:26px;border:1.5px solid var(--gold);background:linear-gradient(#7a1832,#46091a);cursor:pointer;text-align:center;box-shadow:0 4px 14px #0007,inset 0 1px 0 #ffffff22}
+.big .ar{flex:none;розмір-фонту:26px;висота-лінії:1;колір:var(--iv)}
+.big .tx{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15}
+.big .bt{розмір-фонту:23px;вага-фонту:700;колір:var(--iv)}
+.big .bs{розмір-фонту:14px;вага-фонту:500;колір:var(--золотий);міжрядковий інтервал:.05em;верхній-відступ:1px}
+.big:active{фільтр:яскравість(1.18)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,100px));justify-content:center;gap:8px;margin:12px 0}
+Кнопка .tiles, .soon{фон: лінійний градієнт(#5a1228,#3a0a18); бордер: 1px твердий змінний(--золотий); радіус бордера: 10px; відступ: 6px 4px; курсор: вказівник; вирівнювання тексту: центр; розмір шрифту: 13px; висота лінії: 1.2; колір: змінний(--iv)}
+.tiles i{display:block;font-style:normal;font-size:18px;color:var(--gold)}
+.soon{непрозорість: .75;курсор:за замовчуванням}
+.скоро маленький{розмір-фонту:11px;непрозорість:.8}
+.ban{border:1px solid var(--gold);border-radius:14px;padding:10px 14px;display:block;background:#2b091299}
+.ban h3{розмір-фонту:21px;поле:0 0 3px}
+.ban p{margin:0;font-size:16.5px;line-height:1.28}
+.ban ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 14px;font-size:15.5px;line-height:1.4}
+.ban li::before{content:"\2713 ";color:var(--золотий)}
+#головна .note{margin:6px 0 0}
+@media(максимальна висота: 700 пікселів){
+  .crownsvg{ширина:мін(30vw,110px)}
+  .hero p{margin:0 0 8px}
+  .tiles{поле:8px 0}
+}
+
+#гра{display:grid;gap:16px;justify-content:center;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media(мін-ширина:901px){#гра{grid-template-columns:300px авто 260px}}
 .mid{display:grid;justify-items:center;width:100%}
-@media(max-width:900px){.mid{order:-1}}
+@media(макс. ширина:900px){.mid{порядок:-1}}
 #status{margin:0 0 8px;font-size:24px;min-height:32px;text-align:center}
 .bw{display:grid;grid-template-columns:22px var(--sz) 22px;grid-template-rows:var(--sz) auto;width:calc(var(--sz) + 44px);margin:0 auto}
 .rk{display:grid;grid-template-rows:repeat(8,var(--cell));height:var(--sz);padding:5px 0}
 #fk{grid-column:2;display:grid;grid-template-columns:repeat(8,var(--cell));padding:0 5px}
-.rk i,#fk i{font-style:normal;text-align:center;color:var(--gold);align-self:center;line-height:1}
+.rk i,#fk i{стиль шрифту:normal;вирівнювання тексту:center;колір:var(--gold);вирівнювання-self:center;висота-лінії:1}
 #board{display:grid;grid-template-columns:repeat(8,var(--cell));grid-template-rows:repeat(8,var(--cell));width:var(--sz);height:var(--sz);border:5px solid #6b3f1d;outline:2px solid var(--gold);overflow:hidden}
-.sq{width:var(--cell);height:var(--cell);min-width:0;min-height:0;overflow:hidden;padding:0;border:0;margin:0;position:relative;font-size:calc(var(--cell)*.74);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif}
-.lt{background:#f0d9b5}.dk{background:#a9733d}
-.pw{color:#fff6e0;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000}
-.pb{color:#140b06;text-shadow:0 0 2px #ffe9b8aa}
+.sq{width:var(--cell);height:var(--cell);min-width:0;min-height:0;overflow:hidden;padding:0;border:0;margin:0;position:relative;font-size:calc(var(--cell)*.74);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:"Символ інтерфейсу Segoe","Символи Noto Sans 2","Символи Apple",serif}
+.lt{фон:#f0d9b5}.dk{фон:#a9733d}
+.pw{колір:#fff6e0;тінь тексту:0 0 2px #000,0 0 2px #000,0 0 3px #000}
+.pb{колір:#140b06;тінь-тексту:0 0 2px #ffe9b8aa}
 .sel{box-shadow:inset 0 0 0 4px var(--gold)}
-.lm{background-image:linear-gradient(#ffd96a66,#ffd96a66)}
+.lm{фонове-зображення:лінійний-градієнт(#ffd96a66,#ffd96a66)}
 .hint::after{content:"";width:28%;height:28%;border-radius:50%;background:#2b091299;position:absolute}
 .cap{box-shadow:inset 0 0 0 4px #e0523f}
-.pl,.box{border:1px solid var(--gold);border-radius:14px;padding:12px 14px;background:#2b0912cc;margin-bottom:12px}
+.pl, .box{border:1px solid var(--gold); border-radius:14px; padding:12px 14px; background:#2b0912cc; margin-bottom:12px}
 .pl{display:grid;grid-template-columns:1fr auto;align-items:center}
 .pl b{font-size:22px}.pl time{grid-row:1/3;grid-column:2;font-size:30px}
 .pl.act{box-shadow:0 0 0 2px var(--gold)}
 .side button{display:block;width:100%;margin-bottom:8px;padding:10px;border-radius:8px;border:1px solid #d8b45e66;background:#2b0912;cursor:pointer}
 /* кнопки-іконки: назад, зберегти, завантажити */
 .tools{display:flex;gap:16px;margin:4px 0 14px 6px}
-.tools .ib{position:relative;width:23px;height:23px;margin:0;padding:0;display:grid;place-items:center;font-size:13px;line-height:1;color:var(--gold);background:#2b0912;border:1px solid #d8b45e88;border-radius:6px;cursor:pointer;flex:none}
-.tools .ib:active{background:var(--gold);color:#2b0912}
+.ib{позиція:відносна;ширина:23px;висота:23px;поле:0;заповнення:0;дисплеї:сітка;розміщення елементів:центр;розмір шрифту:13px;висота лінії:1;колір:вар(--золотий);фон:#2b0912;бордер:1px суцільний #d8b45e88;радіус бордера:6px;курсор:вказівник;flex:ні}
+.інструменти .ib:active{фон:var(--золотий);колір:#2b0912}
 /* смужка гравця зліва + його ходи, фігури, тактика справа */
 .pr{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
 .pr .pl{display:flex;flex-direction:column;justify-content:center;width:128px;flex:none;margin:0;padding:8px 10px}
-.pr .pl b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr .pl small{font-size:15px;opacity:.85}
-.pr .pl time{grid-row:auto;grid-column:auto;font-size:26px;line-height:1.1}
+.pr .pl b{розмір-фонту:18px;пробіл:nowrap;переповнення:приховано;переповнення-тексту:три крапки}
+.pr .pl малий{розмір-фонту: 15px; непрозорість: 0,85}
+.pr .pl час{grid-row:auto;grid-column:auto;font-size:26px;line-height:1.1}
 .pi{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;border:1px solid #d8b45e55;border-radius:12px;padding:6px 10px;background:#2b091299;font-size:15px;line-height:1.3}
-.pi p{margin:0}
-.mvs{max-height:60px;overflow:auto;word-spacing:2px}
-.adv{color:var(--gold)}
-.tac{opacity:.85;font-size:14px}
+.pi p{поле:0}
+.mvs{макс.висота:60px;переповнення:авто;інтервал між словами:2px}
+.adv{колір:var(--золотий)}
+.tac{непрозорість: .85;розмір-шрифту: 14px}
 /* музика: радіо зі всього світу */
-#music .box{max-width:520px;margin-left:auto;margin-right:auto}
+#музика .box{max-width:520px;margin-left:auto;margin-right:auto}
 .rnow{margin:0 0 10px;font-size:18px;color:var(--gold);word-break:break-word}
 .rlab{display:grid;gap:4px;margin-bottom:10px}
-.rlab select{width:100%}
-#rstop{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:14px;flex:none}
+.rlab select{ширина:100%}
+#rstop{ширина:34px;висота:34px;padding:0;display:grid;розміщення елементів:center;розмір шрифту:14px;flex:none}
 #rvol{padding:0;border:0;background:transparent;accent-color:var(--gold);min-width:0}
-#rl{list-style:none;margin:8px 0 0;padding:0;max-height:55vh;overflow:auto}
-#rl li{margin:0 0 6px}
+#rl{список-стиль:ні;поле:8px 0 0;заповнення:0;максимальна висота:55vh;переповнення:авто}
+#rl li{поле:0 0 6px}
 .st{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid #d8b45e55;border-radius:10px;background:#2b0912;color:var(--iv);cursor:pointer}
 .st b{display:block;font-size:16px;line-height:1.25}
 .st small{display:block;font-size:13px;opacity:.75;line-height:1.3}
-.st.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#4a0f20}
+.st.on{колір-бордера:var(--золотий);тінь-боксу:0 0 0 1px var(--золотий);фон:#4a0f20}
 .pcard{max-width:380px;margin:20px auto;border:1px solid var(--gold);border-radius:24px;padding:24px;text-align:center;background:linear-gradient(160deg,#5a1228,#22060f);position:relative}
-.pcard h2{margin:0}.cl{opacity:.8}
-.rt{position:absolute;left:20px;top:12px;font-size:44px;color:var(--gold);font-weight:700}
-.av{width:110px;height:110px;margin:0 auto 10px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:700}
+.pcard h2{margin:0}.cl{непрозорість:.8}
+.rt{позиція:абсолютна;ліворуч:20px;зверху:12px;розмір-шрифту:44px;колір:var(--золотий);вага-шрифту:700}
+.av{ширина:110px;висота:110px;поле:0 авто 10px;бордер:3px суцільний var(--gold);радіус бордера:50%;дисплей:сітка;елементи-місця:центр;розмір-шрифту:44px;вага-шрифту:700}
 .tr{display:flex;justify-content:space-around;margin:14px 0}.tr b{display:block;font-size:32px;color:var(--gold)}
 .qr{display:flex;justify-content:center;background:#fff;padding:8px;width:fit-content;margin:auto;border-radius:8px}
-.center{text-align:center}
-.note{text-align:center;opacity:.8}
+.center{вирівнювання тексту:по центру}
+.note{вирівнювання тексту:по центру;непрозорість:.8}
 .form{display:grid;gap:14px;max-width:420px;margin:auto}.form label{display:grid;gap:4px}
-input,select{padding:10px;border-radius:8px;border:1px solid var(--gold);background:#2b0912}
+вхід,виберіть{padding:10px;border-radius:8px;border:1px solid var(--gold);фон:#2b0912}
 .row{display:flex;gap:8px;align-items:center}.row input{flex:1}
 .row button,#share{padding:5px 12px;font-size:14px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#2b0912;font-weight:700;cursor:pointer}
 #fl{list-style:none;padding:0}#fl li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #d8b45e33}
-#lang{position:fixed;inset:0;z-index:9;background:#12040af2;display:grid;place-items:center;overflow:auto;padding:16px}
-.lw{max-width:660px;text-align:center}
+#lang{позиція:фіксована;вставка:0;z-index:9;фон:#12040af2;дисплеї:сітка;розміщення елементів:центр;переповнення:авто;заповнення:16px}
+.lw{макс. ширина:660px;вирівнювання тексту:по центру}
 .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.cg button{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--gold);border-radius:10px;background:#2b0912;cursor:pointer}
+.cg кнопка{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--gold);border-radius:10px;background:#2b0912;cursor:pointer}
 #msgs{max-height:200px;overflow:auto;display:grid;gap:8px;margin-bottom:8px}
-.m{background:#3a0a18;border-radius:10px;padding:8px 10px}.m.me{background:#5a1228;justify-self:end}
+.m{фон:#3a0a18;радіус бордера:10px;заповнення:8px 10px}.m.me{фон:#5a1228;вирівнювання:кінець}
 .m em{display:block;color:var(--gold);margin-top:4px}
-button.ghost,.m button{background:transparent;border:1px solid #d8b45e88;border-radius:8px;color:var(--gold);padding:3px 8px;font-size:14px;cursor:pointer;width:auto;display:inline-block;margin:4px 0 0}
-.row button{width:auto;margin:0}
-#rstop{width:34px}
-#game>*{min-width:0}
+button.ghost, .m button{фон:прозорий;бордер:1px суцільний #d8b45e88;радіус бордера:8px;колір:var(--золотий);заповнення:3px 8px;розмір шрифту:14px;курсор:вказівник;ширина:авто;дисплей:вбудований-блок;поле:4px 0 0}
+.row button{ширина:авто;поле:0}
+#rstop{ширина:34px}
+#гра>*{мін-ширина:0}
 html,body{overflow-x:hidden}
-#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#fw{позиція:фіксована;вставка:0;ширина:100%;висота:100%;події-вказівника:ні;z-index:30}
+
+/* кнопка «?», вікна правил і складності, політика конфіденційності */
+#qbtn{weight-font:700;size-font:19px;font-family:Georgia,serif}
+.ovl{позиція:фіксована;вставка:0;z-index:20;фон:#12040af2;дисплей:сітка;розміщення елементів:центр;переповнення:авто;заповнення:16px}
+.ovb{позиція:відносна;ширина:100%;максимальна ширина:560px;максимальна висота:розрахунок(100vh - 32px);переповнення:автоматична;бордер:1px суцільний var(--золотий);радіус бордера:18px;заповнення:18px 20px;фон:лінійний градієнт(160deg,#4a0f20,#22060f);розмір шрифту:17px;висота рядка:1.35}
+.ovb h2{поле:0 28px 8px 0}
+.ovb h4{поле:14px 0 4px;розмір-шрифту:19px}
+.ovb p{поле:0 0 6px}
+.ovb ul{margin:0;padding-left:20px}
+.ovb li{поле:0 0 5px}
+.x{позиція:абсолютна;верх:8px;праворуч:10px;ширина:30px;висота:30px;заповнення:0;дисплеї:сітка;елементи-місця:центр;розмір-шрифту:24px;висота-лінії:1;колір:вар(--золотий);фон:#2b0912;бордер:1px суцільний #d8b45e88;радіус-бордера:50%;курсор:вказівник}
+.x:active{фон:var(--золотий);колір:#2b0912}
+.lvs{display:grid;gap:10px;margin-top:12px}
+.lvs button{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(#5a1228,#3a0a18);cursor:pointer;color:var(--iv)}
+.lvs кнопка: активна{фон:#7a1832}
+.lvs b{display:block;font-size:20px;color:var(--gold)}
+.lvs small{display:block;font-size:14px;opacity:.85;line-height:1.3}
+.doc{макс. ширина:720px;поле:0 авто;висота рядка:1.4}
+.doc h3{поле:18px 0 4px}
+.doc p{поле:0 0 8px}
+
+/* чат: пошук суперників і знайомств */
+#лобі{max-width:640px}
+.lbnote{розмір-фонту:14px;поле:0 0 8px;висота-лінії:1.3}
+.lblist{display:grid;gap:8px;max-height:52vh;min-height:140px;overflow:auto;padding:2px}
+.lbm{фон:#3a0a18;бордер:1px суцільний #d8b45e33;радіус бордера:12px;заповнення:8px 10px}
+.lbm.me{фон:#5a1228;вирівняти-за-собою:кінець;максимальна-ширина:92%}
+.lbh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:15px}
+.lbh img{ширина: 20px; висота: 14px; радіус заввишки: 2px; flex: немає}
+.lbh small{непрозорість: .7;розмір-шрифту: 13px}
+.lbh .tag{margin-left:auto}
+.lbq{border-left:3px solid var(--gold);padding:2px 8px;margin:4px 0;font-size:13px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbt{margin:4px 0;розрив-слова:розрив-слова;висота-рядка:1.3}
+.lbt.stkm{display:inline-block;padding:8px 14px;border-radius:14px;border:1px solid #f7e6a8;background:linear-gradient(135deg,#7a1832,#2b0912);color:#f7e6a8;font-size:20px;font-weight:700;box-shadow:0 0 12px #d8b45e55}
+.lba{display:flex;gap:6px;flex-wrap:wrap}
+.lba button{розмір-фону:13px;заповнення:2px 9px;радіус-бордера:8px;бордер:1px solid #d8b45e88;фон:прозорий;колір:var(--золотий);курсор:вказівник;поле:0}
+.lba кнопка:активна{фон:var(--золотий);колір:#2b0912}
+.lbreply{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 10px;border-left:3px solid var(--gold);background:#2b091299;border-radius:8px;font-size:14px}
+.lbreply span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbreply button{ширина:26px;висота:26px;заповнення:0;радіус межі:50%;бордер:1px solid #d8b45e88;фон:#2b0912;колір:var(--золотий);курсор:вказівник;висота лінії:1}
+.lbbar{display:flex;gap:6px;align-items:center;margin-top:8px}
+.lbbar input{flex:1;min-width:0}
+.lbbar #lbSend{padding:9px 12px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#2b0912;font-weight:700;font-size:14px;cursor:pointer}
+.lbemo{ширина:40px;висота:40px;заповнення:0;розмір-шрифту:20px;радіус-бордера:10px;бордер:1px суцільний #d8b45e88;фон:#2b0912;колір:var(--золотий);курсор:вказівник;flex:none}
+.lbpanel{margin-top:8px;border:1px solid var(--gold);border-radius:12px;background:#2b0912f2;padding:8px}
+.lbptabs{display:flex;gap:6px;margin-bottom:6px}
+.lbptabs button{flex:1;padding:5px;border-radius:8px;border:1px solid #d8b45e66;background:transparent;color:var(--iv);cursor:pointer;font-size:15px}
+.lbptabs .on{фон:var(--золотий);колір:#2b0912;вага шрифту:700}
+.lbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;max-height:160px;overflow:auto}
+Кнопка .lbgrid{розмір-фону:24px;заповнення:4px;бордер:0;фон:прозорий;курсор:вказівник;радіус-зазору:8px;висота-лінії:1.1}
+.lbgrid кнопка:активна{фон:#5a1228}
+.lbgrid.prem{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}
+.lbgrid .stk{позиція:відносна;дисплеї:flex;вирівнювання елементів:по центру;вирівнювання вмісту:по центру;проміжок:4px;заповнювання:8px 6px;радіус бордера:12px;бордер:1px solid #f7e6a8;фон:лінійний градієнт(135deg,#7a1832,#2b0912);колір:#f7e6a8;вага шрифту:700;розмір шрифту:15px;висота лінії:1.15;переповнення:приховано;курсор:вказівник;тінь боксу:0 0 10px #d8b45e55}
+.lbgrid .stk::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.lbgrid .stk .lk{розмір-фонту:12px;непрозорість:.9}
+@keyframes блиск{0%{left:-60%}60%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.lbgrid .stk::after{animation:none}}
+.toast{позиція:фіксована;ліворуч:50%;знизу:24px;трансформація:перекладX(-50%);фон:#2b0912;бордер:1px суцільний var(--золотий);колір:var(--iv);заповнення:8px 14px;радіус бордера:12px;z-index:40;розмір шрифту:15px;максимальна ширина:90vw;вирівнювання тексту:по центру}
+
+/* лічильник на кнопці «Друзі», кнопка «ЧС», турніри, запити в друзі */
+.tiles .wb{позиція:відносна}
+.bdg{позиція:абсолютна;зверху:3px;праворуч:5px;мін.ширина:20px;висота:20px;заповнення:0 5px;радіус завширшки:10px;фон:#e0523f;колір:#fff;розмір шрифту:12px;вага шрифту:700;висота лінії:20px;вирівнювання тексту:по центру;тінь коробки:0 0 0 2px #2b0912}
+.rowh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rowh h2{поле: .4em 0}
+.blbtn{мін-ширина:44px;висота:30px;заповнення:0 10px;радіус бордера:8px;бордер:1px solid #d8b45e88;фон:#2b0912;колір:var(--золотий);розмір-шрифта:14px;вага-шрифта:700;міжлінійний-інтервал:.04em;курсор:вказівник}
+.blbtn:active{фон:var(--золотий);колір:#2b0912}
+.gbtn{padding:9px 22px;border-radius:22px;border:1.5px solid var(--gold);background:linear-gradient(#7a1832,#46091a);color:var(--iv);font-size:17px;font-weight:700;cursor:pointer}
+.gbtn:active{фільтр:яскравість(1.18)}
+.tag{розмір-фонту:11px;непрозорість:.7;бордер:1px суцільний #d8b45e55;радіус-бордера:6px;заповнення:0 5px;пробіл:nowrap}
+.sbtn{padding:3px 10px;font-size:14px;border-radius:8px;border:1px solid #d8b45e88;background:transparent;color:var(--gold);cursor:pointer;margin:0}
+.sbtn:active{фон:var(--золотий);колір:#2b0912}
+.sbtn.go{фон:var(--золотий);колір:#2b0912;вага шрифту:700}
+.sbtn:вимкнено, .sbtn.off{непрозорість: .5;курсор:за замовчуванням}
+.trlist{display:grid;gap:10px;margin-top:6px}
+.trc{border:1px solid var(--gold);border-radius:14px;padding:10px 12px;background:#2b0912cc}
+.trh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trh b{розмір-фонту:20px; колір:var(--золотий)}
+.trm{розмір-фонту:15px;непрозорість:.85;поле:2px 0 8px}
+.tra{display:flex;gap:8px;flex-wrap:wrap}
+.reqs{стиль-списку:ні;поле:0;заповнення:0;дисплеї:сітка;проміжок:6px}
+.reqs li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border:1px solid #d8b45e33;border-radius:10px;background:#3a0a1888}
+.reqs li.blk{непрозорість: .6}
+.reqs li.empty{justify-content:center;opacity:.7;border-style:dashed}
+.reqs img{ширина:22px;висота:15px;радіус бордера:2px;flex:none}
+.reqs .rn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.reqs .rn b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reqs .rn small{розмір-фонту:13px;непрозорість:.75}
+.reqs .rtg{розмір-фонту:15px;колір:var(--золотий);пробіл:nowrap}
+.reqs .ra{display:flex;gap:6px;flex-wrap:wrap}
