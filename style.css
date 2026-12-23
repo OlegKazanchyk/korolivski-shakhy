@@ -215,3 +215,8 @@ html,body{overflow-x:hidden}
 .reqs .rn small{font-size:13px;opacity:.75}
 .reqs .rtg{font-size:15px;color:var(--gold);white-space:nowrap}
 .reqs .ra{display:flex;gap:6px;flex-wrap:wrap}
+/* стрілка «назад»: більша й вигнута */
+.back{width:34px;height:34px;border-radius:9px}
+.back svg{display:none}
+.back::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 9l6 6"/><path d="M3 9h10c5 0 8 4 8 11"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 9l6 6"/><path d="M3 9h10c5 0 8 4 8 11"/></svg>') center/contain no-repeat}
+.back:active::before{background:#2b0912}
