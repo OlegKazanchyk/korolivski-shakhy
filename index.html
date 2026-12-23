@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1a0610">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=9">
+<link rel="stylesheet" href="./style.css?v=10">
 </head>
 <body>
 <header>
@@ -21,8 +21,18 @@
     <div class="crown">&#9819;&#xFE0E;</div>
     <h1>Королівські шахи</h1>
     <p>Стратегія. Розум. Перемога.</p>
-    <button class="big" data-new="ai">&#9654; Нова гра</button>
+
+    <button class="big" data-new="ai" aria-label="Нова гра онлайн">
+      <span class="big-top">
+        <svg class="play-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3.5L21 12 5 20.5V3.5Z"/>
+        </svg>
+        <span class="big-main">НОВА ГРА</span>
+      </span>
+      <span class="big-online">ОНЛАЙН</span>
+    </button>
   </div>
+
   <div class="tiles">
     <button data-new="ai"><i>&#9823;&#xFE0E;</i>Гравець<br>vs Комп’ютер</button>
     <button data-go="tournament"><i>&#127942;&#xFE0E;</i>Турнір</button>
@@ -31,6 +41,7 @@
     <button data-go="rating"><i>&#9776;&#xFE0E;</i>Рейтинг<br>і статистика</button>
     <button data-go="settings"><i>&#9881;&#xFE0E;</i>Налаштування</button>
   </div>
+
   <div class="ban">
     <div><h3>Покажи свій розум у грі!</h3><p>Королівські шахи — це не просто гра, а мистецтво стратегії та логіки.</p></div>
     <ul><li>Грайте з комп’ютером</li><li>Змагайтеся з друзями</li><li>Вивчайте шахові стратегії</li></ul>
@@ -62,11 +73,13 @@
       </div>
     </div>
   </aside>
+
   <div class="mid">
     <button class="back" id="gback" style="justify-self:start" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
     <p id="status" role="status">Хід білих</p>
     <div class="bw"><div class="rk" id="rk"></div><div id="board" aria-label="Шахова дошка"></div><div class="fl" id="fk"></div></div>
   </div>
+
   <aside class="side">
     <div class="box"><b>Порада:</b> контроль центру дає перевагу.</div>
     <div class="box" id="chat"><h3>Чат</h3><div id="msgs"></div><p class="note">Чат працює в онлайн-партії.</p><div class="row"><input id="cin" maxlength="200" placeholder="Написати повідомлення" disabled><button id="csend" disabled>Надіслати</button></div><p><button id="cdemo" class="ghost">Приклад чужою мовою</button></p></div>
@@ -158,6 +171,7 @@
   addEventListener('orientationchange',size);
   size();
 })();
+
 // вихід з гри на головну: якщо партія йде, питаємо підтвердження
 document.getElementById('gback').onclick=function(){
   var busy=false;try{busy=mlog.length>0&&!over}catch(e){}
