@@ -208,3 +208,57 @@ if(old){var n=el('input');n.id='trMax';n.type='number';n.min=2;n.max=10000;n.val
   document.addEventListener('click',function(e){
     if(e.target.id==='trOk')n.value=Math.min(10000,Math.max(2,Math.floor(+n.value)||64))},true)}
 })();
+/* ===== Друзі: лампочка статусу й запрошення на партію (демо) ===== */
+;(function(){
+'use strict';
+var list=document.getElementById('fl');
+if(!list||window.inviteReceive)return;
+
+document.head.insertAdjacentHTML('beforeend','<style>.dot{flex:none;width:13px;height:13px;border-radius:50%}.dot.free{background:#3ddc62;box-shadow:0 0 8px #3ddc62}.dot.busy{background:#ff4b3e;box-shadow:0 0 8px #ff4b3e}.dot.off{background:#8d8d8d}.inv{flex:none;padding:4px 10px;font-size:13px;border-radius:8px;border:1px solid var(--gold);background:linear-gradient(#7a1832,#46091a);color:var(--iv);cursor:pointer}.inv:disabled{opacity:.4;cursor:default}.invpop{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:50;width:min(92vw,340px);padding:10px 12px;border:1.5px solid var(--gold);border-radius:14px;background:#2b0912;box-shadow:0 6px 20px #000a;text-align:center;font-size:16px}.invpop div{display:flex;gap:8px;margin-top:8px}.invpop button{flex:1;padding:7px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--iv);cursor:pointer}.invpop .yes{background:var(--gold);color:#2b0912;font-weight:700}</style>');
+
+var NAMES={free:'вільний',busy:'грає в шахи',off:'не в мережі'};
+/* демо-статуси прикладів; справжні передаватиме сервер через window.setStatus(номер, статус) */
+var ST={'90000006':'free','90000007':'busy'};
+function status(id){return ST[id]||'off'}
+
+function note(text){var t=document.createElement('div');t.className='toast';t.textContent=text;document.body.append(t);setTimeout(function(){t.remove()},2600)}
+
+/* віконце запрошення: зникає саме через 20 секунд */
+var pop=null,timer=null;
+function close(){clearInterval(timer);if(pop)pop.remove();pop=null}
+window.inviteReceive=function(name,answer){
+  close();
+  var left=20;
+  pop=document.createElement('div');pop.className='invpop';pop.setAttribute('role','alertdialog');
+  var text=document.createElement('p'),time=document.createElement('small'),row=document.createElement('div');
+  text.style.margin='0';text.textContent=name+' запрошує вас зіграти партію';
+  time.textContent=left+' с';
+  [['Так',true,'yes'],['Ні',false,'no']].forEach(function(x){
+    var b=document.createElement('button');b.type='button';b.textContent=x[0];b.className=x[2];
+    b.onclick=function(){close();if(answer)answer(x[1])};row.append(b)});
+  pop.append(text,time,row);document.body.append(pop);
+  timer=setInterval(function(){if(--left<=0){close();return}time.textContent=left+' с'},1000)};
+
+function invite(id,name){
+  if(typeof window.inviteOut==='function'){window.inviteOut(id);note('Запрошення надіслано');return}
+  note('Демо: так друг побачить ваше запрошення');
+  window.inviteReceive((typeof CFG!=='undefined'&&CFG.name)||'Гравець',function(yes){
+    note(yes?'Партія почнеться після підключення сервера':'Запрошення відхилено')})}
+
+function decorate(){
+  list.querySelectorAll('li.fr1').forEach(function(li){
+    var id=li.dataset.pid,s=status(id),name=li.querySelector('b');
+    var dot=li.querySelector('.dot'),btn=li.querySelector('.inv');
+    if(!dot){
+      dot=document.createElement('i');li.prepend(dot);
+      btn=document.createElement('button');btn.type='button';btn.className='inv';btn.textContent='Грати';
+      btn.onclick=function(e){e.stopPropagation();invite(id,name?name.textContent:id)};
+      li.append(btn)}
+    if(dot.className!=='dot '+s)dot.className='dot '+s;
+    dot.title=NAMES[s];dot.setAttribute('aria-label',NAMES[s]);
+    btn.disabled=s==='off'})}
+
+window.setStatus=function(id,s){ST[id]=s;decorate()};
+new MutationObserver(decorate).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['data-pid','class']});
+decorate();
+})();
