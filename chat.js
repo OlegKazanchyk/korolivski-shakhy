@@ -262,3 +262,35 @@ window.setStatus=function(id,s){ST[id]=s;decorate()};
 new MutationObserver(decorate).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['data-pid','class']});
 decorate();
 })();
+/* ===== Велика дошка: букви й цифри всередині клітинок ===== */
+;(function(){
+'use strict';
+var board=document.getElementById('board'),rk=document.getElementById('rk'),fk=document.getElementById('fk');
+if(!board||!rk||!fk||document.querySelector('.co'))return;
+
+document.head.insertAdjacentHTML('beforeend','<style>'+
+'#game{--s:min(100vw,640px)}@media(min-width:901px){#game{--s:min(52vw,100vh - 170px,640px)}}'+
+'#game .bw{display:block!important;position:relative;width:var(--s)!important;margin:0!important;justify-self:center}'+
+'#game .mid{grid-template-columns:minmax(0,1fr)}'+
+'#game .rk,#game #fk{display:none!important}'+
+'#game #board{width:var(--s)!important;height:var(--s)!important;border:0!important;outline:0!important;grid-template-columns:repeat(8,1fr)!important;grid-template-rows:repeat(8,1fr)!important}'+
+'#game #board .sq{width:auto!important;height:auto!important;font-size:calc(var(--s) / 8 * .9)!important}'+
+'.co{position:absolute;left:0;top:0;width:var(--s);height:var(--s);pointer-events:none;font:700 12px/1 system-ui,sans-serif;color:#3a1c08}'+
+'.co i{position:absolute;font-style:normal;text-shadow:0 0 2px #fff,0 0 3px #fff}'+
+'</style>');
+
+var co=document.createElement('div');co.className='co';board.parentNode.append(co);
+
+/* беремо підписи з прихованих смужок, тому вони правильні й для перевернутої дошки */
+function paint(){
+  co.textContent='';
+  [].forEach.call(rk.children,function(x,i){
+    var e=document.createElement('i');e.textContent=x.textContent;
+    e.style.left='2px';e.style.top='calc('+i*12.5+'% + 2px)';co.append(e)});
+  [].forEach.call(fk.children,function(x,i){
+    var e=document.createElement('i');e.textContent=x.textContent;
+    e.style.right='calc('+(7-i)*12.5+'% + 2px)';e.style.bottom='2px';co.append(e)})}
+var watch=new MutationObserver(paint);
+[rk,fk].forEach(function(x){watch.observe(x,{childList:true,subtree:true,characterData:true})});
+paint();
+})();
