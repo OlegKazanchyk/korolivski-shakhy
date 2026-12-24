@@ -365,3 +365,50 @@ var draw0=window.onDraw,time0=window.timers;
 window.onDraw=function(ck){draw0(ck);update()};
 window.timers=function(){time0();update()};
 })();
+/* ===== Чат у партії: лише з людьми, згорнутий, із лічильником ===== */
+;(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var game=$('game'),chat=$('chat'),msgs=$('msgs'),online=$('online');
+if(!game||!chat||!msgs||$('cbadge'))return;
+
+document.head.insertAdjacentHTML('beforeend','<style>#game.ai #chat{display:none!important}#game.pvp .side .box:not(#chat),#game.pvp .tac{display:none!important}'+
+'#chat{width:calc(100% - 4px);margin:8px 0 0;padding:8px 12px}#chat h3{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer}#chat h3::after{content:"▾";margin-left:auto}#chat.fold h3::after{content:"▴"}#chat.fold>:not(h3){display:none!important}'+
+'#cbadge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e0523f;color:#fff;font-size:13px;line-height:22px;text-align:center}'+
+'#chat #msgs{max-height:45vh;min-height:140px;overflow-y:scroll;align-content:start;margin:8px 0;padding-right:6px}#msgs::-webkit-scrollbar{width:9px}#msgs::-webkit-scrollbar-thumb{background:var(--gold);border-radius:5px}#msgs::-webkit-scrollbar-track{background:#0006;border-radius:5px}</style>');
+
+var title=chat.querySelector('h3'),badge=document.createElement('b'),count=0;
+badge.id='cbadge';badge.hidden=true;title.append(badge);
+chat.classList.add('fold');
+/* чат стоїть одразу під дошкою і вашим часом */
+game.querySelector('.mid').append(chat);
+
+function show(n){count=n;badge.textContent=n;badge.hidden=!n}
+title.onclick=function(){
+  chat.classList.toggle('fold');
+  if(!chat.classList.contains('fold')){show(0);msgs.scrollTop=msgs.scrollHeight}};
+
+new MutationObserver(function(list){
+  if(!msgs.children.length){show(0);return}
+  if(!chat.classList.contains('fold'))return;
+  list.forEach(function(r){r.addedNodes.forEach(function(x){
+    if(x.nodeType===1&&x.classList.contains('m')&&!x.classList.contains('me'))show(count+1)})})
+}).observe(msgs,{childList:true});
+
+/* поки сервера немає, повідомлення лишаються на телефоні */
+var demo=false;
+if(!window.sendOut){demo=true;window.sendOut=function(){}}
+if(demo){var note=chat.querySelector('.note');if(note)note.textContent='Демо: суперник побачить повідомлення після підключення сервера.'}
+
+function mode(){
+  game.classList.toggle('ai',!!vsAI);game.classList.toggle('pvp',!vsAI)}
+var draw1=window.onDraw,start1=window.onStart;
+window.onDraw=function(ck){draw1(ck);mode()};
+window.onStart=function(){start1();chat.classList.add('fold');show(0);mode()};
+
+/* кнопка, щоб спробувати партію з людиною без сервера */
+if(online){var b=document.createElement('button'),p=document.createElement('p');
+  b.type='button';b.className='gbtn';b.textContent='Спробувати гру вдвох (демо)';p.className='center';p.append(b);online.append(p);
+  b.onclick=function(){start(false);
+    if(demo)setTimeout(function(){if(!vsAI&&typeof addMsg==='function')addMsg('Привіт! Удачі! (приклад)',false,'uk')},2500)}}
+})();
