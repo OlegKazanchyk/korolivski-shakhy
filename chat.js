@@ -476,3 +476,50 @@ function decorate(){
 new MutationObserver(decorate).observe(list,{childList:true});
 decorate();
 })();
+/* ===== Фігури з однаковими підніжками, дошка вище, компактні «Друзі» ===== */
+;(function(){
+'use strict';
+var board=document.getElementById('board');
+if(!board||document.getElementById('pieceCss'))return;
+
+document.head.insertAdjacentHTML('beforeend','<style>'+
+'#game.screen{padding-top:6px}#game .mid{position:relative}#gback{position:absolute;left:4px;top:0;margin:0;z-index:2}#game #status{margin:0 46px 2px;min-height:34px;line-height:34px;font-size:21px}#game .pbar{padding:3px 4px}'+
+'#friends.screen{padding-top:10px}#friends>.back{float:left;margin:0 12px 0 0}#friends .rowh{margin:0 0 8px;min-height:34px}#friends .rowh h2{margin:0;line-height:34px}#friends .fbar{clear:both;margin:0 0 8px}#friends #fl{margin-bottom:8px}'+
+'#game #board .sq[data-p]{font-size:0!important}#board .sq[data-p]::before{content:"";width:94%;height:94%;background:center/contain no-repeat;pointer-events:none}'+
+'</style><style id="pieceCss"></style>');
+
+/* у всіх фігур та сама підніжка */
+var BASE='<path d="M9 42v-3q0-3 3-3h21q3 0 3 3v3z"/>';
+var SHAPE={
+k:'<path d="M21 3h3v4h4v3h-4v6h-3v-6h-4V7h4z"/><path d="M15 36C6 26 8 16 16 16c4 0 6 2 6.5 5 .5-3 2.500-5 6.500-5 8 0 10 10 1 20z"/>',
+q:'<path d="M13 36 8 13l8 10 2-14 4.500 13L27 9l2 14 8-10-5 23z"/><circle cx="8" cy="11" r="2.500"/><circle cx="18" cy="7" r="2.500"/><circle cx="27" cy="7" r="2.500"/><circle cx="37" cy="11" r="2.500"/>',
+r:'<path d="M14 36l1-19h15l1 19z"/><path d="M11 18V8h6v4h3V8h5v4h3V8h6v10z"/>',
+b:'<path d="M17 36l2-10h7l2 10z"/><path d="M22.500 8c9 6 10 13 4 19h-8c-6-6-5-13 4-19z"/><circle cx="22.500" cy="6" r="3"/><path fill="none" d="M22.500 13v8M19 17h7"/>',
+n:'<path d="M15 36c0-9 8-10 8-15l-7 4c-4 2-8-2-5-6l8-9 2-6 4 5c9 3 12 13 9 27z"/><circle cx="19" cy="15" r="1"/>',
+p:'<path d="M16 36c0-7 4-9 4-15h5c0 6 4 8 4 15z"/><circle cx="22.500" cy="15" r="7"/>'};
+var ORDER='kqrbnp';
+
+var last='';
+function colours(){
+  var cp=board.classList.contains('cp');
+  return {w:(cp&&board.style.getPropertyValue('--wc'))||'#fff6e0',b:(cp&&board.style.getPropertyValue('--bc'))||'#140b06'}}
+function light(h){h=h.replace('#','');return (parseInt(h.slice(0,2),16)*.3+parseInt(h.slice(2,4),16)*.59+parseInt(h.slice(4),16)*.11)>110}
+function css(){
+  var c=colours(),key=c.w+c.b;if(key===last)return;last=key;
+  var out='';
+  ['w','b'].forEach(function(side){
+    var fill=c[side],line=light(fill)?'#2a1608':'#f6e3bd';
+    for(var i=0;i<ORDER.length;i++){var t=ORDER[i];
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" fill="'+fill+'" stroke="'+line+'" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round">'+SHAPE[t]+BASE+'</svg>';
+      out+='#board .sq.p'+side+'[data-p="'+t+'"]::before{background-image:url("data:image/svg+xml,'+encodeURIComponent(svg)+'")}'}});
+  document.getElementById('pieceCss').textContent=out}
+
+function mark(){
+  board.querySelectorAll('.sq').forEach(function(q){
+    var n=(q.textContent.charCodeAt(0)||0)-0x2654;
+    if(n>=0&&n<12)q.dataset.p=ORDER[n%6];else delete q.dataset.p});
+  css()}
+new MutationObserver(mark).observe(board,{childList:true,subtree:true,characterData:true});
+new MutationObserver(css).observe(board,{attributes:true,attributeFilter:['style','class']});
+mark();
+})();
