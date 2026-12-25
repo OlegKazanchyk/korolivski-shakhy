@@ -274,9 +274,105 @@
     </ul>
   </div>
 </div>
-
 <div id="lvpick" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Складність">
   <div class="ovb">
     <button class="x" data-close aria-label="Закрити">&times;</button>
     <h2>Оберіть складність</h2>
-    <d
+    <div class="tq">
+      <b>Час на партію</b><small class="tqt">10 хвилин</small>
+      <div class="tqb" role="group" aria-label="Час на партію">
+        <button type="button" data-tq="5">5</button><button type="button" data-tq="10">10</button><button type="button" data-tq="15">15</button><button type="button" data-tq="20">20</button><button type="button" data-tq="0" title="Без часу">&infin;</button>
+      </div>
+    </div>
+    <div class="lvs">
+      <button data-lv="easy"><b>Легкий</b><small>Для початківців</small></button>
+      <button data-lv="mid"><b>Середній</b><small>Помічає найближчі загрози</small></button>
+      <button data-lv="hard"><b>Складний</b><small>Думає на кілька ходів уперед</small></button>
+      <button data-lv="max"><b>Надскладний (ШІ)</b><small>Найсильніший. Хід може тривати кілька секунд</small></button>
+    </div>
+  </div>
+</div>
+
+<div id="trPl" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Учасники">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="trPlT"></h2>
+    <p id="trPlS" class="note"></p>
+    <ul id="trPlL" class="reqs"></ul>
+  </div>
+</div>
+
+<div id="blPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Чорний список">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Чорний список</h2>
+    <ul id="blList" class="reqs"></ul>
+    <p id="blEmpty" class="note">Список порожній</p>
+  </div>
+</div>
+
+<div id="reqPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Запити в друзі">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Запити в друзі</h2>
+    <ul id="reqList" class="reqs"></ul>
+  </div>
+</div>
+
+<div id="addPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Додати друга за номером">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Додати друга за номером</h2>
+    <div class="row"><input id="fid" inputmode="numeric" maxlength="8" placeholder="8 цифр"><button id="addf">Додати</button></div>
+  </div>
+</div>
+
+<div id="qrPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Мій QR-код">
+  <div class="ovb center">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="qrTitle">Мій QR-код</h2>
+    <p>Ваш номер гравця</p>
+    <h1 id="myid" class="qrnum"></h1>
+    <div class="qr" id="qr2"></div>
+    <p><button id="share">Поділитися посиланням</button></p>
+  </div>
+</div>
+
+<div id="scanPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Сканувати QR-код">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="scanTitle">Сканувати QR-код</h2>
+    <video id="scanVid" playsinline muted></video>
+    <p id="scanHint" class="note"></p>
+  </div>
+</div>
+
+<div id="fmenu" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Друг">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="fmName"></h2>
+    <div class="lvs fm">
+      <button type="button" id="fmMsg"><b id="fmMsgT">Написати повідомлення</b></button>
+      <button type="button" id="fmDel"><b id="fmDelT">Видалити з друзів</b></button>
+      <button type="button" id="fmBl" class="dg"><b id="fmBlT">Додати в чорний список</b></button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fw" aria-hidden="true"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="./sfx.js"></script>
+<script src="./app.js"></script>
+<script src="./ui.js"></script>
+<script src="./lang.js"></script>
+<script src="./radio.js"></script>
+<script src="./social.js"></script>
+<script src="./chat.js"></script>
+<script src="./hall.js"></script>
+<script src="./game.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>
+
