@@ -521,3 +521,18 @@ var rot=document.getElementById('rot');
 if(typeof CFG!=='undefined')CFG.rot=false;
 if(rot){rot.checked=false;rot.closest('label').style.display='none'}
 })();
+/* ===== Заголовки біля стрілки: «Налаштування» і «Чат»; без обертання дошки ===== */
+;(function(){
+'use strict';
+if(document.getElementById('headCss'))return;
+document.head.insertAdjacentHTML('beforeend','<style id="headCss">'+
+'#settings.screen,#lobby.screen{position:relative;padding-top:8px}'+
+'#settings>.back,#lobby>.back{position:absolute;left:14px;top:8px;margin:0;z-index:2}'+
+'#settings>h2,#lobby>h2{margin:0 0 8px;min-height:34px;line-height:34px;text-align:center}'+
+'#lobby .lbnote{margin:0 0 6px}#lobby .lblist{max-height:60vh}'+
+'</style>');
+/* перемикач «Обертати дошку в грі вдвох» прибрано */
+var rot=document.getElementById('rot');
+if(typeof CFG!=='undefined')CFG.rot=false;
+if(rot){rot.checked=false;rot.closest('label').style.display='none'}
+})();
