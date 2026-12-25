@@ -536,3 +536,17 @@ var rot=document.getElementById('rot');
 if(typeof CFG!=='undefined')CFG.rot=false;
 if(rot){rot.checked=false;rot.closest('label').style.display='none'}
 })();
+/* ===== Назва кожного меню по центру, в одному рядку зі стрілкою ===== */
+;(function(){
+'use strict';
+if(document.getElementById('titleCss'))return;
+var S='section.screen:not(#game)';
+document.head.insertAdjacentHTML('beforeend','<style id="titleCss">'+
+S+'{position:relative;padding-top:8px}'+
+S+'>.back{position:absolute;left:14px;top:8px;margin:0;float:none;z-index:2}'+
+S+'>h2,'+S+'>.rowh h2{margin:0 0 8px;min-height:34px;line-height:34px;text-align:center;padding:0 40px;font-size:clamp(19px,6vw,28px)}'+
+S+'>.rowh{position:relative;justify-content:center;margin:0;min-height:34px}'+
+'#friends #blBtn{position:absolute;right:0;top:2px}'+
+'#online .tq{margin-top:0}'+
+'</style>');
+})();
