@@ -55,7 +55,7 @@
     <img class="crownsvg" src="./crown-gold.webp" alt="" width="472" height="339" style="width:min(30vw,135px);height:auto">
     <h1>Королівські шахи</h1>
     <p>Стратегія. Розум. Перемога.</p>
-    <button class="big" data-go="online"><span class="ar">&#9654;&#xFE0E;</span><span class="tx"><span class="bt">Нова гра</span><small class="bs">Online PvP</small></span></button>
+    <button class="big" data-go="online" style="min-height:68px"><span class="ar">&#9654;&#xFE0E;</span><span class="tx"><span class="bt">Online PvP</span></span></button>
   </div>
   <div class="tiles">
     <button data-new="ai"><i>&#9823;&#xFE0E;</i>Гравець<br>vs Комп’ютер</button>
@@ -191,4 +191,279 @@
 </section>
 
 <section id="settings" class="screen" hidden>
-  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+  <h2>Налаштування</h2>
+  <div class="form">
+    <label>Ім’я гравця<input id="nm" maxlength="24"></label>
+    <label>Місто або село<input id="ct" maxlength="40"></label>
+    <label>Складність комп’ютера<select id="lv"><option value="easy">Легкий</option><option value="mid">Середній</option><option value="hard">Складний</option><option value="max">Надскладний (ШІ)</option></select></label>
+    <label>Час на партію<select id="mn"><option value="5">5 хвилин</option><option value="10">10 хвилин</option><option value="15">15 хвилин</option><option value="20">20 хвилин</option><option value="30">30 хвилин</option><option value="0">Без часу</option></select></label>
+    <label>Мої фігури проти комп’ютера<select id="col"><option value="w">Білими</option><option value="b">Чорними</option><option value="r">Випадково</option></select></label>
+    <label class="sw"><input type="checkbox" id="rot"> Обертати дошку в грі вдвох</label>
+    <button id="chl" class="ghost">Змінити країну і мову</button>
+    <button class="ghost" data-go="privacy">Конфіденційність</button>
+  </div>
+</section>
+
+<section id="privacy" class="screen" hidden>
+  <button class="back" data-go="home" aria-label="На головну" title="На головну"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+  <h2>Політика конфіденційності</h2>
+  <div class="doc">
+    <p class="note">Оновлено: 18 грудня 2026</p>
+
+    <h3>1. Про додаток</h3>
+    <p>«Королівські шахи» — безкоштовний веб-додаток для гри в шахи. Ми цінуємо вашу приватність і збираємо мінімум даних. Ми не продаємо ваші дані. Питання щодо конфіденційності: <b>[ВКАЖІТЬ ВАШУ ЕЛЕКТРОННУ ПОШТУ]</b>.</p>
+
+    <h3>2. Що зберігається на вашому пристрої</h3>
+    <p>У пам’яті вашого браузера зберігаються: ім’я гравця, місто або село, країна й мова, налаштування (складність, час, колір фігур), результати партій, список друзів, ваш 8-значний номер гравця та збережена партія. Ці дані лишаються на вашому пристрої й нікуди не передаються: власного сервера в додатка поки немає.</p>
+
+    <h3>3. Геолокація (GPS)</h3>
+    <p>Зараз додаток не використовує ваше місцезнаходження. Коли з’явиться пошук гравців поруч, додаток попросить доступ до GPS окремо. Без вашого дозволу місцезнаходження не визначатиметься. Дозвіл можна будь-коли вимкнути в налаштуваннях браузера або телефону. Ми не передаватимемо ваше місцезнаходження третім особам, а іншим гравцям показуватимемо лише приблизну відстань, а не точні координати.</p>
+
+    <h3>4. Чат і онлайн-партії</h3>
+    <p>Зараз чат працює лише як демонстрація. Коли з’являться онлайн-партії, ваші повідомлення передаватимуться вибраному співрозмовнику. Щоб захищати гравців від образ і шахрайства, адміністрація зможе переглядати чат під час розгляду скарг. Ви зможете поскаржитися на гравця й додати його до чорного списку.</p>
+
+    <h3>5. Сторонні сервіси</h3>
+    <p>Під час роботи додаток звертається до сторонніх сервісів, яким при цьому стає видно вашу IP-адресу та тип браузера: Google Fonts (шрифти), cdnjs (бібліотека для QR-коду), каталог радіостанцій і самі радіостанції (розділ «Музика»), а також хостинг GitHub Pages, який може вести технічні журнали відвідувань. На цих сервісах діють їхні власні політики конфіденційності.</p>
+
+    <h3>6. Діти</h3>
+    <p>Ми свідомо не збираємо особисті дані дітей. Для онлайн-функцій діти повинні користуватися додатком за згодою батьків чи опікунів.</p>
+
+    <h3>7. Ваші права</h3>
+    <p>Ви можете в будь-який момент видалити всі дані, збережені на вашому пристрої, кнопкою нижче. Також ви можете звернутися за вказаною електронною поштою із запитом про доступ до даних, їх виправлення чи видалення.</p>
+    <p class="center"><button id="wipe" class="ghost">Видалити мої дані на цьому пристрої</button></p>
+
+    <h3>8. Зміни</h3>
+    <p>Коли в додатку з’являться нові функції (реєстрація, онлайн-партії, GPS), ця політика буде оновлена, а дата зверху зміниться.</p>
+  </div>
+</section>
+
+<div id="rules" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Правила гри">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Правила гри</h2>
+    <h4>Мета</h4>
+    <p>Поставити мат королю суперника: напасти на нього так, щоб він не міг уникнути удару. Білі ходять першими, далі ходи чергуються.</p>
+    <h4>Як ходять фігури</h4>
+    <ul>
+      <li><b>Пішак</b>: вперед на 1 клітинку, з початкової позиції можна на 2. Б’є по діагоналі вперед.</li>
+      <li><b>Тура</b>: по прямих, на будь-яку кількість клітинок.</li>
+      <li><b>Слон</b>: по діагоналях.</li>
+      <li><b>Ферзь</b>: як тура і слон разом.</li>
+      <li><b>Кінь</b>: літерою «Г» (дві клітинки в один бік і одна вбік), єдина фігура, що перестрибує інші.</li>
+      <li><b>Король</b>: на 1 клітинку в будь-який бік. Не можна ставити його під удар.</li>
+    </ul>
+    <h4>Особливі ходи</h4>
+    <ul>
+      <li><b>Рокіровка</b>: король на 2 клітинки до тури, а тура стає поруч із ним. Можлива, якщо король і ця тура ще не ходили, між ними порожньо, король не під шахом і не проходить через клітинку під ударом.</li>
+      <li><b>Взяття на проході</b>: якщо пішак суперника пройшов 2 клітинки й став поруч із вашим пішаком, ви можете взяти його одразу наступним ходом, ніби він пройшов 1 клітинку.</li>
+      <li><b>Перетворення пішака</b>: дійшовши до останньої горизонталі, пішак стає ферзем (у цьому додатку автоматично).</li>
+    </ul>
+    <h4>Шах, мат і пат</h4>
+    <ul>
+      <li><b>Шах</b>: королю загрожує удар. Його треба відвести, закрити або побити атакуючу фігуру.</li>
+      <li><b>Мат</b>: шах, від якого не вберегтися. Партія закінчується перемогою.</li>
+      <li><b>Пат</b>: ходити нічим, а шаху немає. Це нічия.</li>
+      <li>Нічия за повторенням ходів і правило 50 ходів у додатку поки не застосовуються.</li>
+    </ul>
+    <h4>Як грати в додатку</h4>
+    <ul>
+      <li>Торкніться своєї фігури: точки покажуть, куди можна піти, а червона рамка — які фігури можна побити. Потім торкніться клітинки для ходу.</li>
+      <li>Кнопки зліва: повернути хід, зберегти й завантажити гру. Стрілка вгорі повертає на головну.</li>
+      <li>Складність комп’ютера обирається перед початком партії: від легкого до надскладного (ШІ). Час на партію змінюється в Налаштуваннях.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="lvpick" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Складність">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Оберіть складність</h2>
+    <div class="tq">
+      <b>Час на партію</b><small class="tqt">10 хвилин</small>
+      <div class="tqb" role="group" aria-label="Час на партію">
+        <button type="button" data-tq="5">5</button><button type="button" data-tq="10">10</button><button type="button" data-tq="15">15</button><button type="button" data-tq="20">20</button><button type="button" data-tq="0" title="Без часу">&infin;</button>
+      </div>
+    </div>
+    <div class="lvs">
+      <button data-lv="easy"><b>Легкий</b><small>Для початківців</small></button>
+      <button data-lv="mid"><b>Середній</b><small>Помічає найближчі загрози</small></button>
+      <button data-lv="hard"><b>Складний</b><small>Думає на кілька ходів уперед</small></button>
+      <button data-lv="max"><b>Надскладний (ШІ)</b><small>Найсильніший. Хід може тривати кілька секунд</small></button>
+    </div>
+  </div>
+</div>
+
+<div id="trPl" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Учасники">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="trPlT"></h2>
+    <p id="trPlS" class="note"></p>
+    <ul id="trPlL" class="reqs"></ul>
+  </div>
+</div>
+
+<div id="blPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Чорний список">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Чорний список</h2>
+    <ul id="blList" class="reqs"></ul>
+    <p id="blEmpty" class="note">Список порожній</p>
+  </div>
+</div>
+
+<div id="reqPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Запити в друзі">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Запити в друзі</h2>
+    <ul id="reqList" class="reqs"></ul>
+  </div>
+</div>
+
+<div id="addPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Додати друга за номером">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2>Додати друга за номером</h2>
+    <div class="row"><input id="fid" inputmode="numeric" maxlength="8" placeholder="8 цифр"><button id="addf">Додати</button></div>
+  </div>
+</div>
+
+<div id="qrPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Мій QR-код">
+  <div class="ovb center">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="qrTitle">Мій QR-код</h2>
+    <p>Ваш номер гравця</p>
+    <h1 id="myid" class="qrnum"></h1>
+    <div class="qr" id="qr2"></div>
+    <p><button id="share">Поділитися посиланням</button></p>
+  </div>
+</div>
+
+<div id="scanPanel" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Сканувати QR-код">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="scanTitle">Сканувати QR-код</h2>
+    <video id="scanVid" playsinline muted></video>
+    <p id="scanHint" class="note"></p>
+  </div>
+</div>
+
+<div id="fmenu" class="ovl" hidden role="dialog" aria-modal="true" aria-label="Друг">
+  <div class="ovb">
+    <button class="x" data-close aria-label="Закрити">&times;</button>
+    <h2 id="fmName"></h2>
+    <div class="lvs fm">
+      <button type="button" id="fmMsg"><b id="fmMsgT">Написати повідомлення</b></button>
+      <button type="button" id="fmDel"><b id="fmDelT">Видалити з друзів</b></button>
+      <button type="button" id="fmBl" class="dg"><b id="fmBlT">Додати в чорний список</b></button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fw" aria-hidden="true"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="./sfx.js"></script>
+<script src="./app.js"></script>
+<script src="./ui.js"></script>
+<script src="./lang.js"></script>
+<script src="./radio.js"></script>
+<script src="./social.js"></script>
+<script src="./chat.js"></script>
+<script>
+(function(){
+  const R=document.documentElement,B=document.getElementById('board'),
+        K=document.getElementById('rk'),F=document.getElementById('fk'),
+        W=document.querySelector('.bw');
+  let S=0,C=0;
+  function size(){
+    const w=innerWidth,h=innerHeight;
+    S=Math.floor(w>900?Math.min(w*.52,h-170,640):Math.min(w-84,640));
+    S=S-(S-10)%8;
+    C=(S-10)/8;
+    R.style.setProperty('--sz',S+'px');
+    R.style.setProperty('--cell',C+'px');
+    W.style.cssText='display:grid;grid-template-columns:22px '+S+'px 22px;width:'+(S+44)+'px;margin:0 auto';
+    B.style.cssText='display:grid;box-sizing:border-box;overflow:hidden;width:'+S+'px;height:'+S+'px;grid-template-columns:repeat(8,'+C+'px);grid-template-rows:repeat(8,'+C+'px)';
+    K.style.cssText='display:grid;height:'+S+'px;padding:5px 0;grid-template-rows:repeat(8,'+C+'px)';
+    F.style.cssText='grid-column:2;display:grid;padding:0 5px;grid-template-columns:repeat(8,'+C+'px)';
+    cells()}
+  function cells(){
+    B.querySelectorAll('.sq').forEach(q=>{
+      q.style.width=C+'px';q.style.height=C+'px';q.style.minHeight='0';
+      q.style.overflow='hidden';q.style.fontSize=(C*.74)+'px'})}
+  new MutationObserver(cells).observe(B,{childList:true});
+  addEventListener('resize',size);
+  addEventListener('orientationchange',size);
+  size();
+})();
+// вихід з гри на головну: якщо партія йде, питаємо підтвердження
+document.getElementById('gback').onclick=function(){
+  var busy=false;try{busy=mlog.length>0&&!over}catch(e){}
+  if(!busy||confirm(tr('Вийти в головне меню? Поточна партія не збережеться.')))go('home')};
+
+// правила гри: кнопка «?» справа вгорі
+document.getElementById('qbtn').onclick=function(){document.getElementById('rules').hidden=false};
+
+// закриття вікон: хрестик, дотик повз вікно, Esc
+document.querySelectorAll('.ovl').forEach(function(o){
+  o.addEventListener('click',function(e){
+    if(e.target===o||e.target.closest('[data-close]'))o.hidden=true})});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')document.querySelectorAll('.ovl').forEach(function(o){o.hidden=true})});
+
+// «Гравець vs Комп'ютер»: спершу вибір часу й складності, потім партія починається одразу
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-new]');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  document.getElementById('lvpick').hidden=false},true);
+document.getElementById('lvpick').addEventListener('click',function(e){
+  var b=e.target.closest('[data-lv]');
+  if(!b)return;
+  var v=b.getAttribute('data-lv');
+  try{CFG.lv=v}catch(x){}
+  var s=document.getElementById('lv');
+  if(s){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}
+  this.hidden=true;
+  start(true)});
+
+// швидкий вибір часу на партію: картки «Час на партію» у вікні складності та на екрані «Гра онлайн»
+(function(){
+  var NT={uk:'Без часу',en:'No time limit',pl:'Bez limitu czasu',de:'Ohne Zeitlimit',fr:'Sans limite de temps',es:'Sin límite de tiempo',it:'Senza limite di tempo',pt:'Sem limite de tempo',tr:'Süre sınırı yok',cs:'Bez časového limitu',sk:'Bez časového limitu',ro:'Fără limită de timp',nl:'Geen tijdslimiet',hu:'Időkorlát nélkül',sv:'Ingen tidsgräns',da:'Ingen tidsgrænse',hi:'बिना समय सीमा',zh:'不限时',ja:'時間無制限',fa:'بدون محدودیت زمان',he:'ללא הגבלת זמן'};
+  function nt(){var l=(typeof CFG!=='undefined'&&CFG.lang)||'uk';return NT[l]||NT.en}
+  function L(s){return typeof tr==='function'?tr(s):s}
+  function paint(){
+    var m=CFG.min;
+    document.querySelectorAll('.tqb button').forEach(function(b){
+      var on=(+b.getAttribute('data-tq'))===m;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+    document.querySelectorAll('.tqt').forEach(function(e){e.textContent=m?m+' '+L('хвилин'):nt()});
+    document.querySelectorAll('.tqb [data-tq="0"]').forEach(function(b){b.title=nt();b.setAttribute('aria-label',nt())});
+    var s=document.getElementById('mn');
+    if(s){var o=s.querySelector('option[value="0"]');if(o)o.textContent=nt();s.value=String(m)}}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-tq]');
+    if(b){CFG.min=+b.getAttribute('data-tq');try{save()}catch(x){}}
+    setTimeout(paint,0)});
+  document.addEventListener('change',function(e){if(e.target.id==='mn')setTimeout(paint,0)});
+  addEventListener('load',paint);
+  paint();
+})();
+
+// політика конфіденційності: видалення даних на цьому пристрої
+document.getElementById('wipe').onclick=function(){
+  var q='Видалити всі ваші дані на цьому пристрої (ім’я, налаштування, статистику, друзів, збережену гру)?';
+  if(!confirm(typeof tr==='function'?tr(q):q))return;
+  try{localStorage.clear();sessionStorage.clear()}catch(e){}
+  location.reload()};
+
+// «Нова гра»: напис точно по центру під короною
+document.head.insertAdjacentHTML('beforeend','<style>.big{position:relative}.big .ar{position:absolute;left:26px;top:50%;transform:translateY(-50%)}</style>');
+
+// значок «Друзі»: троє гравців
+document.querySelector('#home [data-go="friends"] i').innerHTML='<svg viewBox="0 0 32 22" width="32" height="22" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto"><circle cx="16" cy="6" r="5"/><path d="M8 22c0-6 3.5-9 8-9s8 3 8 9z"/><circle cx="5.5" cy="8.5" r="3.5"/><path d="M0 20c0-4.5 2.3-7 5.5-7 1.5 0 2.8.5 3.7 1.5C7.3 16 6.3 18 6.2 20z"/><circle cx="26.5" cy="8.5" r="3.5"/><path d="M32 20c0-4.5-2.3-7-5.5-7-1.5 0-2.8.5-3.7 1.5 1.9 1.500 2.900 3.500 3 5.500z"/></svg>';
+</script>
+</body>
+</html>
