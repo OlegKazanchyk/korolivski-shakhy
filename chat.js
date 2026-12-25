@@ -550,3 +550,53 @@ S+'>.rowh{position:relative;justify-content:center;margin:0;min-height:34px}'+
 '#online .tq{margin-top:0}'+
 '</style>');
 })();
+/* ===== Попередні фігури з однаковою рівною підніжкою ===== */
+;(function(){
+'use strict';
+var board=document.getElementById('board'),src=document.getElementById('pieceCss');
+if(!board||!src||document.getElementById('oldPieces'))return;
+var st=document.createElement('style');st.id='oldPieces';document.head.append(st);
+
+/* символи тих самих фігур, що були раніше, і яку частину знизу замінити рівною підніжкою */
+var CH={k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265E',p:'\u265F'};
+var CUT={k:.15,q:.15,r:.15,b:.21,n:.15,p:.15};
+var FONT='170px "Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",serif';
+
+function canvas(){var c=document.createElement('canvas');c.width=c.height=200;return c}
+function draw(t,fill){
+  var a=canvas(),x=a.getContext('2d',{willReadFrequently:true});
+  x.font=FONT;x.textAlign='center';x.textBaseline='middle';x.fillStyle=fill;
+  x.fillText(CH[t]+'\uFE0E',100,100);
+  /* межі намальованої фігури */
+  var d=x.getImageData(0,0,200,200).data,L=200,R=0,T=200,B=0;
+  for(var j=0;j<200;j++)for(var i=0;i<200;i++)if(d[(j*200+i)*4+3]>60){if(i<L)L=i;if(i>R)R=i;if(j<T)T=j;if(j>B)B=j}
+  return B>T?{a:a,L:L,T:T,w:R-L+1,h:Math.round((B-T+1)*(1-CUT[t]))}:null}
+function piece(t,fill,shade){
+  var g=draw(t,fill),king=draw('k',fill);if(!g||!king)return '';
+  var a=g.a,L=g.L,T=g.T,w=g.w,h=g.h;
+  /* один масштаб для всіх, тому пропорції фігур зберігаються */
+  var k=Math.min(172/king.h,192/w,172/h);
+  var out=canvas(),y=out.getContext('2d'),body=canvas(),z=body.getContext('2d');
+  z.drawImage(a,L,T,w,h,100-w*k/2,176-h*k,w*k,h*k);
+  /* однакова підніжка для всіх */
+  z.fillStyle=fill;z.beginPath();
+  z.moveTo(36,194);z.lineTo(36,184);z.quadraticCurveTo(37,175,48,175);z.lineTo(152,175);z.quadraticCurveTo(163,175,164,184);z.lineTo(164,194);z.closePath();z.fill();
+  y.shadowColor=shade;y.shadowBlur=7;
+  y.drawImage(body,0,0);y.drawImage(body,0,0);
+  return out.toDataURL()}
+
+function light(h){h=h.replace('#','');return (parseInt(h.slice(0,2),16)*.3+parseInt(h.slice(2,4),16)*.59+parseInt(h.slice(4),16)*.11)>110}
+function build(){
+  var cp=board.classList.contains('cp');
+  var col={w:(cp&&board.style.getPropertyValue('--wc'))||'#fff6e0',b:(cp&&board.style.getPropertyValue('--bc'))||'#140b06'};
+  var out='';
+  ['w','b'].forEach(function(side){
+    var shade=light(col[side])?'#000000':'#ffe9b8';
+    Object.keys(CH).forEach(function(t){
+      out+='#game #board .sq.p'+side+'[data-p="'+t+'"]::before{background-image:url("'+piece(t,col[side],shade)+'")}'})});
+  st.textContent=out}
+new MutationObserver(build).observe(src,{childList:true});
+build();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+addEventListener('load',build);
+})();
