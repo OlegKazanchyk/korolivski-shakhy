@@ -615,3 +615,12 @@ function paint(){
 new MutationObserver(paint).observe(box,{childList:true});
 paint();
 })();
+/* ===== Відблиск фігур, як був раніше ===== */
+;(function(){
+'use strict';
+if(document.getElementById('glowCss'))return;
+document.head.insertAdjacentHTML('beforeend','<style id="glowCss">'+
+'#game #board:not(.cp) .sq.pw[data-p]::before{filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #000)}'+
+'#game #board:not(.cp) .sq.pb[data-p]::before{filter:drop-shadow(0 0 2px #ffe9b8aa) drop-shadow(0 0 2px #ffe9b8aa)}'+
+'</style>');
+})();
