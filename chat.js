@@ -444,38 +444,6 @@ function decorate(){
 new MutationObserver(decorate).observe(list,{childList:true});
 decorate();
 })();
-/* ===== Кнопка «Перекласти» в загальному чаті ===== */
-;(function(){
-'use strict';
-var list=document.getElementById('lbList');
-if(!list||list.dataset.tr)return;
-list.dataset.tr='1';
-
-document.head.insertAdjacentHTML('beforeend','<style>.lbtr{display:block;margin:0 0 6px;color:var(--gold);font-style:normal}.lbtr[hidden]{display:none}</style>');
-var L=function(s){return typeof tr==='function'?tr(s):s};
-
-function decorate(){
-  list.querySelectorAll('.lbm:not(.me)').forEach(function(m){
-    var row=m.querySelector('.lba'),text=m.querySelector('.lbt');
-    if(!row||!text||row.querySelector('.trbtn'))return;
-    var mine=(typeof CFG!=='undefined'&&CFG.lang)||'uk';
-    /* повідомлення вашою мовою перекладати не треба */
-    if(mine==='uk'&&/[іїєґ]/i.test(text.textContent))return;
-    var b=document.createElement('button'),out=document.createElement('em'),done=false;
-    b.type='button';b.className='trbtn';b.textContent=L('Перекласти');
-    out.className='lbtr';out.hidden=true;
-    b.onclick=function(){
-      if(done){out.hidden=!out.hidden;b.textContent=L(out.hidden?'Перекласти':'Сховати переклад');return}
-      b.disabled=true;out.hidden=false;out.textContent='…';
-      xlate(text.textContent,'').then(function(t){
-        if(!t||/DISTINCT LANGUAGES|MYMEMORY WARNING|INVALID/i.test(t))throw 0;
-        out.textContent=t;done=true;b.textContent=L('Сховати переклад')
-      }).catch(function(){out.textContent=L('Не вдалося перекласти')}).then(function(){b.disabled=false})};
-    row.before(out);row.prepend(b)})}
-
-new MutationObserver(decorate).observe(list,{childList:true});
-decorate();
-})();
 /* ===== Фігури з однаковими підніжками, дошка вище, компактні «Друзі» ===== */
 ;(function(){
 'use strict';
