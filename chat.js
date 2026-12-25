@@ -600,3 +600,18 @@ build();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
 addEventListener('load',build);
 })();
+/* ===== «Клан (назва)» у заголовку, все по центру й вище ===== */
+;(function(){
+'use strict';
+var clan=document.getElementById('clan');
+if(!clan||document.getElementById('clanCss'))return;
+document.head.insertAdjacentHTML('beforeend','<style id="clanCss">'+
+'#clan h3{display:none}#clan .note{margin:0 0 6px;text-align:center}#clan .lblist{margin:0 0 8px;min-height:0}#clan .lbbar{margin-top:0}#clan .center{margin:8px 0 0}'+
+'</style>');
+var title=clan.querySelector('h2'),box=clan.lastElementChild;
+function paint(){
+  var name=box.querySelector('h3');
+  title.textContent=name?'Клан ('+name.textContent+')':'Клан'}
+new MutationObserver(paint).observe(box,{childList:true});
+paint();
+})();
