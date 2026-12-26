@@ -1,3 +1,12 @@
+/* заставка під час відкриття гри (раз за запуск, дотик її закриває) */
+(function(){
+  const ic=document.createElement('link');ic.rel='apple-touch-icon';ic.href='./icon-192.png';document.head.append(ic);
+  try{if(sessionStorage.splash)return;sessionStorage.splash=1}catch(e){}
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:99999;background:#1a0610 url(./splash.webp) center/contain no-repeat;transition:opacity .5s';
+  const off=()=>{d.style.opacity=0;d.style.pointerEvents='none';setTimeout(()=>d.remove(),500)};
+  d.onclick=off;document.body.append(d);setTimeout(off,3000)})();
+
 (function(){
   let ac=null;
   const muted=()=>{const s=document.getElementById('snd');return s&&!s.checked};
