@@ -4,20 +4,22 @@ const $=id=>document.getElementById(id);
 const get=()=>{try{return localStorage.getItem(AK)||''}catch(e){return ''}};
 const put=v=>{try{localStorage.setItem(AK,v)}catch(e){alert('Не вдалося зберегти фото')}paint()};
 
-/* рівні: від рейтингу, колір1, колір2, шевронів, назва */
-const T=[[0,'#f0b07a','#8a4b1f',1,'Бронза'],[1300,'#ffffff','#8e99a8',2,'Срібло'],
-[1500,'#ffe9a0','#b8860b',3,'Золото'],[1800,'#f4fbff','#7fa7b8',4,'Платина'],
-[2100,'#e8fdff','#3bbcff',5,'Діамант']];
-const rating=()=>{try{return ST.r}catch(e){return 1200}};
-const level=()=>T.reduce((a,t,i)=>rating()>=t[0]?i:a,0);
+/* шеврони: кожні 20 очок рейтингу +1 галочка (до 5), далі наступний матеріал */
+const T=[['#d2a878','#6e4626','Дерево'],['#f0b07a','#8a4b1f','Бронза'],['#ffffff','#8e99a8','Срібло'],
+['#ffe9a0','#b8860b','Золото'],['#f4fbff','#7fa7b8','Платина'],['#d9fff6','#4fd1c5','Кришталь'],['#e8fdff','#3bbcff','Діамант']];
+const BASE=1200,STEP=20,MAX=5;
+const rating=()=>{try{return ST.r}catch(e){return BASE}};
+/* перемоги в турнірах: без них корони немає */
+const wins=()=>{try{return ST.tw||0}catch(e){return 0}};
+const rank=()=>{const k=Math.max(0,Math.min(T.length*MAX-1,Math.floor((rating()-BASE)/STEP)));return{i:Math.floor(k/MAX),n:k%MAX+1}};
 
-function grad(id,a,b){return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient></defs>'}
-function crown(i){const t=T[i];let g='';
- for(let k=0;k<Math.min(i+1,5);k++)g+='<circle cx="'+(20+(k-Math.min(i,4)/2)*6)+'" cy="24" r="2" fill="'+(i>2?'#fff':'#7a1230')+'"/>';
- return '<svg viewBox="0 0 40 32">'+grad('cg'+i,t[1],t[2])+'<path d="M4 28 2 8l10 9 8-15 8 15 10-9-2 20z" fill="url(#cg'+i+')" stroke="#2b0912" stroke-width="1.5"/>'+g+'</svg>'}
-function chev(i){const t=T[i],n=t[3];let p='';
- for(let k=0;k<n;k++)p+='<path d="M7 '+(7+k*5)+'l13 8 13-8" fill="none" stroke="url(#sg'+i+')" stroke-width="3.5"/>';
- return '<svg viewBox="0 0 40 40">'+grad('sg'+i,t[1],t[2])+'<circle cx="20" cy="20" r="19" fill="#2b0912" stroke="'+t[1]+'"/><g transform="translate(0 '+(5-n)*2.5+')">'+p+'</g></svg>'}
+function grad(id,a,b){return '<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="40"><stop offset="0" stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient></defs>'}
+function crown(){const w=wins();if(!w)return '';const i=Math.min(w,T.length)-1,t=T[i];
+ return '<svg viewBox="0 0 40 30">'+grad('cg'+i,t[0],t[1])+'<g fill="url(#cg'+i+')" stroke="#2b0912" stroke-width="1"><path d="M8 24L5 9l9 7 6-12 6 12 9-7-3 15z"/><path d="M8 25h24v4H8z"/><circle cx="5" cy="8" r="2.5"/><circle cx="20" cy="4" r="2.5"/><circle cx="35" cy="8" r="2.5"/></g></svg>'}
+function chev(){const {i,n}=rank(),t=T[i];let p='';
+ for(let k=0;k<n;k++){const d='M7 '+(28-k*6)+'l13 8 13-8';
+  p+='<path d="'+d+'" fill="none" stroke="#2b0912" stroke-width="6"/><path d="'+d+'" fill="none" stroke="'+(k%2?t[0]:t[1])+'" stroke-width="3.5"/>'}
+ return '<svg viewBox="0 0 40 40">'+p+'</svg>'}
 
 const STD={'':'♟','n':'♞','k':'♚','q':'♛'};
 function face(){const a=get();return a.startsWith('data:')?'<img src="'+a+'" alt="">':'<span>'+(STD[a]||'♟')+'\uFE0E</span>'}
@@ -26,12 +28,13 @@ document.head.insertAdjacentHTML('beforeend','<style>'+
 '.ava{position:relative;width:54px;height:54px;padding:0;margin:0 auto 0 0;border:0;background:none;cursor:pointer;flex:none}'+
 '.ava .fc{width:100%;height:100%;border-radius:8px;overflow:hidden;border:2px solid var(--gold);background:#3a0a18;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:32px;box-sizing:border-box}'+
 '.ava img{width:100%;height:100%;object-fit:cover}'+
-'.ava .cr,.ava .ch{position:absolute;right:-8px;width:25px;height:25px}.ava .cr{top:-6px}.ava .ch{bottom:-5px}.ava svg{width:100%;height:100%}'+
-'.avbox{text-align:center;margin:8px 0 14px}.avbox .ava{width:120px;height:120px;margin:8px auto;display:block}.avbox .ava .fc{font-size:72px}.avbox .ava .cr,.avbox .ava .ch{width:50px;height:50px}'+
+'.ava .cr,.ava .ch{position:absolute;right:-8px;width:25px;height:25px}.ava .cr{top:-9px;width:22px;height:17px}.ava .ch{bottom:-5px}.ava svg{width:100%;height:100%}'+
+'.avbox{text-align:center;margin:8px 0 14px}.avbox .ava{width:120px;height:120px;margin:8px auto;display:block}.avbox .ava .fc{font-size:72px}.avbox .ava .ch{width:50px;height:50px}.avbox .ava .cr{width:40px;height:30px;top:-18px}'+
 '.avrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.avrow button{min-width:46px;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--gold);background:#3a0a18;color:var(--iv);font-size:18px}'+
 '.aw{margin:16px auto;max-width:440px;text-align:center;border-radius:18px;padding:18px 14px;border:2px solid var(--a);background:radial-gradient(circle at 50% 0,#6b1730,#22060f 75%);box-shadow:0 0 18px color-mix(in srgb,var(--a) 45%,transparent)}'+
 '.aw svg{width:110px;height:110px}.aw h3{margin:6px 0;font-size:25px;color:var(--a)}.aw p{margin:4px 0;font-size:17px}'+
 '#card .av{display:none}#card h2{font-size:34px;margin:46px 0 4px;word-break:break-word}'+
+'#avMenu .avrow{flex-direction:column;min-width:240px}'+
 '#avAsk img{width:200px;height:200px;border-radius:12px;border:2px solid var(--gold)}#avAsk .ovb{text-align:center;max-width:340px}'+
 '</style>');
 
@@ -67,9 +70,15 @@ fa:'عکس من|تغییر نام مستعار|حذف عکس|ذخیره|لغو|�
 he:'התמונה שלי|שינוי כינוי|הסרת תמונה|שמירה|ביטול|לשמור את התמונה?|להסיר את התמונה?|הכינוי שלך'};
 const w=i=>{let l='uk';try{l=CFG.lang||'uk'}catch(e){}return (W[l]||W.en).split('|')[i]};
 const box=document.createElement('div');box.className='avbox';
-box.innerHTML='<div class="ava" id="avBig"></div><p id="avLv"></p><div class="avrow"><button id="avUp"></button><button id="avNick"></button><button id="avDel"></button></div><input type="file" id="avFile" accept="image/*" hidden>';
+box.innerHTML='<div class="ava" id="avBig"></div><p id="avLv"></p><input type="file" id="avFile" accept="image/*" hidden>';
 $('card').before(box);
 document.body.insertAdjacentHTML('beforeend','<div id="avAsk" class="ovl" hidden role="dialog" aria-modal="true"><div class="ovb"><p id="avQ"></p><img id="avPrev" alt=""><div class="avrow" style="margin-top:12px"><button id="avYes"></button><button id="avNo"></button></div></div></div>');
+/* кнопки профілю: відкриваються шестернею лише на цьому екрані */
+document.body.insertAdjacentHTML('beforeend','<div id="avMenu" class="ovl" hidden role="dialog" aria-modal="true"><div class="ovb"><div class="avrow"><button id="avUp"></button><button id="avNick"></button><button id="avDel"></button><button id="avClose" aria-label="Закрити">✕</button></div></div></div>');
+document.addEventListener('click',e=>{
+ if(!e.target.closest('header .gear[data-go="settings"]')||$('rating').hidden)return;
+ e.preventDefault();e.stopImmediatePropagation();texts();$('avMenu').hidden=false},true);
+$('avMenu').addEventListener('click',e=>{if(e.target.id==='avMenu'||e.target.closest('button'))$('avMenu').hidden=true});
 let next='';
 function texts(){$('avUp').textContent=w(0);$('avNick').textContent=w(1);$('avDel').textContent=w(2);$('avYes').textContent=w(3);$('avNo').textContent=w(4);$('avQ').textContent=w(5);
  $('avDel').hidden=!get().startsWith('data:')}
@@ -86,10 +95,10 @@ $('avFile').onchange=function(){const f=this.files[0];if(!f)return;
  im.src=u;this.value=''};
 
 let last='';
-function paint(){texts();const i=level(),key=i+get()+rating();if(key===last)return;last=key;
- const h='<div class="fc">'+face()+'</div><span class="cr">'+crown(i)+'</span><span class="ch">'+chev(i)+'</span>';
+function paint(){texts();const {i,n}=rank(),key=get()+rating()+':'+wins();if(key===last)return;last=key;
+ const h='<div class="fc">'+face()+'</div><span class="cr">'+crown()+'</span><span class="ch">'+chev()+'</span>';
  hb.innerHTML=h;$('avBig').innerHTML=h;
- $('avLv').textContent=T[i][4]+' • рейтинг '+rating()}
+ $('avLv').textContent=T[i][2]+' '+n+' • рейтинг '+rating()}
 paint();setInterval(paint,1500);
 
 /* плитка «Королівський зал» замість «Рейтинг» */
