@@ -94,3 +94,5 @@
 
 /* спільний чат друзів — в окремому файлі, вантажиться після всіх інших */
 addEventListener('load',()=>{const s=document.createElement('script');s.src='./friendchat.js';document.body.append(s)});
+/* таблиця лідерів */
+addEventListener('load',()=>{const s=document.createElement('script');s.src='./leaderboard.js';document.body.append(s)});
