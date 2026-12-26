@@ -1,29 +1,3 @@
-(function(){
-  const R=document.documentElement,B=document.getElementById('board'),
-        K=document.getElementById('rk'),F=document.getElementById('fk'),
-        W=document.querySelector('.bw');
-  let S=0,C=0;
-  function size(){
-    const w=innerWidth,h=innerHeight;
-    S=Math.floor(w>900?Math.min(w*.52,h-170,640):Math.min(w-84,640));
-    S=S-(S-10)%8;
-    C=(S-10)/8;
-    R.style.setProperty('--sz',S+'px');
-    R.style.setProperty('--cell',C+'px');
-    W.style.cssText='display:grid;grid-template-columns:22px '+S+'px 22px;width:'+(S+44)+'px;margin:0 auto';
-    B.style.cssText='display:grid;box-sizing:border-box;overflow:hidden;width:'+S+'px;height:'+S+'px;grid-template-columns:repeat(8,'+C+'px);grid-template-rows:repeat(8,'+C+'px)';
-    K.style.cssText='display:grid;height:'+S+'px;padding:5px 0;grid-template-rows:repeat(8,'+C+'px)';
-    F.style.cssText='grid-column:2;display:grid;padding:0 5px;grid-template-columns:repeat(8,'+C+'px)';
-    cells()}
-  function cells(){
-    B.querySelectorAll('.sq').forEach(q=>{
-      q.style.width=C+'px';q.style.height=C+'px';q.style.minHeight='0';
-      q.style.overflow='hidden';q.style.fontSize=(C*.74)+'px'})}
-  new MutationObserver(cells).observe(B,{childList:true});
-  addEventListener('resize',size);
-  addEventListener('orientationchange',size);
-  size();
-})();
 // вихід з гри на головну: якщо партія йде, питаємо підтвердження
 document.getElementById('gback').onclick=function(){
   var busy=false;try{busy=mlog.length>0&&!over}catch(e){}
