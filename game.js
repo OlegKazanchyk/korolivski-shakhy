@@ -1,6 +1,6 @@
 (function(){
 const q=id=>document.getElementById(id);
-let why='',shown=false,snap=null,pos=0;
+let why='',shown=false;
 
 /* нічиї: повторення, 50 ходів, мало фігур */
 const key=s=>s.b.join('')+s.turn+s.c+(s.ep>=0&&all(s).some(m=>m.e)?s.ep:'-');
@@ -20,7 +20,7 @@ function drawReason(){
 
 const d0=draw;
 draw=function(){
-  d0();why='';q('rvBar').hidden=true;snap=null;
+  d0();why='';
   if(over||!mlog.length)return;
   why=drawReason();
   if(!why)return;
@@ -34,29 +34,28 @@ document.head.insertAdjacentHTML('beforeend','<style>'+
 '#mvp b{font-size:34vw;max-width:100%;color:#ffd86b;text-shadow:0 0 30px #ffb300,0 6px 0 #7a4b00;animation:mvp 1.6s ease forwards}'+
 '@keyframes mvp{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.1);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}'+
 '#endBox{position:fixed;inset:0;z-index:55;background:#000a;display:flex;align-items:center;justify-content:center}'+
-'#endBox[hidden],#rvBar[hidden]{display:none}'+
+'#endBox[hidden]{display:none}'+
+'#addPanel{z-index:58}.toast{z-index:70}'+
 '#endBox div{width:min(86vw,340px);padding:20px;border:2px solid var(--gold);border-radius:18px;background:#2b0912;text-align:center}'+
 '#endBox h2{margin:0 0 12px;font-size:24px}'+
-'#endBox button,#rvBar button{border:1px solid var(--gold);border-radius:12px;background:linear-gradient(#5a1228,#3a0a18);color:var(--iv);font-size:20px;padding:11px}'+
+'#endBox button{border:1px solid var(--gold);border-radius:12px;background:linear-gradient(#5a1228,#3a0a18);color:var(--iv);font-size:20px;padding:11px}'+
 '#endBox button{display:block;width:100%;margin-top:9px}'+
-'#rvBar{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:6px;align-items:center;justify-content:center;padding:8px;background:#12040aee;border:1px solid var(--gold);border-radius:14px}'+
 '</style>');
 
 document.body.insertAdjacentHTML('beforeend',
-'<div id="endBox" hidden><div><h2 id="endT"></h2><button id="eRe">Реванш</button><button id="eNew">Нова гра</button><button id="eRv">Розбір гри</button><button id="eX">Закрити</button></div></div>'+
-'<div id="rvBar" hidden><button data-r="0">⏮</button><button data-r="-1">◀</button><span id="rvT"></span><button data-r="+1">▶</button><button data-r="end">⏭</button><button data-r="x">✕</button></div>');
+'<div id="endBox" hidden><div><h2 id="endT"></h2><button id="eRe">Реванш</button><button id="eNew">Нова гра</button><button id="eAdd">Додати в друзі</button><button id="eX">Закрити</button></div></div>');
 
 /* кінець партії: МВП, потім вікно */
 function finish(){
   const won=tmo||q('status').textContent.startsWith('Мат');
-  const open=()=>{if(!over)return;q('endT').textContent=q('status').textContent;q('endBox').hidden=false};
+  const open=()=>{if(!over)return;q('endT').textContent=q('status').textContent;q('eAdd').textContent=tr('Додати в друзі');q('endBox').hidden=false};
   if(!won){setTimeout(open,700);return}
   if(tmo&&window.sfx&&(!vsAI||(tw<=0?'w':'b')!==ME()))sfx.fireworks();
   const d=document.createElement('div');d.id='mvp';d.innerHTML='<b>MVP</b>';document.body.append(d);
   setTimeout(()=>{d.remove();open()},1700)}
 setInterval(()=>{
   const on=!q('game').hidden;
-  if(!on){q('endBox').hidden=true;q('rvBar').hidden=true}
+  if(!on)q('endBox').hidden=true;
   if(!over){shown=false;q('endBox').hidden=true;return}
   if(on&&!shown&&mlog.length){shown=true;finish()}},400);
 
@@ -65,19 +64,8 @@ q('eRe').onclick=()=>{q('endBox').hidden=true;const c=CFG.col;
   if(vsAI)CFG.col=ME()==='w'?'b':'w';start(vsAI);CFG.col=c};
 q('eNew').onclick=()=>{q('endBox').hidden=true;const ai=vsAI;go('home');if(ai)q('lvpick').hidden=false;else go('online')};
 
-/* розбір гри */
-function show(){
-  const s=snap.states[pos],m=snap.moves[pos-1];
-  [...q('board').children].forEach((c,j)=>{const i=FLIP?63-j:j,p=s.b[i];
-    c.className='sq '+(((i>>3)+(i&7))%2?'dk':'lt')+(m&&(i===m.f||i===m.t)?' lm':'')+(p===' '?'':isW(p)?' pw':' pb');
-    c.textContent=p===' '?'':GL[p.toLowerCase()]});
-  const d=-mat(s.b);
-  q('rvT').textContent=pos+'/'+(snap.states.length-1)+(d?' • '+(d>0?'білі':'чорні')+' +'+Math.abs(d):' • рівно')}
-q('eRv').onclick=()=>{q('endBox').hidden=true;snap={states:[...hist,S],moves:[...mlog]};pos=0;q('rvBar').hidden=false;show();q('board').scrollIntoView({block:'center'})};
-q('rvBar').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||!snap)return;
-  const r=b.dataset.r,n=snap.states.length-1;
-  if(r==='x'){pos=n;show();q('rvBar').hidden=true;q('endBox').hidden=false;return}
-  pos=r==='0'?0:r==='end'?n:Math.max(0,Math.min(n,pos+Number(r)));show()};
+/* «Додати в друзі» в кінці партії: вікно відкривається поверх меню */
+q('eAdd').onclick=()=>{q('addPanel').hidden=false};
 
 /* кнопка «додати в друзі» під час гри */
 const f=document.createElement('button');
