@@ -71,3 +71,27 @@ document.querySelectorAll('#game .pbar .df').forEach(function(e){
   new MutationObserver(paint).observe(e,{childList:true});
   paint();
 });
+// хрестики закриття: більші й рівно по центру
+document.head.insertAdjacentHTML('beforeend','<style>.x{width:40px;height:40px;font-size:0}.x::before,.x::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:3px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}.x::after{transform:translate(-50%,-50%) rotate(-45deg)}.ovb h2{margin-right:44px}</style>');
+
+// додати друга за нікнеймом (демо: шукає серед прикладів гравців)
+(function(){
+  var T={uk:['Додати друга за нікнеймом','Нікнейм','Гравця не знайдено'],en:['Add a friend by nickname','Nickname','Player not found'],pl:['Dodaj znajomego po nicku','Nick','Nie znaleziono gracza'],de:['Freund per Nickname hinzufügen','Nickname','Spieler nicht gefunden'],fr:['Ajouter un ami par pseudo','Pseudo','Joueur introuvable'],es:['Añadir amigo por apodo','Apodo','Jugador no encontrado'],it:['Aggiungi amico per nickname','Nickname','Giocatore non trovato'],pt:['Adicionar amigo pela alcunha','Alcunha','Jogador não encontrado'],tr:['Takma adla arkadaş ekle','Takma ad','Oyuncu bulunamadı'],cs:['Přidat přítele podle přezdívky','Přezdívka','Hráč nenalezen'],sk:['Pridať priateľa podľa prezývky','Prezývka','Hráč sa nenašiel'],ro:['Adaugă prieten după poreclă','Poreclă','Jucătorul nu a fost găsit'],nl:['Vriend toevoegen op bijnaam','Bijnaam','Speler niet gevonden'],hu:['Barát hozzáadása becenév alapján','Becenév','A játékos nem található'],sv:['Lägg till vän med smeknamn','Smeknamn','Spelaren hittades inte'],da:['Tilføj ven med kaldenavn','Kaldenavn','Spilleren blev ikke fundet'],hi:['उपनाम से दोस्त जोड़ें','उपनाम','खिलाड़ी नहीं मिला'],zh:['按昵称添加好友','昵称','未找到玩家'],ja:['ニックネームでフレンド追加','ニックネーム','プレイヤーが見つかりません'],fa:['افزودن دوست با نام مستعار','نام مستعار','بازیکن پیدا نشد'],he:['הוספת חבר לפי כינוי','כינוי','השחקן לא נמצא']};
+  function t(){return T[CFG.lang||'uk']||T.en}
+  var num=document.getElementById('addf'),box=num.closest('.ovb'),head=box.querySelector('h2');
+  head.insertAdjacentHTML('beforebegin','<h2></h2><div class="row" style="margin-bottom:14px"><input maxlength="20"><button type="button"></button></div>');
+  var row=head.previousElementSibling,title=row.previousElementSibling,inp=row.querySelector('input'),btn=row.querySelector('button');
+  function labels(){title.textContent=t()[0];inp.placeholder=t()[1];btn.textContent=num.textContent}
+  function toast(s){var d=document.createElement('div');d.className='toast';d.textContent=s;document.body.append(d);setTimeout(function(){d.remove()},2600)}
+  function add(){
+    var v=inp.value.trim().toLowerCase();if(!v)return;
+    var p=window.Social.pool.filter(function(x){return x.n.toLowerCase()===v})[0];
+    if(!p||window.Social.isBlocked(p.pid)){toast(t()[2]);return}
+    if(FR.indexOf(p.pid)<0){FR.push(p.pid);save()}
+    window.fr();inp.value='';document.getElementById('addPanel').hidden=true;
+    toast(p.n+': '+tr('додано до друзів'))}
+  btn.onclick=add;
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});
+  document.getElementById('addBtn').addEventListener('click',labels);
+  labels();
+})();
