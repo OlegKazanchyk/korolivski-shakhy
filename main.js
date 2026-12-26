@@ -64,3 +64,10 @@ document.head.insertAdjacentHTML('beforeend','<style>.big{position:relative}.big
 
 // значок «Друзі»: троє гравців
 document.querySelector('#home [data-go="friends"] i').innerHTML='<svg viewBox="0 0 32 22" width="32" height="22" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto"><circle cx="16" cy="6" r="5"/><path d="M8 22c0-6 3.5-9 8-9s8 3 8 9z"/><circle cx="5.5" cy="8.5" r="3.5"/><path d="M0 20c0-4.5 2.3-7 5.5-7 1.5 0 2.8.5 3.7 1.5C7.3 16 6.3 18 6.2 20z"/><circle cx="26.5" cy="8.5" r="3.5"/><path d="M32 20c0-4.5-2.3-7-5.5-7-1.5 0-2.8.5-3.7 1.5 1.9 1.500 2.900 3.500 3 5.500z"/></svg>';
+// останній хід червоним, перевага з «+» зеленим
+document.head.insertAdjacentHTML('beforeend','<style>#game #board .sq.lm{background-image:linear-gradient(#e5393599,#e5393599)}</style>');
+document.querySelectorAll('#game .pbar .df').forEach(function(e){
+  function paint(){e.style.color=e.textContent.charAt(0)==='+'?'#3ddc6a':''}
+  new MutationObserver(paint).observe(e,{childList:true});
+  paint();
+});
