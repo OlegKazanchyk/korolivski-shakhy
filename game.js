@@ -35,7 +35,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'+
 '@keyframes mvp{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.1);opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}'+
 '#endBox{position:fixed;inset:0;z-index:55;background:#000a;display:flex;align-items:center;justify-content:center}'+
 '#endBox[hidden]{display:none}'+
-'#addPanel{z-index:58}.toast{z-index:70}'+
+'.toast{z-index:70}'+
 '#endBox div{width:min(86vw,340px);padding:20px;border:2px solid var(--gold);border-radius:18px;background:#2b0912;text-align:center}'+
 '#endBox h2{margin:0 0 12px;font-size:24px}'+
 '#endBox button{border:1px solid var(--gold);border-radius:12px;background:linear-gradient(#5a1228,#3a0a18);color:var(--iv);font-size:20px;padding:11px}'+
@@ -48,7 +48,7 @@ document.body.insertAdjacentHTML('beforeend',
 /* кінець партії: МВП, потім вікно */
 function finish(){
   const won=tmo||q('status').textContent.startsWith('Мат');
-  const open=()=>{if(!over)return;q('endT').textContent=q('status').textContent;q('eAdd').textContent=tr('Додати в друзі');q('endBox').hidden=false};
+  const open=()=>{if(!over)return;q('endT').textContent=q('status').textContent;q('eAdd').disabled=false;q('eAdd').textContent=tr('Додати в друзі');q('endBox').hidden=false};
   if(!won){setTimeout(open,700);return}
   if(tmo&&window.sfx&&(!vsAI||(tw<=0?'w':'b')!==ME()))sfx.fireworks();
   const d=document.createElement('div');d.id='mvp';d.innerHTML='<b>MVP</b>';document.body.append(d);
@@ -64,13 +64,22 @@ q('eRe').onclick=()=>{q('endBox').hidden=true;const c=CFG.col;
   if(vsAI)CFG.col=ME()==='w'?'b':'w';start(vsAI);CFG.col=c};
 q('eNew').onclick=()=>{q('endBox').hidden=true;const ai=vsAI;go('home');if(ai)q('lvpick').hidden=false;else go('online')};
 
-/* «Додати в друзі» в кінці партії: вікно відкривається поверх меню */
-q('eAdd').onclick=()=>{q('addPanel').hidden=false};
+/* запит у друзі одразу супернику, без пошуку */
+const AI={uk:'Комп’ютер не можна додати в друзі',en:'You cannot add the computer as a friend',pl:'Komputera nie można dodać do znajomych',de:'Der Computer kann kein Freund sein',fr:'Impossible d’ajouter l’ordinateur en ami',es:'No puedes agregar al ordenador como amigo',it:'Non puoi aggiungere il computer agli amici',pt:'Não é possível adicionar o computador',tr:'Bilgisayar arkadaş eklenemez',cs:'Počítač nelze přidat do přátel',sk:'Počítač nemožno pridať do priateľov',ro:'Nu poți adăuga calculatorul ca prieten',nl:'De computer kun je niet als vriend toevoegen',hu:'A számítógépet nem lehet barátnak jelölni',sv:'Datorn kan inte läggas till som vän',da:'Computeren kan ikke tilføjes som ven',hi:'कंप्यूटर को दोस्त नहीं बना सकते',zh:'无法添加电脑为好友',ja:'コンピューターはフレンドに追加できません',fa:'نمی‌توان رایانه را دوست کرد',he:'אי אפשר להוסיף את המחשב כחבר'};
+let rival=null;
+const op0=window.setOpponent;
+window.setOpponent=o=>{rival=o;if(op0)op0(o)};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+function askRival(){
+  if(rival&&rival.pid&&window.Social){Social.request({pid:rival.pid,n:rival.name,cc:rival.cc});return true}
+  if(vsAI){toast(AI[CFG.lang||'uk']||AI.en);return false}
+  toast(tr('Гравець 2')+': '+tr('запит у друзі надіслано'));return true}
+q('eAdd').onclick=()=>{if(askRival()){q('eAdd').disabled=true;q('eAdd').textContent=tr('Запит уже надіслано')}};
 
 /* кнопка «додати в друзі» під час гри */
 const f=document.createElement('button');
 f.className='ib';f.title='Додати в друзі';f.setAttribute('aria-label','Додати в друзі');
 f.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>';
-f.onclick=()=>{q('addPanel').hidden=false};
+f.onclick=askRival;
 document.querySelector('#game .tools').append(f);
 })();
