@@ -64,6 +64,7 @@ document.head.insertAdjacentHTML('beforeend','<style>.big{position:relative}.big
 
 // значок «Друзі»: троє гравців
 document.querySelector('#home [data-go="friends"] i').innerHTML='<svg viewBox="0 0 32 22" width="32" height="22" fill="currentColor" aria-hidden="true" style="display:block;margin:0 auto"><circle cx="16" cy="6" r="5"/><path d="M8 22c0-6 3.5-9 8-9s8 3 8 9z"/><circle cx="5.5" cy="8.5" r="3.5"/><path d="M0 20c0-4.5 2.3-7 5.5-7 1.5 0 2.8.5 3.7 1.5C7.3 16 6.3 18 6.2 20z"/><circle cx="26.5" cy="8.5" r="3.5"/><path d="M32 20c0-4.5-2.3-7-5.5-7-1.5 0-2.8.5-3.7 1.5 1.9 1.500 2.900 3.500 3 5.500z"/></svg>';
+
 // останній хід червоним, перевага з «+» зеленим
 document.head.insertAdjacentHTML('beforeend','<style>#game #board .sq.lm{background-image:linear-gradient(#e5393599,#e5393599)}</style>');
 document.querySelectorAll('#game .pbar .df').forEach(function(e){
@@ -71,27 +72,27 @@ document.querySelectorAll('#game .pbar .df').forEach(function(e){
   new MutationObserver(paint).observe(e,{childList:true});
   paint();
 });
+
 // хрестики закриття: більші й рівно по центру
 document.head.insertAdjacentHTML('beforeend','<style>.x{width:40px;height:40px;font-size:0}.x::before,.x::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:3px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}.x::after{transform:translate(-50%,-50%) rotate(-45deg)}.ovb h2{margin-right:44px}</style>');
 
-// додати друга за нікнеймом (демо: шукає серед прикладів гравців)
+// одне поле: ім'я або номер, гра сама визначає
 (function(){
-  var T={uk:['Додати друга за нікнеймом','Нікнейм','Гравця не знайдено'],en:['Add a friend by nickname','Nickname','Player not found'],pl:['Dodaj znajomego po nicku','Nick','Nie znaleziono gracza'],de:['Freund per Nickname hinzufügen','Nickname','Spieler nicht gefunden'],fr:['Ajouter un ami par pseudo','Pseudo','Joueur introuvable'],es:['Añadir amigo por apodo','Apodo','Jugador no encontrado'],it:['Aggiungi amico per nickname','Nickname','Giocatore non trovato'],pt:['Adicionar amigo pela alcunha','Alcunha','Jogador não encontrado'],tr:['Takma adla arkadaş ekle','Takma ad','Oyuncu bulunamadı'],cs:['Přidat přítele podle přezdívky','Přezdívka','Hráč nenalezen'],sk:['Pridať priateľa podľa prezývky','Prezývka','Hráč sa nenašiel'],ro:['Adaugă prieten după poreclă','Poreclă','Jucătorul nu a fost găsit'],nl:['Vriend toevoegen op bijnaam','Bijnaam','Speler niet gevonden'],hu:['Barát hozzáadása becenév alapján','Becenév','A játékos nem található'],sv:['Lägg till vän med smeknamn','Smeknamn','Spelaren hittades inte'],da:['Tilføj ven med kaldenavn','Kaldenavn','Spilleren blev ikke fundet'],hi:['उपनाम से दोस्त जोड़ें','उपनाम','खिलाड़ी नहीं मिला'],zh:['按昵称添加好友','昵称','未找到玩家'],ja:['ニックネームでフレンド追加','ニックネーム','プレイヤーが見つかりません'],fa:['افزودن دوست با نام مستعار','نام مستعار','بازیکن پیدا نشد'],he:['הוספת חבר לפי כינוי','כינוי','השחקן לא נמצא']};
+  var T={uk:['Додати друга','Ім’я або номер','Гравця не знайдено'],en:['Add a friend','Name or number','Player not found'],pl:['Dodaj znajomego','Imię lub numer','Nie znaleziono gracza'],de:['Freund hinzufügen','Name oder Nummer','Spieler nicht gefunden'],fr:['Ajouter un ami','Nom ou numéro','Joueur introuvable'],es:['Añadir amigo','Nombre o número','Jugador no encontrado'],it:['Aggiungi amico','Nome o numero','Giocatore non trovato'],pt:['Adicionar amigo','Nome ou número','Jogador não encontrado'],tr:['Arkadaş ekle','Ad veya numara','Oyuncu bulunamadı'],cs:['Přidat přítele','Jméno nebo číslo','Hráč nenalezen'],sk:['Pridať priateľa','Meno alebo číslo','Hráč sa nenašiel'],ro:['Adaugă prieten','Nume sau număr','Jucătorul nu a fost găsit'],nl:['Vriend toevoegen','Naam of nummer','Speler niet gevonden'],hu:['Barát hozzáadása','Név vagy szám','A játékos nem található'],sv:['Lägg till vän','Namn eller nummer','Spelaren hittades inte'],da:['Tilføj ven','Navn eller nummer','Spilleren blev ikke fundet'],hi:['दोस्त जोड़ें','नाम या नंबर','खिलाड़ी नहीं मिला'],zh:['添加好友','昵称或编号','未找到玩家'],ja:['フレンド追加','名前または番号','プレイヤーが見つかりません'],fa:['افزودن دوست','نام یا شماره','بازیکن پیدا نشد'],he:['הוספת חבר','שם או מספר','השחקן לא נמצא']};
   function t(){return T[CFG.lang||'uk']||T.en}
-  var num=document.getElementById('addf'),box=num.closest('.ovb'),head=box.querySelector('h2');
-  head.insertAdjacentHTML('beforebegin','<h2></h2><div class="row" style="margin-bottom:14px"><input maxlength="20"><button type="button"></button></div>');
-  var row=head.previousElementSibling,title=row.previousElementSibling,inp=row.querySelector('input'),btn=row.querySelector('button');
-  function labels(){title.textContent=t()[0];inp.placeholder=t()[1];btn.textContent=num.textContent}
+  var inp=document.getElementById('fid'),btn=document.getElementById('addf'),
+      panel=document.getElementById('addPanel'),head=panel.querySelector('h2'),old=btn.onclick;
+  inp.setAttribute('inputmode','text');inp.maxLength=20;
+  function labels(){head.textContent=t()[0];inp.placeholder=t()[1]}
   function toast(s){var d=document.createElement('div');d.className='toast';d.textContent=s;document.body.append(d);setTimeout(function(){d.remove()},2600)}
-  function add(){
-    var v=inp.value.trim().toLowerCase();if(!v)return;
-    var p=window.Social.pool.filter(function(x){return x.n.toLowerCase()===v})[0];
+  btn.onclick=function(){
+    var v=inp.value.trim();
+    if(!v)return;
+    if(/^\d+$/.test(v))return old.call(btn);
+    var p=window.Social.pool.filter(function(x){return x.n.toLowerCase()===v.toLowerCase()})[0];
     if(!p||window.Social.isBlocked(p.pid)){toast(t()[2]);return}
-    if(FR.indexOf(p.pid)<0){FR.push(p.pid);save()}
-    window.fr();inp.value='';document.getElementById('addPanel').hidden=true;
-    toast(p.n+': '+tr('додано до друзів'))}
-  btn.onclick=add;
-  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});
+    inp.value=p.pid;old.call(btn);
+    panel.hidden=true;toast(p.n+': '+tr('додано до друзів'))};
   document.getElementById('addBtn').addEventListener('click',labels);
   labels();
 })();
