@@ -15,11 +15,11 @@ const rank=()=>{const k=Math.max(0,Math.min(T.length*MAX-1,Math.floor((rating()-
 
 function grad(id,a,b){return '<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="40"><stop offset="0" stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient></defs>'}
 function crown(){const w=wins();if(!w)return '';const i=Math.min(w,T.length)-1,t=T[i];
- return '<svg viewBox="0 0 40 30">'+grad('cg'+i,t[0],t[1])+'<g fill="url(#cg'+i+')" stroke="#2b0912" stroke-width="1"><path d="M8 24L5 9l9 7 6-12 6 12 9-7-3 15z"/><path d="M8 25h24v4H8z"/><circle cx="5" cy="8" r="2.5"/><circle cx="20" cy="4" r="2.5"/><circle cx="35" cy="8" r="2.5"/></g></svg>'}
+ return '<svg class="sw'+(i>2?' gl':'')+'" style="--g:'+t[0]+'" viewBox="0 0 40 30">'+grad('cg'+i,t[0],t[1])+'<g fill="url(#cg'+i+')" stroke="#2b0912" stroke-width="1"><path d="M8 24L5 9l9 7 6-12 6 12 9-7-3 15z"/><path d="M8 25h24v4H8z"/><circle cx="5" cy="8" r="2.5"/><circle cx="20" cy="4" r="2.5"/><circle cx="35" cy="8" r="2.5"/></g></svg>'}
 function chev(){const {i,n}=rank(),t=T[i];let p='';
  for(let k=0;k<n;k++){const d='M7 '+(28-k*6)+'l13 8 13-8';
   p+='<path d="'+d+'" fill="none" stroke="#2b0912" stroke-width="6"/><path d="'+d+'" fill="none" stroke="'+(k%2?t[0]:t[1])+'" stroke-width="3.5"/>'}
- return '<svg viewBox="0 0 40 40">'+p+'</svg>'}
+ return '<svg'+(i>2?' class="gl" style="--g:'+t[0]+'"':'')+' viewBox="0 0 40 40">'+p+'</svg>'}
 
 const STD={'':'♟','n':'♞','k':'♚','q':'♛'};
 function face(){const a=get();return a.startsWith('data:')?'<img src="'+a+'" alt="">':'<span>'+(STD[a]||'♟')+'\uFE0E</span>'}
@@ -35,6 +35,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'+
 '.aw svg{width:110px;height:110px}.aw h3{margin:6px 0;font-size:25px;color:var(--a)}.aw p{margin:4px 0;font-size:17px}'+
 '#card .av{display:none}#card h2{font-size:34px;margin:46px 0 4px;word-break:break-word}'+
 '#avMenu .avrow{flex-direction:column;min-width:240px}'+
+'.ava svg{overflow:visible}.ava svg.gl{filter:drop-shadow(0 0 2px var(--g)) drop-shadow(0 0 6px var(--g))}.ava svg.sw{transform-origin:50% 90%;animation:avSw 2.4s ease-in-out infinite}@keyframes avSw{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}'+
 '#avAsk img{width:200px;height:200px;border-radius:12px;border:2px solid var(--gold)}#avAsk .ovb{text-align:center;max-width:340px}'+
 '</style>');
 
@@ -127,4 +128,7 @@ s.querySelector('.back').onclick=()=>go('home');
 HALL.forEach((c,i)=>{const el=$('hw'+i);
  if(!c.w.length){el.innerHTML='<p><i>Переможця ще немає. Місце чекає на вас!</i></p>';return}
  c.w.forEach(w=>{const p=document.createElement('p');p.textContent=w.name+' • '+w.title+' • '+w.date;el.append(p)})});
+
+/* рамки аватарок — в окремому файлі */
+const fj=document.createElement('script');fj.src='./frames.js';document.body.append(fj);
 })();
