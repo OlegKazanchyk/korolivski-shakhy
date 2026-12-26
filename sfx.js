@@ -91,3 +91,6 @@
 
   addEventListener('resize',()=>{const cv=document.getElementById('fw');if(cv&&!parts.length){cv.width=0}});
 })();
+
+/* спільний чат друзів — в окремому файлі, вантажиться після всіх інших */
+addEventListener('load',()=>{const s=document.createElement('script');s.src='./friendchat.js';document.body.append(s)});
