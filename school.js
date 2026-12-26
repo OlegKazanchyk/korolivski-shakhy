@@ -1,10 +1,10 @@
 /* Школа новачків: задачі на мат */
 (function(){
-const P=['1k6/8/8/1K6/1Q6/8/8/8','8/8/2Q5/k7/8/2K5/8/8','8/8/6R1/3K4/5k2/8/6R1/8','6RK/2R5/8/8/8/8/8/3k4','8/8/8/6R1/k7/8/1K6/8','2K5/8/k7/3R4/8/8/8/8','8/2R2K2/6Q1/8/1k6/8/8/r7','6Q1/5R2/8/8/4K3/2r5/8/7k','3R4/8/8/n7/8/8/B7/4K2k','7B/8/8/8/8/4nK2/7k/5R2','b7/8/8/8/7N/1Q6/3K1k2/8','k7/8/3N4/1b4Q1/8/8/8/3K4','8/8/8/N7/3R4/8/6K1/4k3','4k3/8/R4K2/8/8/8/2N5/8','4Q3/8/6r1/8/8/8/2K4k/5B2','8/K7/8/4r1Q1/8/8/4B3/k7','8/3BB3/8/8/8/8/5K1k/8','k1K5/8/B7/8/8/6B1/8/8','8/8/7K/4Q3/8/1n2N3/8/6k1','8/6n1/k2N4/7Q/8/8/8/4K3'];
+const TOTAL=1000;
+const SETS=['Qk','RRk','Rk','QRkr','RBkn','QNkb','RNk','QBkr','BBk','QNkn'];
 const DIR={R:[[1,0],[-1,0],[0,1],[0,-1]],B:[[1,1],[1,-1],[-1,1],[-1,-1]],N:[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]};
 DIR.Q=DIR.K=DIR.R.concat(DIR.B);
 const white=p=>p===p.toUpperCase();
-const parse=f=>f.split('/').join('').replace(/\d/g,n=>'.'.repeat(+n)).split('');
 function pseudo(b,w){
   const out=[];
   b.forEach((p,i)=>{
@@ -25,13 +25,56 @@ function pseudo(b,w){
   return out;
 }
 const make=(b,m)=>{const c=b.slice();c[m[1]]=c[m[0]];c[m[0]]='.';return c;};
-const check=(b,w)=>{const k=b.indexOf(w?'K':'k');return pseudo(b,!w).some(m=>m[1]===k);};
-const legal=(b,w)=>pseudo(b,w).filter(m=>!check(make(b,m),w));
+/* чи під ударом король: дивимось від нього назовні */
+function check(b,w){
+  const k=b.indexOf(w?'K':'k'),x0=k%8,y0=k>>3;
+  for(let d=0;d<8;d++){
+    const [dx,dy]=DIR.Q[d];
+    let x=x0+dx,y=y0+dy,far=false;
+    while(x>=0&&x<8&&y>=0&&y<8){
+      const q=b[y*8+x];
+      if(q!=='.'){
+        if(white(q)!==w){const t=q.toUpperCase();if(t==='Q'||t===(d<4?'R':'B')||(t==='K'&&!far))return true;}
+        break;
+      }
+      x+=dx;y+=dy;far=true;
+    }
+  }
+  return DIR.N.some(([dx,dy])=>{const x=x0+dx,y=y0+dy;return x>=0&&x<8&&y>=0&&y<8&&b[y*8+x]===(w?'n':'N');});
+}
+const legal=(b,w)=>pseudo(b,w).filter(m=>{
+  const a=b[m[0]],c=b[m[1]];b[m[1]]=a;b[m[0]]='.';
+  const ok=!check(b,w);b[m[0]]=a;b[m[1]]=c;return ok;
+});
 /* чи ставить хід m мат не більше ніж за n ходів */
 function wins(b,m,n){
-  const c=make(b,m),r=legal(c,false);
-  if(!r.length)return check(c,false);
+  const c=make(b,m),ch=check(c,false);
+  if(n===1&&!ch)return false;
+  const r=legal(c,false);
+  if(!r.length)return ch;
   return n>1&&r.every(x=>{const d=make(c,x);return legal(d,true).some(y=>wins(d,y,n-1));});
+}
+
+/* задача № n: щоразу та сама, рівно один правильний перший хід */
+function puzzle(n){
+  let s=(n+1)*7919;
+  const rnd=()=>(s=s*48271%2147483647)/2147483647;
+  const set='K'+SETS[n%SETS.length];
+  for(;;){
+    const b=Array(64).fill('.');
+    for(const p of set){let i;do i=Math.floor(rnd()*64);while(b[i]!=='.');b[i]=p;}
+    const k=b.indexOf('K'),q=b.indexOf('k');
+    if(Math.abs(k%8-q%8)<2&&Math.abs((k>>3)-(q>>3))<2)continue;
+    const bs=[...b.keys()].filter(i=>b[i]==='B');
+    if(bs.length===2&&(bs[0]%8+(bs[0]>>3))%2===(bs[1]%8+(bs[1]>>3))%2)continue;
+    if(check(b,false))continue;
+    if(check(b,true))continue;
+    const all=legal(b,true);
+    if(all.some(m=>wins(b,m,1)))continue;
+    let found=0;
+    for(const m of all){if(wins(b,m,2)&&++found>1)break;}
+    if(found===1)return b;
+  }
 }
 
 const KEY='kc_school';
@@ -41,24 +84,31 @@ const rank=()=>done.length>=500?'Академія чемпіонів':done.lengt
 
 const css=document.createElement('style');
 css.textContent=`
-#school{position:fixed;inset:0;z-index:60;background:#1a0610;color:#f4ead2;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 12px 24px;text-align:center}
+#school{position:fixed;inset:0;z-index:60;background:#1a0610;color:#f4ead2;overflow:auto;padding:calc(6px + env(safe-area-inset-top)) 6px 10px;text-align:center}
 #school[hidden]{display:none}
-#school h2{color:#d8b45e;margin:6px 0}
-#school button{border:1px solid #d8b45e;border-radius:10px;background:linear-gradient(#5a1228,#3a0a18);color:#f4ead2;font-size:17px;padding:10px 14px;margin:4px}
+#school .top{display:flex;align-items:center;gap:8px}
+#school .top .back{margin:0;flex:none}
+#school h2{color:#d8b45e;margin:0;flex:1;padding-right:44px;font-size:24px}
+#school .row4{display:flex;gap:6px;margin:8px 0 4px}
+#school button:not(.back){border:1px solid #d8b45e;border-radius:10px;background:linear-gradient(#5a1228,#3a0a18);color:#f4ead2;font-size:16px;padding:8px 4px;flex:1;min-width:0}
 #school button:disabled{opacity:.45}
-#scb{display:grid;grid-template-columns:repeat(8,1fr);width:min(94vw,58vh);aspect-ratio:1;margin:10px auto;border:2px solid #d8b45e}
-#school #scb button{margin:0;padding:0;border:0;border-radius:0;aspect-ratio:1;min-width:0;background:#f0d9a8;color:#000;font-size:min(9.5vw,6vh);line-height:1}
+#school p{margin:6px 0;min-height:2.4em;line-height:1.2}
+#scb{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,calc(100dvh - 230px));aspect-ratio:1;margin:0 auto;border:2px solid #d8b45e}
+#school #scb button{margin:0;padding:0;border:0;border-radius:0;aspect-ratio:1;background:#f0d9a8;color:#000;font-size:min(9.5vw,6vh);line-height:1}
 #school #scb button.d{background:#8a3b3f}
 #school #scb button.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
-#school #scb button.s{box-shadow:inset 0 0 0 4px #2e9e5b}`;
+#school #scb button.s{box-shadow:inset 0 0 0 4px #2e9e5b}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,100px));max-width:none}
+.duo button{padding:6px 2px;font-size:13px;line-height:1.2}
+.duo b,.duo i{display:block;margin:0;font-style:normal;font-size:18px;color:var(--gold)}`;
 document.head.appendChild(css);
 
 const el=document.createElement('div');
 el.id='school';el.hidden=true;
-el.innerHTML=`<button id="scx">← Назад</button><h2 id="sct"></h2>
-<div><button>Мат за 2</button><button disabled>Мат за 3</button><button disabled>Мат за 4</button><button disabled>Мат за 5</button></div>
+el.innerHTML=`<div class="top"><button id="scx" class="back" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><h2 id="sct"></h2></div>
+<div class="row4"><button>Мат за 2</button><button disabled>Мат за 3</button><button disabled>Мат за 4</button><button disabled>Мат за 5</button></div>
 <p id="scm" role="status"></p><div id="scb"></div>
-<button id="sch">💡 Покажи хід</button><button id="scr">↻ Спочатку</button><button id="scn">Наступна →</button>`;
+<div class="row4"><button id="sch">💡 Покажи хід</button><button id="scr">↻ Спочатку</button><button id="scn">Наступна →</button></div>`;
 document.body.appendChild(el);
 const $=id=>el.querySelector('#'+id);
 
@@ -84,10 +134,14 @@ function draw(){
 }
 function load(){
   clearTimeout(timer);
-  b=parse(P[n]);left=2;sel=hint=null;busy=false;
+  sel=hint=null;busy=true;
   $('sct').textContent=rank();
-  say(`Задача ${n+1} з ${P.length}. Білі ставлять мат за 2 ходи`);
-  draw();
+  say('Готую задачу…');$('scb').innerHTML='';
+  timer=setTimeout(()=>{
+    b=puzzle(n);left=2;busy=false;
+    say(`Задача ${n+1} з ${TOTAL}. Білі ставлять мат за 2 ходи`);
+    draw();
+  },30);
 }
 function tap(i){
   if(busy)return;
@@ -118,7 +172,7 @@ function tap(i){
 }
 $('scx').onclick=()=>{clearTimeout(timer);el.hidden=true;};
 $('scr').onclick=load;
-$('scn').onclick=()=>{n=(n+1)%P.length;load();};
+$('scn').onclick=()=>{n=(n+1)%TOTAL;load();};
 $('sch').onclick=()=>{
   if(busy)return;
   const m=legal(b,true).find(x=>wins(b,x,left));
@@ -135,7 +189,7 @@ const btn=document.createElement('button');
 btn.type='button';
 const label=()=>{btn.innerHTML='<i>&#127891;&#xFE0E;</i>'+rank().replace(' ','<br>');};
 label();
-btn.onclick=()=>{el.hidden=false;load();};
+btn.onclick=()=>{el.hidden=false;n=0;while(n<TOTAL-1&&done.includes(n))n++;load();};
 $('scx').addEventListener('click',label);
 function place(){
   const all=[...document.querySelectorAll('#home button')];
