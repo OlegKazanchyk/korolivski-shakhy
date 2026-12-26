@@ -45,13 +45,12 @@ document.head.insertAdjacentHTML('beforeend','<style>'+
 document.body.insertAdjacentHTML('beforeend',
 '<div id="endBox" hidden><div><h2 id="endT"></h2><button id="eRe">Реванш</button><button id="eNew">Нова гра</button><button id="eAdd">Додати в друзі</button><button id="eX">Закрити</button></div></div>');
 
-/* кінець партії: МВП, потім вікно */
+/* кінець партії: МВП або рукостискання, потім вікно */
 function finish(){
-  const won=tmo||q('status').textContent.startsWith('Мат');
+  const won=tmo||(!why&&att(S.b,S.b.indexOf(S.turn==='w'?'K':'k'),S.turn!=='w'));
   const open=()=>{if(!over)return;q('endT').textContent=q('status').textContent;q('eAdd').disabled=false;q('eAdd').textContent=tr('Додати в друзі');q('endBox').hidden=false};
-  if(!won){setTimeout(open,700);return}
   if(tmo&&window.sfx&&(!vsAI||(tw<=0?'w':'b')!==ME()))sfx.fireworks();
-  const d=document.createElement('div');d.id='mvp';d.innerHTML='<b>MVP</b>';document.body.append(d);
+  const d=document.createElement('div');d.id='mvp';d.innerHTML=won?'<b>MVP</b>':'<b>🤝</b>';document.body.append(d);
   setTimeout(()=>{d.remove();open()},1700)}
 setInterval(()=>{
   const on=!q('game').hidden;
